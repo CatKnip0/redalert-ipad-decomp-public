@@ -1,0 +1,317 @@
+struct	offset	type	field	conf	note
+AttackPriorities	size	0x6e7		C	41 x 43 int8: [attacker][target]; rows/cols 0-38 unit types, row/col 40 defence building type 5, cols 41/42 object classes 11/13
+AttackPriorities	0x0	int8[41][43]	priority	C	priority[attacker][target]; 0 treated as 1; higher preferred
+BeamEntry	size	0x24		C	48-entry table at game+0x1294; first int -1 = free
+BuildingAnimEntry	size	0x18		C	24-byte entry from GetBuildingAnimEntry; table 17 x 9 x 6 (int16 mesh slot, int16 mode)
+BuildingAnimEntry	0x0	int16	mesh_slot	I	state 5 = 33% hp meshes, 6 = 66% hp meshes; first of 6 pairs
+BuildingAnimEntry	0x2	int16	mode	I	1 or 2
+BuildingStatsRow	size	0x94		C	37 x int32; 17 rows per faction (0x9d4 bytes); g_BuildingStatsSoviet/Allied/Japan
+BuildingStatsRow	0x0	int32	offset_x	C	model offset; factory exit/rally
+BuildingStatsRow	0x4	int32	offset_z	C	
+BuildingStatsRow	0x8	int32	unk2	I	
+BuildingStatsRow	0xc	int32	prereq	I	bit t = building type t must be owned; -1 none; 0xff00 never
+BuildingStatsRow	0x10	int32	side	I	0/1/2, 3 neutral
+BuildingStatsRow	0x14	int32	flags	I	
+BuildingStatsRow	0x18	int32	produces_lo	I	64-bit mask of trainable unit types (low word)
+BuildingStatsRow	0x1c	int32	produces_hi	I	high word of produces
+BuildingStatsRow	0x20	int32	tech_bits	I	never read
+BuildingStatsRow	0x24	int32	build_radius	C	build radius in cells (placement zone)
+BuildingStatsRow	0x28	int32	hp	C	current and max
+BuildingStatsRow	0x2c	int32	range	C	squared at init
+BuildingStatsRow	0x30	int32	reload_ms	C	
+BuildingStatsRow	0x34	int32	damage	C	-1 = bullet damage
+BuildingStatsRow	0x38	int32	armour	C	3 everywhere
+BuildingStatsRow	0x3c	int32	bullet	C	
+BuildingStatsRow	0x40	int32	cost	C	price; xp for destroyer; sell 65%
+BuildingStatsRow	0x44	int32	power	C	>0 consumption, <=0 output
+BuildingStatsRow	0x48	int32	unk18	I	
+BuildingStatsRow	0x4c	int32	unk19	I	
+BuildingStatsRow	0x50	int32	sabotage_frames	C	game frames sabotage duration
+BuildingStatsRow	0x54	int32	build_time_s	C	x1000 ms; sell x125 ms
+BuildingStatsRow	0x58	int32	income_ms	C	refinery payout interval
+BuildingStatsRow	0x5c	int32	income	C	credits
+BuildingStatsRow	0x60	int32	repair_delay_ms	C	computer only, seconds clock
+BuildingStatsRow	0x64	int32	repair_hp	C	
+BuildingStatsRow	0x68	int32	repair_interval_ms	C	
+BuildingStatsRow	0x6c	int32	repair_cost	C	credits per tick
+BuildingStatsRow	0x70	int32	unk28	I	
+BuildingStatsRow	0x74	int32	unk29	I	
+BuildingStatsRow	0x78	int32	unk30	I	
+BuildingStatsRow	0x7c	int32	ring_sprite	C	selection ring frame
+BuildingStatsRow	0x80	int32	box_adjust_0	I	/1000
+BuildingStatsRow	0x84	int32	box_adjust_1	I	
+BuildingStatsRow	0x88	int32	box_adjust_2	I	
+BuildingStatsRow	0x8c	int32	box_adjust_3	I	
+BuildingStatsRow	0x90	int32	height	I	16.16
+BulletStatsRow	size	0x16		C	11 x int16; 32 rows; heap table
+BulletStatsRow	0x0	int16	damage	C	
+BulletStatsRow	0x2	int16	warhead	C	
+BulletStatsRow	0x4	int16	speed	C	world units/s
+BulletStatsRow	0x6	int16	splash_radius	C	splash radius, read only for bullet 18
+BulletStatsRow	0x8	int16	yaw_min	C	degrees random
+BulletStatsRow	0xa	int16	yaw_max	C	
+BulletStatsRow	0xc	int16	pitch_min	C	
+BulletStatsRow	0xe	int16	pitch_max	C	
+BulletStatsRow	0x10	int16	arc_dist	C	20000 default; 0 -> 1
+BulletStatsRow	0x12	int16	accel	C	units/s^2
+BulletStatsRow	0x14	int16	guidance	C	0 none, 1 rocket trail effect 4, 2 rocket angel effect 9
+CollisionManager	size	0xb4		C	FUN_0006e634 creates it
+DamageTable	size	0x50		C	
+DamageTable	0x0	int32[5][4]	multiplier	C	16.16 [warhead][armour] at g_DamageTable 0xe13a4
+Game	0xc	CTerrainSceneNode*	map	C	tiles.md game object keeps the map at +0xc
+Game	0x14	uint32[3]	owned_type_mask	C	formats/economy.md s1 bit t set while owner has active building type t (game 0x101978 +0x14 + owner*4)
+Game	0x2c	uint8	fog_enabled	C	 | alt: fog_active, fog_on
+Game	0x30	int32	countdown_ms	C	formats/economy.md s13 / scripts opcode 0xb2 HUD countdown
+Game	0x11c	int32	multiplayer	C	1 = multiplayer; selects stats files, disables avoidance
+Game	0x134	ptr	visible_unit_list	I	manager +0x134 on-screen unit list
+Game	0x2a0	uint32	script_pause	I	formats/economy.md scripts s2.3 dispatcher returns while set; writer not found
+Game	0x1134	int32[33]	sw_slots	C	systems.md s3.1 three slots 0x2c bytes each
+Game	0x11b8	int32[55]	context_slots	C	systems.md s2.1 five slots 0x2c bytes
+Game	0x1294	BeamEntry[48]	beam_table	C	combat.md helpers
+Game	0x1a24	int32[3]	superweapon_charge_ms	C	formats/economy.md scripts opcode 0xb5 rows <3 | alt: sw_charge_ms
+Game	0x1a34	uint32	context_mask	C	systems.md s2.1
+Game	0x1a44	HudEventRing	hud_event_ring	C	formats/economy.md s11.1 4 entries {text id, param, 5000 ms} | alt: message_ring
+MeshAttachments	0x18	int32	offset_x	C	mesh +0x18/+0x1c/+0x20 offset (axis order I)
+MeshAttachments	0x1c	int32	offset_z	I	
+MeshAttachments	0x20	int32	offset_y	I	
+MeshAttachments	0x2e	int16	attachment_count	C	mesh+0x2e
+PathNode	size	0x18		C	24 bytes; cap 80000 nodes
+PathNode	0x0	int32	cell	C	
+PathNode	0x4	int32	layer	C	
+PathNode	0x8	int32	f	C	
+PathNode	0xc	int32	h	C	
+PathNode	0x10	ptr	parent	C	
+PathNode	0x14	int32	heap_index	C	node keeps its heap slot here
+PathRequest	size	0x34		C	13 ints; ring of 65 at g_PathRequestRing
+PathRequest	0x0	int32	status	C	0 queued 1 searching 2 done partial 3 done -1 cancelled
+PathRequest	0x4	int32	start_x	C	
+PathRequest	0x8	int32	start_z	C	
+PathRequest	0xc	int32	goal_x	C	
+PathRequest	0x10	int32	goal_z	C	
+PathRequest	0x14	int32	goal_layer	C	
+PathRequest	0x18	int32	start_cx	C	
+PathRequest	0x1c	int32	start_cz	C	
+PathRequest	0x20	int32	start_layer	C	
+PathRequest	0x24	int32	goal_cx	C	
+PathRequest	0x28	int32	goal_cz	C	
+PathRequest	0x2c	int32	goal_cell_layer	C	
+PathRequest	0x30	int32	reserved	C	-1
+PickResult	0x0	int32	kind	C	see enum PickKind (movement.md 5.2 lists {kind,x,y,z,distance,entity,layer}; offsets assumed contiguous)
+PickResult	0x4	int32[3]	point	I	x y z (movement.md 5.2 lists {kind,x,y,z,distance,entity,layer}; offsets assumed contiguous)
+PickResult	0x10	int32	distance	I	(movement.md 5.2 lists {kind,x,y,z,distance,entity,layer}; offsets assumed contiguous)
+PickResult	0x14	int32	entity	I	(movement.md 5.2 lists {kind,x,y,z,distance,entity,layer}; offsets assumed contiguous)
+PickResult	0x18	int32	layer	I	(movement.md 5.2 lists {kind,x,y,z,distance,entity,layer}; offsets assumed contiguous)
+Projectile	0x20	ProjectileRecord*	record	C	CEntity::data; Projectile_Launch fills the record through this pointer
+Projectile	0x50	int32[3]	direction	C	
+Projectile	0x110	int32	trail_effect	C	
+Projectile	0x114	int32	elapsed_ms	C	
+Projectile	0x118	int32	homing_offset_ms	C	
+SuperWeaponStatsRow	size	0xa		C	5 x int16; 4 rows at g_SuperWeaponStats (0x28 bytes)
+SuperWeaponStatsRow	0x0	int16	recharge_s	C	
+SuperWeaponStatsRow	0x2	int16	radius	C	
+SuperWeaponStatsRow	0x4	int16	damage	C	
+SuperWeaponStatsRow	0x6	int16	pulse_count	I	
+SuperWeaponStatsRow	0x8	int16	pulse_interval_ms	I	
+TerrainGrid	0x28	int32	cell_spacing	C	16.16 vertex spacing = 1 unit
+TerrainGrid	0x4e	uint16	grid_width	C	width-1 usable; Terrain_LoadCollisionMap stores it with strh
+TerrainGrid	0x50	uint16	grid_height	C	Terrain_LoadCollisionMap stores it with strh
+TerrainGrid	0x54	ptr	grid_ground	C	layer 0
+TerrainGrid	0x58	ptr	grid_bridge	C	layer 1 (11 blocked; 0 deck, 4 ramp)
+TerrainGrid	0x5c	ptr	grid_original	C	copy of layer 0
+TerrainGrid	0x60	int32[4]	playable_rect	C	bbox of type-13 corner cells to +0x6c
+TerrainGrid	0x70	ptr	bridge_array_or_zone_count	I	movement.md 5.2 bridges array +0x70; 2.3 zone refcounts +0x70/+0x74 (doc conflict)
+TerrainGrid	0x74	int32	zone_count	I	build zone refcount
+TouchState	size	0x68		C	state singleton FUN_0003da2c
+TouchState	0x18	int32	delta_x	C	
+TouchState	0x1c	int32	delta_y	C	
+TouchState	0x28	int32	end_x	C	
+TouchState	0x2c	int32	end_y	C	
+TouchState	0x34	int32[4]	three_finger_box	C	to +0x40
+TouchState	0x58	int32	event	C	gesture code, see enum TouchGesture
+UnitAnimStatsRow	size	0x22		C	17 x int16 per unit type; mesh slot per animation state, -1 none; turret = slot+1
+UnitAnimStatsRow	0x0	int16	mesh_slot_state_0	I	
+UnitAnimStatsRow	0x2	int16	mesh_slot_state_1	I	
+UnitAnimStatsRow	0x4	int16	mesh_slot_state_2	I	
+UnitAnimStatsRow	0x6	int16	mesh_slot_state_3	I	
+UnitAnimStatsRow	0x8	int16	mesh_slot_state_4	I	
+UnitAnimStatsRow	0xa	int16	mesh_slot_state_5	I	
+UnitAnimStatsRow	0xc	int16	mesh_slot_state_6	I	
+UnitAnimStatsRow	0xe	int16	mesh_slot_state_7	I	
+UnitAnimStatsRow	0x10	int16	mesh_slot_state_8	I	
+UnitAnimStatsRow	0x12	int16	mesh_slot_state_9	I	
+UnitAnimStatsRow	0x14	int16	mesh_slot_state_10	I	
+UnitAnimStatsRow	0x16	int16	mesh_slot_state_11	I	
+UnitAnimStatsRow	0x18	int16	mesh_slot_state_12	I	
+UnitAnimStatsRow	0x1a	int16	mesh_slot_state_13	I	
+UnitAnimStatsRow	0x1c	int16	mesh_slot_state_14	I	
+UnitAnimStatsRow	0x1e	int16	mesh_slot_state_15	I	
+UnitAnimStatsRow	0x20	int16	mesh_slot_state_16	I	
+UnitStatsRow	size	0x5a		C	45 x int16; table g_UnitStats 39 rows (0xdb6 bytes)
+UnitStatsRow	0x0	int16	hp	C	object+0x120/0x124
+UnitStatsRow	0x2	int16	speed	C	x10 world units/s
+UnitStatsRow	0x4	int16	sight	C	scan radius; fog radius sight*1.1
+UnitStatsRow	0x6	int16	leash	C	leash
+UnitStatsRow	0x8	int16	range	C	weapon range
+UnitStatsRow	0xa	int16	reload_ms	C	ms
+UnitStatsRow	0xc	int16	damage	C	-1 = bullet damage
+UnitStatsRow	0xe	int16	armour	C	damage table column
+UnitStatsRow	0x10	int16	bullet	C	-1 unarmed
+UnitStatsRow	0x12	int16	death_value	I	status 9 vanish timer ms; expansion vehicle deploy time
+UnitStatsRow	0x14	int16	cost	C	price and kill xp
+UnitStatsRow	0x16	int16	ai_group	I	
+UnitStatsRow	0x18	int16	xp_per_rank	C	xp per rank
+UnitStatsRow	0x1a	int16	rank_damage	C	percent per rank
+UnitStatsRow	0x1c	int16	rank_reload	C	percent per rank
+UnitStatsRow	0x1e	int16	self_heal_hp	C	hp per tick
+UnitStatsRow	0x20	int16	self_heal_min_rank	C	min rank for self heal
+UnitStatsRow	0x22	int16	self_heal_idle_s	C	idle seconds before self heal
+UnitStatsRow	0x24	int16	is_vehicle	I	
+UnitStatsRow	0x26	int16	crusher	C	1 = crusher
+UnitStatsRow	0x28	int16	crushable	C	1 = crushable
+UnitStatsRow	0x2a	int16	unk21	I	
+UnitStatsRow	0x2c	int16	unk22_copied_b7c	C	copied to CUnit+0xb7c, never read
+UnitStatsRow	0x2e	int16	flinch_damage	C	-1 = never
+UnitStatsRow	0x30	int16	category	I	
+UnitStatsRow	0x32	int16	side	I	
+UnitStatsRow	0x34	int16	target_flags	C	CanAttack target mask, see enum UnitFlag
+UnitStatsRow	0x36	int16	unk27	I	
+UnitStatsRow	0x38	int16	build_time_s	C	x1000 ms
+UnitStatsRow	0x3a	int16	ring_scale_x	C	
+UnitStatsRow	0x3c	int16	ring_scale_z	C	
+UnitStatsRow	0x3e	int16	unk31	I	
+UnitStatsRow	0x40	int16	unk32	I	
+UnitStatsRow	0x42	int16	body_turn_updates	C	updates per 360 deg
+UnitStatsRow	0x44	int16	turret_turn_updates	C	updates per 360 deg
+UnitStatsRow	0x46	int16	accel_time	I	
+UnitStatsRow	0x48	int16	decel_time	I	
+UnitStatsRow	0x4a	int16	pick_box_0	C	/1000
+UnitStatsRow	0x4c	int16	pick_box_1	C	/1000
+UnitStatsRow	0x4e	int16	pick_box_2	C	/1000
+UnitStatsRow	0x50	int16	pick_box_3	C	/1000
+UnitStatsRow	0x52	int16	altitude	C	flight height
+UnitStatsRow	0x54	int16	inner_radius	C	/1000 collision half size
+UnitStatsRow	0x56	int16	outer_radius	C	/1000 outer avoidance radius
+UnitStatsRow	0x58	int16	ring_sprite	C	+1 for enemies
+cColPair	0x4	int32	next_check_time	C	16.16 s
+cColPair	0x8	CUnit*	unit_a_slower	C	
+cColPair	0xc	CUnit*	unit_b_faster	C	
+cColPair	0x10	int32	contact_index	C	
+cColPair	0x14	int32	near_index	C	
+cColPair	0x18	uint32	flags	C	1 crush pair, 2 resolve again, 4 side-step issued
+enum:AnimColumn	1		IDLE_LONG	C	unit_anim state
+enum:AnimColumn	2		IDLE	C	unit_anim state
+enum:AnimColumn	3		MOVE	C	unit_anim state
+enum:AnimColumn	4		ATTACK	C	unit_anim state
+enum:AnimColumn	5		DEATH	C	unit_anim state
+enum:AnimColumn	6		VANISH_DEATH2	C	unit_anim state
+enum:AnimColumn	8		ATTACK_SUPPRESSED	C	unit_anim state
+enum:AnimColumn	9		TANYA_C4	C	unit_anim state
+enum:Armour	0		INFANTRY	C	damage table column
+enum:Armour	1		LIGHT	C	damage table column
+enum:Armour	2		HEAVY	C	damage table column
+enum:Armour	3		BUILDING	C	damage table column
+enum:BeamKind	0		TESLA	C	blue lightning
+enum:BeamKind	1		PRISM	C	rainbow column
+enum:BeamKind	2		TRACER_YELLOW	C	Conscript flak sentries
+enum:BeamKind	3		NATASHA	C	red streak
+enum:BeamKind	4		STORM	C	super weapon beam
+enum:BeamKind	5		GI_FAN	C	tracer fan
+enum:BeamKind	6		TANYA	C	red streak
+enum:BeamKind	7		IZUMI	C	purple orange lightning
+enum:BeamKind	8		TRACER_BLUE	C	Japan infantry Jet Tengu
+enum:BeamKind	10		TANKBUSTER_LASER	C	
+enum:BeamKind	11		WAVEFORCE_LASER	C	
+enum:BulletType	0		SMALL_ARMS_INFANTRY_GUN	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	1		RHINO_SHELL	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	2		SOVIET_JAPAN_TURRET_GUN	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	3		TESLA_COIL	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	4		TESLA_TROOPER_ZAP	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	5		PALADIN_SHELL	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	6		NATASHA_RIFLE	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	7		TANYA_PISTOL	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	8		DOG_BEAR_BITE	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	9		FACTORY_UNIT_8_SHELL	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	10		ROCKET	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	11		PRISM_BEAM	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	12		KIROV_BOMB	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	13		UNUSED_13	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	14		FACTORY_UNIT_14_GUN	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	15		ALLIED_TURRET_GUN	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	16		PRISM_TOWER_BEAM	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	17		UNUSED_17	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	18		EXPLOSIVE_BARREL	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	19		APOCALYPSE_SHELL	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	20		FIGHTER_MISSILE	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	21		APOLLO_MISSILE	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	22		HELICOPTER_ROCKET	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	23		ALLIED_HELICOPTER_BEAM	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	24		CENTURY_BOMB	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	25		LEGIONNAIRE_BEAM	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	26		SENTRY_FLAK_GUN	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	27		SENTRY_MISSILE	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	28		IZUMI_STUN	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	29		ROCKET_ANGEL_MISSILE	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	30		TSUNAMI_SHELL	I	combat.md 2.4 user table; name derived from users
+enum:BulletType	31		WAVEFORCE_BEAM	I	combat.md 2.4 user table; name derived from users
+enum:CellType	0		DECK	C	layer 1 bridge deck / passable ground
+enum:CellType	1		BUILD_ZONE_OUTER	C	
+enum:CellType	2		BUILD_ZONE_INNER	C	
+enum:CellType	4		RAMP	C	layer 1
+enum:CellType	11		BLOCKED	C	>=11 blocked
+enum:CellType	12		BUILDING_FOOTPRINT	C	building mark
+enum:CellType	13		PLAYABLE_BOUNDS	C	terrain_gen.cpp:22 type-13 texels define playable rectangle
+enum:FireMode	0		INSTANT	C	combat.md 7.1; bullet 18 splash
+enum:FireMode	1		PROJECTILE	C	combat.md 7.1; bullet 18 splash
+enum:FireMode	2		SPLASH	C	combat.md 7.1; bullet 18 splash
+enum:Guidance	0		NONE	C	
+enum:Guidance	1		ROCKET_TRAIL	C	effect 4
+enum:Guidance	2		ROCKET_ANGEL_TRAIL	C	effect 9
+enum:Layer	0		GROUND	C	
+enum:Layer	1		BRIDGE	C	
+enum:ParticleEffect	0		EXPLOSION	C	effects.md s1
+enum:ParticleEffect	1		FIRE	C	effects.md s1
+enum:ParticleEffect	2		SMOKE	C	effects.md s1
+enum:ParticleEffect	3		DUST	C	effects.md s1
+enum:ParticleEffect	4		ROCKET	C	effects.md s1
+enum:ParticleEffect	5		WEATHER	C	effects.md s1
+enum:ParticleEffect	6		EXPLOSION_BARREL	C	effects.md s1
+enum:ParticleEffect	7		ABOMB	C	effects.md s1
+enum:ParticleEffect	8		STAGE_EXPLOSION	C	effects.md s1
+enum:ParticleEffect	9		ROCKET_ANGEL	C	effects.md s1
+enum:PathStatus	0		QUEUED	C	
+enum:PathStatus	1		SEARCHING	C	
+enum:PathStatus	2		DONE_PARTIAL	C	
+enum:PathStatus	3		DONE_REACHED	C	
+enum:PathStatus	-1		CANCELLED	C	
+enum:PickKind	1		ENTITY	C	
+enum:PickKind	2		TERRAIN	C	layer 0
+enum:PickKind	3		TERRAIN_OBJECT	C	
+enum:PickKind	4		BRIDGE	C	layer 1
+enum:SuperWeaponRow	0		ATOMBOMB	I	row 0 effect 7 Soviet (I)
+enum:SuperWeaponRow	1		STORM	I	row 1 Allied (I)
+enum:SuperWeaponRow	2		DECIMATOR	I	row 2 meshes 0x1b4/0x1b5
+enum:SuperWeaponRow	3		IZUMI_BLAST	I	row 3 izumi_blast.sme
+enum:TouchGesture	2		TAP	C	movement.md 5.1
+enum:TouchGesture	4		DOUBLE_TAP	C	movement.md 5.1
+enum:TouchGesture	8		DRAG	C	movement.md 5.1
+enum:TouchGesture	22		DRAG_RELEASED	C	movement.md 5.1
+enum:TouchGesture	100		PINCH	C	movement.md 5.1
+enum:TouchGesture	598		THREE_FINGERS_DOWN	C	movement.md 5.1
+enum:TouchGesture	1298		THREE_FINGERS_RELEASED	C	movement.md 5.1
+enum:TouchGesture	50		TWO_FINGER_TOUCH	I	movement.md 5.1
+enum:UnitFlag	1		HITS_INFANTRY	C	bit 0
+enum:UnitFlag	2		HITS_VEHICLES	C	bit 1 vehicle-type units and buildings
+enum:UnitFlag	4		HITS_BUILDINGS	C	bit 2
+enum:UnitFlag	16		HITS_CLASS7	C	bit 4
+enum:UnitFlag	32		HITS_OUTPOST	C	bit 5
+enum:UnitFlag	64		GARRISON_CAPABLE	C	bit 6
+enum:UnitFlag	256		IS_VEHICLE_TARGET	C	bit 8
+enum:UnitFlag	2048		ENGINEER_TARGETS	C	bit 11
+enum:WaitState	0		GO	C	CUnit+0xc4c
+enum:WaitState	1		WAITING	C	CUnit+0xc4c
+enum:WaitState	2		ABORT	C	CUnit+0xc4c
+enum:Warhead	0		SMALL_ARMS	C	100/50/25/25
+enum:Warhead	1		CANNON_MISSILE	C	100/100/50/100
+enum:Warhead	2		PERCENTAGE_STUN	C	percent of max hp, stun 5000 ms
+enum:Warhead	3		ENERGY	C	100 all
+enum:Warhead	4		SNIPER_BITE	C	instant kill infantry, 0 vs others

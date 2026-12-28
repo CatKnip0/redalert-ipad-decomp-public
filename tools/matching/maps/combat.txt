@@ -1,0 +1,4 @@
+__ZplRK8PVector3S1_ 0x6158
+_g_Areas 0x10196c
+_g_AreaData 0x10539c
+_g_AnimTable 0x1019e8

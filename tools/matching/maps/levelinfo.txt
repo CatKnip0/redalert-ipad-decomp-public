@@ -1,0 +1,5 @@
+# level_info.xml: the name tables
+_g_SideNames 0xfacb8
+_g_FactionNames 0xfacd0
+_g_SuperWeaponRestrictionNames 0xfacf8
+_g_RadarMapNames 0xfad20

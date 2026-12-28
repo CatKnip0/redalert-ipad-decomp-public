@@ -1,0 +1,540 @@
+struct	offset	type	field	conf	note
+CAnimDecorator	size	0x17c		C	all.c FUN_00057688 operator_new
+CBridge	size	0x184		C	all.c FUN_00057688 operator_new
+CBridge	0xd4	int32	yaw	C	bridge yaw
+CBridge	0x17c	ptr	deck_cell_mask	C	whole model box rasterised; freed by dtor | alt: deck_mask
+CBridge	0x180	int16	link_a	C	script id (rebuild)
+CBridge	0x182	int16	link_b	C	script id (destroy)
+CBuilding	size	0x228		C	all.c FUN_00057688 operator_new
+CBuilding	0x4	int32	owner	C	reset 0
+CBuilding	0x10	int32	type	C	enum:BuildingType, reset -1
+CBuilding	0x24	uint32	flags	C	0x1000 from record flag; 0x10000 fogged
+CBuilding	0x28	int32	status	C	enum:BuildingStatus
+CBuilding	0x30	uint8	stats_byte2	C	building_stats[2], no reader
+CBuilding	0x34	int32[2]	status_timer_ms	C	scan, pay, aim, C4, sale clocks
+CBuilding	0x108	int32	turret_turn_updates	C	10 per 360 deg
+CBuilding	0x10c	int32	stun_ms	C	5000 on warhead 2
+CBuilding	0x11c	uint8	hit_since_reset	C	 | alt: damaged_while_building
+CBuilding	0x124	uint8	selected	C	vt+0xb8/0xbc | alt: can_be_primary
+CBuilding	0x128	int32	last_draw_frame	C	vt+0xc0 compares frame counter
+CBuilding	0x12c	int32	bracket_stamp	C	vt+0x12c/0x130
+CBuilding	0x130	int32	anim_state	I	
+CBuilding	0x134	PVector3	exit_offset	C	global vector copy; rally point offset | alt: exit_offset_x
+CBuilding	0x13c	int32	exit_offset_z	C	economy.md s6.4
+CBuilding	0x140	uint32[5]	producible_masks	I	+0x140..+0x153
+CBuilding	0x154	int32	hp	C	vt+0x78/0x7c
+CBuilding	0x158	int32	hp_last_update	C	 | alt: hp_prev, prev_hp
+CBuilding	0x15c	int32	max_hp	C	vt+0xd4 for class 6
+CBuilding	0x160	int32	build_gain	I	construction gain
+CBuilding	0x164	int64	last_hit_time	C	real time | alt: last_hit
+CBuilding	0x16c	int64	last_repair_time	C	real time | alt: last_repair
+CBuilding	0x174	uint8	burning	C	
+CBuilding	0x175	uint8	armed	C	0x10 context mask when armed
+CBuilding	0x176	bool8	has_turret	C	 | alt: has_turret_flag, turret_flag
+CBuilding	0x177	bool8	needs_power	C	 | alt: defence_active
+CBuilding	0x178	int32	range_sq	C	
+CBuilding	0x17c	int32	reload_ms	C	
+CBuilding	0x180	int32	damage	C	
+CBuilding	0x184	int32	armour	C	
+CBuilding	0x188	int32	bullet	C	vt+0x58
+CBuilding	0x18c	int32	target	C	vt+0xa4/0xa8, reset -1 | alt: target_id
+CBuilding	0x190	uint8	primary	C	vt+0x160/0x164
+CBuilding	0x191	uint8	counted	C	 | alt: completed
+CBuilding	0x192	uint8[2]	rays_mesh_added	I	+0x192/+0x193
+CBuilding	0x194	uint8	ai_attacked	C	 | alt: was_attacked
+CBuilding	0x195	uint8	under_attack_timer	C	30 for human | alt: base_alert_gate
+CBuilding	0x197	uint8	low_power_latch	C	Soviet | alt: low_power_state
+CBuilding	0x198	uint8	charging	C	Tesla/Prism | alt: prism_charging
+CBuilding	0x19c	int32	field_19c	I	reset -1
+CBuilding	0x1a0	uint8	damage_multiplier	C	always 1
+CBuilding	0x1a4	int32	last_shot	C	game clock at completion / last shot | alt: last_pay_ms, last_shot_time
+CBuilding	0x1a8	int32	blink_time	I	saved with blink; Activate and the constructor clear it
+CBuilding	0x1ac	uint8	blink	I	economy.md s4.2; written with strb
+CBuilding	0x1b0	int32	field_1b0	I	saved with blink; the constructor clears it
+CBuilding	0x1b4	uint8	offline_icon	C	 | alt: offline
+CBuilding	0x1b5	uint8	script_hold	C	 | alt: hold
+CBuilding	0x1b8	int32	reveal_radius	C	vt+0xc8 | alt: fog_radius
+CBuilding	0x1bc	ptr	crane_fan_instance	C	deleted in destructor | alt: buildup_anim, buildup_instance, crane_instance
+CBuilding	0x1c0	PVector3	crane_pos	C	world.md s4 | alt: buildup_pos
+CBuilding	0x1cc	ptr	dust_fx	C	economy.md s13.1 | alt: dust_effect, fx_dust
+CBuilding	0x1d0	ptr	fire_fx	C	economy.md s13.1 | alt: fx_burn
+CBuilding	0x1d4	ptr	damage_points_a	C	economy.md s13.1 | alt: damage_point_count
+CBuilding	0x1dc	ptr	damage_points_b	C	economy.md s13.1 | alt: damage_effects
+CBuilding	0x1e4	PVector3	rally_point	C	vt+0x15c returns its address; +0x1e4..+0x1ec | alt: exit_point
+CBuilding	0x1f0	int32[4]	pick_pads	I	stats 32..35
+CBuilding	0x200	int32	fog_ms	C	reset -2000 | alt: fog_timer
+CBuilding	0x204	ptr	flag_instance	C	capture flag instance, deleted in destructor | alt: capture_flag_anim, capture_flag_instance
+CBuilding	0x208	PVector3	capture_flag_pos	C	world.md s4 | alt: capture_flag_attach
+CBuilding	0x214	int32[2]	mp_sync_timer	I	multiplayer
+CBuilding	0x21c	int32	facing_yaw	C	animation.md s3 fixed facing | alt: crane_rotation
+CBuilding	0x220	int32	linked_expansion	C	vt+0x168 | alt: expansion_point
+CBuilding	0x224	int32	previous_state	C	economy.md s5.6 != 0 if the building had completed | alt: refund_on_sell, sale_refund_allowed
+CControlBridge	size	0x184		C	all.c FUN_00057688 operator_new
+CControlBridge	0x17c	int16	link_a	C	default -1; linked bridge id
+CControlBridge	0x17e	int16	link_b	C	default -1
+CControlBridge	0x180	uint8	selected	C	default 0; vt+0xb8/0xbc
+CDecorator	size	0x17c		C	all.c FUN_00057688 operator_new
+CDecorator	0x170	int32	decal_texture	C	default -1
+CDecorator	0x174	int16	mesh	C	default -1 (garrison: +0x174 mesh)
+CDecorator	0x176	uint8	destructible	C	barrel; vt+0x120
+CDecorator	0x178	int32	fuse_ms	C	default -1 | alt: barrel_timer
+CEntity	size	0x120		C	all.c FUN_00057688 operator_new
+CEntity	0x0	ptr	vtable	I	standard C++ object; vtables listed in symbols
+CEntity	0x4	int32	owner	C	default 3 (props, empty garrison); units/buildings overwrite from record; vt+0x148/0x14c
+CEntity	0x8	uint32	class	C	entity class tag; 0xff = free slot (FUN_00012698); field width not stated; default 0
+CEntity	0xc	int32	scale	C	16.16 fixed; default 1.0; file stores 2^32/scale (header scale, classes 0 and 2)
+CEntity	0x10	int32	type	C	CUnit and CBuilding (-1 when reset); CGarrison type is the constant 14 (vt+0xac); vt+0xac
+CEntity	0x1c	int32	id	C	level-file entity id (vt+0x14 GetId, FindEntityById). audit_fields lists the unit id at +0x3c: unresolved | alt: script_id
+CEntity	0x20	ptr	data	C	array/record deleted by FUN_00012698; for projectiles (class 13) points to the projectile record; unit: move-target record
+CEntity	0x24	uint32	flags	C	bits: see enum:EntityFlag | alt: script_flags
+CEntity	0x28	int32	status	C	SetStatus value; building default 1, -1 on free; bridge: 0 standing / 1 down
+CEntity	0x2c	uint32	reserved_2c	I	cleared by FUN_00012698; meaning unknown | alt: field_2c
+CEntity	0x30	uint8	octant	C	unit: orientation byte from record (always 0 in files, set by SpawnUnit); building: stats[2] (no reader); cleared on free | alt: spawn_orientation
+CEntity	0x34	int32[2]	status_timer_ms	C	8-byte ms clock/counter used per status (unit dying 600, corpse 5000; building scan/pay/aim/C4/sale); +0x38 cleared on free
+CEntity	0x3c	int16	entity_id	C	128+pool slot, ai.md s5.3; read with ldrsh | alt: entity_id_alt
+CEntity	0x3e	uint8	drawn	C	drawn this frame, default 1 (vt+0xc0/0xcc) | alt: draw_visible
+CEntity	0x40	int32	faction	C	default 0; vt+0x140/0x144 (0 Soviet, 1 Allied, 2 Japan)
+CEntity	0x44	PVector3	move_start	I	unit: move start vector (+0x44..+0x4c)
+CEntity	0x50	PVector3	direction	I	unit: direction vector (+0x50..+0x58); projectile direction
+CEntity	0x6c	AudioChannel	sound_channel	C	sound.md s2.3 every entity has its channel at +0x6c
+CEntity	0x80	PVector3	position	C	x,y,z; vt+0x6c SetPositionXYZ writes +0x80/+0x84/+0x88 | alt: pos
+CEntity	0x8c	int32	layer	C	pathing layer / bridge deck (vt+0x74 SetLayer)
+CEntity	0xc0	ptr	terrain_chunk	C	terrain chunk the entity is listed in (vt+0x18 GetChunk)
+CEntity	0xc4	ptr	instance_main	C	main model instance (new 0x1e4-byte object by default) | alt: anim_main, inst_main
+CEntity	0xc8	ptr	instance_b	C	second model instance (default none) | alt: anim_turret, inst_second
+CEntity	0xcc	ptr	instance_c	C	third model instance (default none) | alt: anim_extra, inst_extra
+CEntity	0xd0	int32	angle_deg	C	world.md s4 unit angle whole degrees | alt: yaw, yaw_for_shadow
+CEntity	0xd4	int32	prop_angle	C	world.md s4 props angle 16.16 0x80000000 unset
+CEntity	0xdc	int32	turret_yaw	I	animation.md s3 building turret yaw; unit hull/turret yaw offsets differ
+CEntity	0xfc	int32	turret_yaw	C	world.md s4
+CEntity	0x104	int32	field_104	I	CEntity default 1; meaning unknown
+CEntity	0x110	ptr	object_110	C	object deleted by FUN_00012a40; unit +0x110 unclear
+CExpansionPoint	size	0x184		C	all.c FUN_00057688 operator_new
+CExpansionPoint	0x17c	int32	ore	C	-1 unlimited; Load s32
+CExpansionPoint	0x180	uint8	selected	C	vt+0xb8/0xbc, cleared by SetTaken
+CExpansionPoint	0x181	uint8	taken	C	vt+0x164/0x168 | alt: hide_rocks
+CGarrison	size	0x2bc		C	all.c FUN_00057688 operator_new
+CGarrison	0x4	int32	owner	C	systems.md s2.1
+CGarrison	0x174	int16	mesh	C	Load FUN_00010868, FUN_0001900c
+CGarrison	0x176	uint8	destructible_prop	I	vt+0x120 reads +0x176 for garrisons too (audit lists +0x184 as destructible)
+CGarrison	0x17c	int32	field_17c	C	-1, no reader
+CGarrison	0x180	int16	capacity	C	1..5 clamped in Load; ctor 1
+CGarrison	0x182	uint8	selected	C	vt+0xb8/0xbc
+CGarrison	0x183	uint8	keep_owner	C	vt+0x16c sets
+CGarrison	0x184	uint8	destructible	C	outposts (FUN_0001900c) set 1 | alt: deployed_outpost
+CGarrison	0x188	int32	hp	C	vt+0x78/0x7c
+CGarrison	0x18c	int32	max_hp	C	vt+0x168
+CGarrison	0x190	int32[5]	occupants	C	entity ids | alt: occupant_ids
+CGarrison	0x1a4	ptr	firing_ports	C	systems.md s2.1 up to 20 ports | alt: firing_ports_flag_hook
+CGarrison	0x294	int32	port_count	C	firing ports
+CGarrison	0x298	PVector3	flag_hook	C	systems.md s2.1 capture-flag hook flag 0x20
+CGarrison	0x2a4	ptr	flag_instance	C	deleted in destructor
+CGarrison	0x2a8	ptr	overlay_instance	C	deleted in destructor
+CGarrison	0x2ac	int32	occupant_count	C	UpdateCount counts the used occupant slots here; damage is divided by it
+CGarrison	0x2b0	int32	damage_acc	C	 | alt: damage_remainder
+CGarrison	0x2b4	int32	reveal_radius	C	vt+0xc8 | alt: fog_radius
+CGarrison	0x2b8	int32	bracket_stamp	C	
+CSWeapon	size	0x138		I	all.c FUN_00057688 operator_new (class 14, class name assumed)
+CSWeapon	0x4	int32	owner	C	
+CSWeapon	0x120	int32	sw_row	C	sw_stats row
+CSWeapon	0x130	int32	elapsed_ms	C	
+CUnit	size	0xc9c		C	all.c FUN_00057688 operator_new
+CUnit	0x4	int32	owner	C	Load FUN_0001b05c, SetOwner vt+0x14c
+CUnit	0x10	int32	type	C	unit type (enum:UnitType), reset -1 | alt: unit_type
+CUnit	0x1c	int32	script_id	I	combat.md impl notes: script id
+CUnit	0x20	ptr	move_target_record	C	[0]x [2]z [3]layer waypoint, [4..6] guard point | alt: guard_record
+CUnit	0x24	uint32	flags	C	see enum:EntityFlag
+CUnit	0x28	int32	status	C	0..9; dying=3, path wait=5, special anim=6, deploy=9 (I)
+CUnit	0x30	uint8	octant	C	orientation byte from the record | alt: initial_facing_octant
+CUnit	0x34	int32[2]	status_timer_ms	C	dying 600, corpse 5000, status 8, deploy | alt: idle_counter, timer
+CUnit	0x3c	int16	entity_id	C	pool slot id 0..127
+CUnit	0x3e	uint8	drawn	C	
+CUnit	0x40	int32	faction	C	by unit type
+CUnit	0x44	PVector3	move_start	I	+0x44..+0x4c
+CUnit	0x50	int32[3]	move_dir	C	unit length facing vector y=0, 16.16 | alt: direction
+CUnit	0x80	PVector3	position	C	x, y, z | alt: pos_x
+CUnit	0x84	int32	pos_y	C	terrain height
+CUnit	0x88	int32	pos_z	C	
+CUnit	0x8c	int32	layer	C	
+CUnit	0xc4	ptr	instance_main	C	 | alt: main_instance
+CUnit	0xc8	ptr	instance_b	C	 | alt: turret_instance
+CUnit	0xcc	ptr	instance_c	C	
+CUnit	0xd0	int32	body_yaw_deg	C	whole degrees | alt: yaw
+CUnit	0xd4	int32	level_angle	I	scripts.md s4 var 4 override when not 0
+CUnit	0xd8	int32	body_yaw_cur	C	16.16 deg | alt: hull_yaw
+CUnit	0xdc	int32	body_yaw_start	C	16.16 deg
+CUnit	0xe0	int32	body_yaw_target	C	16.16 deg | alt: hull_target_yaw
+CUnit	0xe4	int32	turret_yaw_cur	C	16.16 deg | alt: turret_yaw
+CUnit	0xe8	int32	turret_yaw_start	C	
+CUnit	0xec	int32	turret_yaw_target	C	 | alt: turret_target_yaw
+CUnit	0xfc	int32	turret_yaw_deg	C	turret yaw used for muzzle rotation
+CUnit	0x104	int32	body_turn_updates	C	stats 33
+CUnit	0x108	int32	turret_turn_updates	C	stats 34
+CUnit	0x10c	int32	stun_ms	C	
+CUnit	0x11d	uint8	group	C	group / HUD squad; vt+0xb4; record byte 4 | alt: ai_group
+CUnit	0x120	int32	hp	C	
+CUnit	0x124	int32	max_hp	C	vt+0xd4 for class 5
+CUnit	0x128	int32	v_max	C	vt+0xd8 max speed | alt: max_speed
+CUnit	0x12c	int32	start_speed	C	v_max/4 | alt: v0
+CUnit	0x130	int32	reveal_radius	C	vt+0xc8 | alt: fog_radius, sight_radius
+CUnit	0x134	int32	sight_sq	C	
+CUnit	0x138	int32	leash_sq	C	
+CUnit	0x13c	int32	range_sq	C	
+CUnit	0x140	int32	reload_ms	C	rank adjusted
+CUnit	0x144	int32	damage	C	
+CUnit	0x148	int32	armour	C	 | alt: armour_column
+CUnit	0x14c	int32	bullet	C	vt+0x58 bullet id
+CUnit	0x150	uint8	rank	C	veterancy from record byte; vt+0x128; compared with max rank in FUN_00016080
+CUnit	0x151	uint8	self_heal_idle_s	C	stats 17
+CUnit	0x154	int32	xp_per_rank	C	 | alt: rank_xp_block
+CUnit	0x158	int32	xp	C	
+CUnit	0x15c	int16	rank_damage	C	percent
+CUnit	0x15e	int16	rank_reload	C	percent
+CUnit	0x160	int16	self_heal_hp	C	stats 15
+CUnit	0x162	int16	self_heal_acc_ms	C	
+CUnit	0x164	int16	self_heal_min_rank	C	stats 16
+CUnit	0x166	bool8	is_vehicle	C	stats 18 == 1
+CUnit	0x167	uint8	death_style	C	1 = killed by Tesla/Prism; reader not found | alt: electrocuted_death
+CUnit	0x168	uint8	init_flag	I	init / turret / unit-specific bytes: +0x168 +0x169 +0x170 +0x1e8
+CUnit	0x169	bool8	has_turret	C	
+CUnit	0x16c	int32	engaged_target	C	UpdateAim and UpdateMove copy target here; default -1; vt+0x124 returns it
+CUnit	0x17c	uint8[108]	per_unit_tables	I	pointers and per-unit tables up to +0x1e7, reset -1 / memset
+CUnit	0x1ec	int32	target	C	target entity id AND order-4 garrison id AND order-6 building id; vt+0xa4/0xa8 | alt: attack_target, target_id
+CUnit	0x1f0	int32[600]	path_buffer	C	up to 200 triplets (x,z,layer) goal first, start last; ends 0xb4f | alt: goal
+CUnit	0xb50	int32	path_request_id	C	-1 none | alt: path_slot
+CUnit	0xb54	int32	path_index	C	current triplet index counts down by 3
+CUnit	0xb58	int32	faced_index	C	waypoint last turned towards | alt: last_faced
+CUnit	0xb5c	int32	order	C	current order (vt+0xb0), see enum:UnitOrder | alt: path_order_state
+CUnit	0xb60	uint8	was_attacked	C	owners != 0
+CUnit	0xb64	int16	scan_counter	C	auto-target scan countdown | alt: scan_countdown
+CUnit	0xb66	int16	idle_ms	C	wraps at 16 bits
+CUnit	0xb68	int16	scan_gate	C	always >= 0 in 1.8.20 | alt: field_b68
+CUnit	0xb6c	int32[2]	last_shot	C	game clock of last shot | alt: last_shot_time
+CUnit	0xb74	uint8	shot_moving	C	 | alt: fire_on_move_flag, firing_while_moving
+CUnit	0xb78	int32	container_id	C	garrison it is inside, -1 free | alt: container
+CUnit	0xb7c	int32	stats22_copy	C	written never read | alt: prism_chain
+CUnit	0xb80	int32	alt_target	C	Prism Tank vestigial, -1
+CUnit	0xb84	int32	bonus_damage	C	vestigial 0
+CUnit	0xb88	int16	suppress_counter	C	 | alt: alt_attack_counter, flinch_counter, suppression
+CUnit	0xb8a	uint8	no_flinch	C	
+CUnit	0xb8b	uint8	invulnerable	C	script opcode 0x87
+CUnit	0xb8c	uint32	stats_mask	C	stats column 26 mask | alt: target_mask
+CUnit	0xb90	int32	path_waypoint	C	order 8 waypoint id | alt: path_waypoint_id, script_waypoint
+CUnit	0xb94	int32	path_wait	C	order 8 wait (updates)
+CUnit	0xb98	int32	resume_flag	C	 | alt: saved_attack_flag
+CUnit	0xb9c	int32	resume_order	C	2, 3 or 8 | alt: saved_attack_order
+CUnit	0xba0	int32	resume_target	C	 | alt: saved_attack_target
+CUnit	0xba4	int32	reveal_x	C	last reveal point x (reset -1000); vt+0x28 resets | alt: old_reveal_x
+CUnit	0xba8	int32	reveal_y	C	reset 0
+CUnit	0xbac	int32	reveal_z	C	reset -1000 | alt: old_reveal_z
+CUnit	0xbb0	int32	fog_ms	C	fog countdown (reset -2000) | alt: reveal_timer
+CUnit	0xbb4	int32[4]	air_heights	I	+0xbb4..+0xbc3
+CUnit	0xbc4	float	outer_avoid_radius	C	vt+0xe0 | alt: outer_radius
+CUnit	0xbc8	float	inner_avoid_radius	C	vt+0xdc | alt: inner_radius
+CUnit	0xbcc	int32	saved_order	C	saved order (SetOrder unless order 1)
+CUnit	0xbd0	int32	saved_target	C	entity id (order 4: garrison id) | alt: saved_order_target
+CUnit	0xbd4	int32	saved_x	C	saved order point | alt: saved_order_x
+CUnit	0xbd8	int32	saved_order_y	C	 | alt: saved_y
+CUnit	0xbdc	int32	saved_z	C	 | alt: saved_order_z
+CUnit	0xbe0	int32	saved_layer	C	 | alt: saved_order_layer
+CUnit	0xbe4	int32	aircraft_bank_deg	C	16.16 degrees | alt: air_pitch
+CUnit	0xbe8	uint8	moveto_byte	I	
+CUnit	0xbe9	uint8	death_sound_byte	I	never set
+CUnit	0xbea	uint8	selected	C	vt+0xb8/0xbc
+CUnit	0xbec	int32	fog_chunk	C	reset 0
+CUnit	0xbf0	uint8	waypoint_reached	C	vt+0x108 setter | alt: waypoint_not_detour
+CUnit	0xbf4	int32	fog_chunk_index	C	systems.md cov5.1 | alt: fog_state
+CUnit	0xbf8	int32	path_time	C	time on current path | alt: speed_profile
+CUnit	0xbfc	int32	path_distance	C	Manhattan
+CUnit	0xc00	int32	speed	C	current speed | alt: current_speed
+CUnit	0xc04	int32	accel_distance	C	
+CUnit	0xc08	int32	cruise_distance	C	
+CUnit	0xc0c	int32	decel_distance	C	
+CUnit	0xc10	int32	accel_time	C	stats 35 /10 s
+CUnit	0xc18	int32	decel_time	C	stats 36 /10 s
+CUnit	0xc1c	int32	accel_rate	C	
+CUnit	0xc24	int32	decel_rate	C	
+CUnit	0xc28	int32[9]	aircraft_altitude_curve	C	3 points
+CUnit	0xc4c	int32	wait_state	C	vt+0xe4
+CUnit	0xc50	int32	wait_ms	C	 | alt: wait_timer_ms
+CUnit	0xc54	int32[3]	dir_to_waypoint	C	unit vector | alt: waypoint_box
+CUnit	0xc70	ptr	avoidance_pair_list	C	 | alt: scripted_path_list
+CUnit	0xc74	uint8	attack_move	C	order 9 flag; not in port | alt: vanish_flag
+CUnit	0xc78	PVector3	container_entry_pos	C	position when it entered its container (FUN_0001affc stm) | alt: pos_before_container
+CUnit	0xc84	int32	bracket_stamp	C	vt+0x12c/0x130 | alt: hud_counter
+CUnit	0xc88	PVector3	factory_spawn_dest	C	zeroed by every SetOrder | alt: destination
+CUnit	0xc94	int32[2]	avoidance_fog_bookkeeping	I	+0xc94 / +0xc98
+EntityPool	size	0x1658		C	formats/entities.md pool = 1658 slots, pointer table g_EntityPool 0x101b70 + in-use bytes g_EntitySlotInUse 0x108c88
+FileRec_AnimDecorator	size	0x31		C	formats/entities.md record bytes
+FileRec_AnimDecorator	0x0	uint8	tag	C	entity class (record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x1	int16	id	C	level-file entity id (record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x3	int16	x	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x5	int16	y	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x7	int32	angle	C	(record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0xb	int32	scale	C	2^32/scale in memory (record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0xf	uint8	texture	C	(record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x10	uint8[3]	unk	C	read and ignored (record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x13	uint8	half_w	C	(record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x14	uint8	half_h	C	(record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x15	uint8	u0	C	(record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x16	uint8	v0	C	(record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x17	uint8	u1	C	(record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x18	uint8	v1	C	(record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x19	int16	mesh	C	-1 = flat decal (record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x1b	uint8	flag	C	(record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x1c	int16	height	C	x 0.001 (record offsets in entities.bin (tag at 0))
+FileRec_AnimDecorator	0x1e	uint8	absolute	C	0 = add terrain height (record offsets in entities.bin (tag at 0))
+FileRec_Area	size	0x30		C	formats/entities.md; runtime table 0x48 bytes per area
+FileRec_Area	0x0	uint8	tag	C	0x6c (record offsets in entities.bin (tag at 0))
+FileRec_Area	0x1	int16	id	C	-1 = map/camera bounds (record offsets in entities.bin (tag at 0))
+FileRec_Area	0x3	int16	x	C	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0x5	int16	y	C	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0x7	int16	w	C	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0x9	int16	h	C	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0xb	uint8	a	I	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0xc	uint8	b	I	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0xd	int8	c	I	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0xe	uint8	d	I	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0xf	int16	e	I	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0x11	uint8	f	I	(record offsets in entities.bin (tag at 0))
+FileRec_Area	0x12	int16	script	I	ActionScript id e.g. 11002 (record offsets in entities.bin (tag at 0))
+FileRec_Area	0x14	int16[5]	g	I	(record offsets in entities.bin (tag at 0))
+FileRec_Bridge	size	0x22		C	formats/entities.md record bytes
+FileRec_Bridge	0x0	uint8	tag	C	entity class (record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0x1	int16	id	C	level-file entity id (record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0x3	int16	x	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0x5	int16	y	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0x7	int32	angle	C	(record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0xb	uint8	a	C	unused (record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0xc	uint8	b	C	unused (record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0xd	int16	mesh	C	(record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0xf	int16	height	C	x 0.001 (record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0x11	uint8	absolute	C	(record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0x12	int16	link_a	C	CBridge+0x180 (record offsets in entities.bin (tag at 0))
+FileRec_Bridge	0x14	int16	link_b	C	CBridge+0x182 (record offsets in entities.bin (tag at 0))
+FileRec_Building	size	0x11		C	formats/entities.md record bytes
+FileRec_Building	0x0	uint8	tag	C	entity class (record offsets in entities.bin (tag at 0))
+FileRec_Building	0x1	int16	id	C	level-file entity id (record offsets in entities.bin (tag at 0))
+FileRec_Building	0x3	int16	x	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Building	0x5	int16	y	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Building	0x7	uint8	type	C	(record offsets in entities.bin (tag at 0))
+FileRec_Building	0x8	uint8	owner	C	(record offsets in entities.bin (tag at 0))
+FileRec_Building	0x9	uint8	faction	C	0 Soviet 1 Allied 2 Japan (I) (record offsets in entities.bin (tag at 0))
+FileRec_Building	0xa	uint8	flag	C	!=0 sets entity flag 0x1000 (record offsets in entities.bin (tag at 0))
+FileRec_Class14	size	0x7		C	formats/entities.md record bytes
+FileRec_Class14	0x0	uint8	tag	C	entity class (record offsets in entities.bin (tag at 0))
+FileRec_Class14	0x1	int16	id	C	level-file entity id (record offsets in entities.bin (tag at 0))
+FileRec_Class14	0x3	int16	x	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Class14	0x5	int16	y	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_ControlBridge	size	0x18		C	formats/entities.md record bytes
+FileRec_ControlBridge	0x0	uint8	tag	C	entity class (record offsets in entities.bin (tag at 0))
+FileRec_ControlBridge	0x1	int16	id	C	level-file entity id (record offsets in entities.bin (tag at 0))
+FileRec_ControlBridge	0x3	int16	x	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_ControlBridge	0x5	int16	y	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_ControlBridge	0x7	int32	angle	C	(record offsets in entities.bin (tag at 0))
+FileRec_ControlBridge	0xb	uint8	unk	C	unused (record offsets in entities.bin (tag at 0))
+FileRec_ControlBridge	0xc	int16	mesh	C	(record offsets in entities.bin (tag at 0))
+FileRec_ControlBridge	0xe	int16	link_a	C	CControlBridge+0x17c (record offsets in entities.bin (tag at 0))
+FileRec_ControlBridge	0x10	int16	link_b	C	CControlBridge+0x17e (record offsets in entities.bin (tag at 0))
+FileRec_Decorator	size	0x28		C	formats/entities.md record bytes
+FileRec_Decorator	0x0	uint8	tag	C	entity class (record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x1	int16	id	C	level-file entity id (record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x3	int16	x	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x5	int16	y	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x7	int32	angle	C	(record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0xb	int32	scale	C	2^32/scale in memory (record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0xf	uint8	texture	C	(record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x10	uint8[3]	unk	C	read and ignored (record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x13	uint8	half_w	C	(record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x14	uint8	half_h	C	(record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x15	uint8	u0	C	(record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x16	uint8	v0	C	(record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x17	uint8	u1	C	(record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x18	uint8	v1	C	(record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x19	int16	mesh	C	-1 = flat decal (record offsets in entities.bin (tag at 0))
+FileRec_Decorator	0x1b	uint8	flag	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	size	0x28		C	formats/entities.md record bytes
+FileRec_ExpansionPoint	0x0	uint8	tag	C	entity class (record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x1	int16	id	C	level-file entity id (record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x3	int16	x	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x5	int16	y	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x7	int32	angle	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0xb	uint8	texture	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0xc	uint8[3]	unk	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0xf	uint8	half_w	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x10	uint8	half_h	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x11	uint8	u0	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x12	uint8	v0	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x13	uint8	u1	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x14	uint8	v1	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x15	int16	mesh	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x17	uint8	flag	C	(record offsets in entities.bin (tag at 0))
+FileRec_ExpansionPoint	0x18	int32	extra	I	usually -1; ore amount? (record offsets in entities.bin (tag at 0))
+FileRec_Garrison	size	0x16		C	formats/entities.md record bytes
+FileRec_Garrison	0x0	uint8	tag	C	entity class (record offsets in entities.bin (tag at 0))
+FileRec_Garrison	0x1	int16	id	C	level-file entity id (record offsets in entities.bin (tag at 0))
+FileRec_Garrison	0x3	int16	x	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Garrison	0x5	int16	y	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Garrison	0x7	int32	angle	C	(record offsets in entities.bin (tag at 0))
+FileRec_Garrison	0xb	uint8	unk	C	unused (record offsets in entities.bin (tag at 0))
+FileRec_Garrison	0xc	int16	mesh	C	(record offsets in entities.bin (tag at 0))
+FileRec_Garrison	0xe	int16	capacity	C	clamped 1..5 (record offsets in entities.bin (tag at 0))
+FileRec_Unit	size	0x16		C	formats/entities.md record bytes
+FileRec_Unit	0x0	uint8	tag	C	entity class (record offsets in entities.bin (tag at 0))
+FileRec_Unit	0x1	int16	id	C	level-file entity id (record offsets in entities.bin (tag at 0))
+FileRec_Unit	0x3	int16	x	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Unit	0x5	int16	y	C	map units (record offsets in entities.bin (tag at 0))
+FileRec_Unit	0x7	int32	angle	C	16.16 deg (record offsets in entities.bin (tag at 0))
+FileRec_Unit	0xb	uint8	type	C	(record offsets in entities.bin (tag at 0))
+FileRec_Unit	0xc	uint8	owner	C	(record offsets in entities.bin (tag at 0))
+FileRec_Unit	0xd	uint8	unk	C	CUnit+0x30 octant, always 0 (record offsets in entities.bin (tag at 0))
+FileRec_Unit	0xe	uint8	group	C	CUnit+0x11d (record offsets in entities.bin (tag at 0))
+FileRec_Unit	0xf	uint8	veterancy	C	CUnit+0x150 (record offsets in entities.bin (tag at 0))
+FileRec_Waypoint	size	0x13		C	formats/entities.md
+FileRec_Waypoint	0x0	uint8	tag	C	4 (record offsets in entities.bin (tag at 0))
+FileRec_Waypoint	0x1	int16	id	C	(record offsets in entities.bin (tag at 0))
+FileRec_Waypoint	0x3	uint16	x	C	map-to-world converted (record offsets in entities.bin (tag at 0))
+FileRec_Waypoint	0x5	uint16	y	C	(record offsets in entities.bin (tag at 0))
+FileRec_Waypoint	0x7	uint16	z	C	stored << 16 (record offsets in entities.bin (tag at 0))
+FileRec_Waypoint	0x9	int16	next	I	links waypoints into paths (record offsets in entities.bin (tag at 0))
+FileRec_Waypoint	0xb	int16	unk	I	(record offsets in entities.bin (tag at 0))
+ModelInstance	size	0x1e4		C	formats/entities.md CEntity default: main instance +0xc4 is a new 0x1e4-byte instance
+ModelInstance	0x64	int32	slot0_mesh_id	C	systems.md s1.6
+ModelInstance	0xdc	PMatrix3D	yaw_matrix	C	world.md s3 SetupRotateY
+ModelInstance	0x13c	PMatrix3D	tilt_matrix	C	world.md s3 default identity
+PlayerEconomy	size	0x1c		C	audit_fields.md s7 stride
+PlayerEconomy	0x0	int32	power_out	C	; blocks at 0x1019ac and 0x1019c8, stride 0x1c
+PlayerEconomy	0x4	int32	power_used	C	; blocks at 0x1019ac and 0x1019c8, stride 0x1c
+PlayerEconomy	0x8	int32	money	C	0x1019b4 / 0x1019d0; blocks at 0x1019ac and 0x1019c8, stride 0x1c
+PlayerEconomy	0xc	int32	unit_count	C	0x1019b8 / 0x1019d4; blocks at 0x1019ac and 0x1019c8, stride 0x1c
+PlayerEconomy	0x10	int32	unit_cap	C	; blocks at 0x1019ac and 0x1019c8, stride 0x1c
+PlayerEconomy	0x14	int32	building_count	C	; blocks at 0x1019ac and 0x1019c8, stride 0x1c
+PlayerEconomy	0x18	int32	building_cap	C	; blocks at 0x1019ac and 0x1019c8, stride 0x1c
+ProjectileRecord	size	0x58		I	at least; record starts at Projectile+0x20
+ProjectileRecord	0x0	PVector3	aim_point	C	12 bytes (offset inside the +0x20 record)
+ProjectileRecord	0x20	int32	bullet	C	(offset inside the +0x20 record)
+ProjectileRecord	0x24	int32	owner	C	(offset inside the +0x20 record)
+ProjectileRecord	0x28	int32	damage	C	(offset inside the +0x20 record)
+ProjectileRecord	0x2c	int32	speed	C	(offset inside the +0x20 record)
+ProjectileRecord	0x30	int32	field_30	C	never read (offset inside the +0x20 record) | alt: bullet_field3
+ProjectileRecord	0x34	int32[2]	target_id	C	+0x34/+0x38 (offset inside the +0x20 record)
+ProjectileRecord	0x3c	int32[2]	shooter_id	C	+0x3c/+0x40 (offset inside the +0x20 record)
+ProjectileRecord	0x54	uint8	hit	C	(offset inside the +0x20 record) | alt: hit_flag
+enum:BuildingStatus	3		DESTROYED	C	audit_fields.md s2 SetStatus(3) on kill
+enum:BuildingStatus	4		C4_PLANTED	C	audit_fields.md s2 runs only FUN_00006914; refuses all but 3
+enum:BuildingStatus	5		SELLING	C	audit_fields.md s2 sale
+enum:BuildingStatus	6		DELIVERING	C	audit_fields.md s2 delivery animation (unit leaves factory)
+enum:BuildingStatus	0		NORMAL	C	combat.md CBuilding +0x28
+enum:BuildingStatus	1		ACTIVE_SCAN	C	combat.md CBuilding +0x28
+enum:BuildingStatus	2		FIRING	C	combat.md CBuilding +0x28
+enum:BuildingType	0		CONSTRUCTION_YARD	C	formats/entities.md building types; Soviet/Allied/Japan
+enum:BuildingType	1		POWER_PLANT	C	formats/entities.md building types; Soviet reactor; Japan instant generator
+enum:BuildingType	2		ORE_REFINERY	C	formats/entities.md building types; Soviet foundry
+enum:BuildingType	3		BARRACKS	C	formats/entities.md building types; Allied boot camp; Japan instant dojo
+enum:BuildingType	4		WAR_FACTORY	C	formats/entities.md building types; Allied armor facility; Japan mecha bay
+enum:BuildingType	5		TESLA_COIL	C	formats/entities.md building types; Allied prism tower; Japan waveforce tower
+enum:BuildingType	7		BATTLE_LAB	C	formats/entities.md building types; Japan nanotech mainframe
+enum:BuildingType	8		RADAR	C	formats/entities.md building types; soviet_radar mesh, neutral capturable
+enum:BuildingType	10		SENTRY_GUN	C	formats/entities.md building types; Japan defender
+enum:BuildingType	13		AIRFIELD	C	formats/entities.md building types;
+enum:BuildingType	14		OUTPOST	C	formats/entities.md building types; Soviet sputnik / Allied prospector / Japan expander outpost; the deployed vehicle is a CGarrison (FUN_0001900c)
+enum:BuildingType	15		ACADEMY	C	academy, neutral capturable
+enum:BuildingType	16		HOSPITAL	C	hospital, neutral capturable
+enum:BuildingType	6		TURRET	I	formats/entities.md building types; unused (Japan waveforce turret part)
+enum:BuildingType	9		WEAPON	I	formats/entities.md building types; unused
+enum:BuildingType	11		SENTRY_TURRET	I	formats/entities.md building types; part, not placed
+enum:BuildingType	12		SENTRY_BARREL	I	formats/entities.md building types; part, not placed
+enum:EntityClass	0		DECORATOR	C	formats/entities.md CDecorator static prop/decal, slots 480-1479
+enum:EntityClass	2		ANIM_DECORATOR	C	formats/entities.md CAnimDecorator, slots 1594-1657
+enum:EntityClass	4		WAYPOINT	C	formats/entities.md not an entity, table of 96
+enum:EntityClass	5		UNIT	C	formats/entities.md CUnit slots 0-127
+enum:EntityClass	6		BUILDING	C	formats/entities.md CBuilding 128-255
+enum:EntityClass	8		BRIDGE	C	formats/entities.md CBridge 1540-1549
+enum:EntityClass	9		CONTROL_BRIDGE	C	formats/entities.md CControlBridge 1550-1569
+enum:EntityClass	10		EXPANSION_POINT	C	formats/entities.md CExpansionPoint 1570-1579
+enum:EntityClass	11		GARRISON	C	formats/entities.md CGarrison 1480-1539
+enum:EntityClass	108		AREA	C	formats/entities.md trigger/script area, not an entity, table of 32
+enum:EntityClass	255		FREE	C	formats/entities.md set by FUN_00012698
+enum:EntityClass	103		PROJECTILE	C	generic pool
+enum:EntityClass	13		PROJECTILE	I	formats/entities.md class 13: +0x20 object holds max hp; generic pool 256-479 (CEntity)
+enum:EntityClass	14		SUPER_WEAPON	I	formats/entities.md slots 1580-1593, constructor FUN_00059e40; class name CSWeapon assumed
+enum:EntityClass	7		CLASS7	I	bit 4 target; not in levels
+enum:EntityFlag	16		HIDDEN	C	formats/entities.md / audit_fields.md not drawn; set by SetDrawn(0)
+enum:EntityFlag	2048		FIRE_ON_MOVE	C	formats/entities.md / audit_fields.md vt+0xd0
+enum:EntityFlag	4096		BUILDING_FLAG	C	formats/entities.md / audit_fields.md record flag != 0; latched by fog flag
+enum:EntityFlag	8192		BARREL_PROOF	C	formats/entities.md / audit_fields.md spared by barrel splash
+enum:EntityFlag	65536		FOGGED	C	formats/entities.md / audit_fields.md
+enum:EntityFlag	262144		SIDE_STEP	C	formats/entities.md / audit_fields.md resume saved order at end
+enum:EntityFlag	524288		INSIDE_CONTAINER	C	formats/entities.md / audit_fields.md set with 0x800 on garrison entry
+enum:EntityFlag	16384		NO_AUTO_TARGET	C	CUnit+0x24
+enum:EntityFlag	32768		UNTARGETABLE	C	CUnit+0x24
+enum:EntityFlag	131072		ARRIVED	C	CUnit+0x24
+enum:EntityFlag	1024		NOT_GROUPABLE	C	formats/scripts.md s5 SetFlags / ai.md s5.2 bits of entity +0x24
+enum:EntityFlag	8		SKIP_UPDATE	I	formats/entities.md / audit_fields.md building: update skipped (not read for buildings); unit: update returns at once
+enum:EntityFlag	128		IGNORE_PLAYER_ORDERS	I	CUnit+0x24
+enum:Faction	3		RANDOM_UNRESOLVED	C	audit_callsites.md s3 FUN_00058194 resolves faction 3
+enum:Faction	0		SOVIET	C	CUnit+0x40, building side
+enum:Faction	1		ALLIED	C	CUnit+0x40, building side
+enum:Faction	2		JAPAN	C	CUnit+0x40, building side
+enum:Owner	0		HUMAN	C	CUnit+0x04
+enum:Owner	1		COMPUTER	C	CUnit+0x04
+enum:Owner	2		NEUTRAL	C	CUnit+0x04
+enum:Owner	3		NONE	I	formats/entities.md CEntity default owner for props / empty garrison
+enum:UnitOrder	8		SCRIPT_PATH	C	audit_fields.md scripted path, +0xb90/+0xb94
+enum:UnitOrder	1		GUARD	C	combat.md 0; movement.md calls 5 hold (I), combat.md die (C); order 0 acts as guard default
+enum:UnitOrder	2		MOVE	C	combat.md 0; movement.md calls 5 hold (I), combat.md die (C); order 0 acts as guard default
+enum:UnitOrder	3		ATTACK	C	combat.md 0; movement.md calls 5 hold (I), combat.md die (C); order 0 acts as guard default
+enum:UnitOrder	4		ENTER_GARRISON	C	combat.md 0; movement.md calls 5 hold (I), combat.md die (C); order 0 acts as guard default
+enum:UnitOrder	5		DIE	C	combat.md 0; movement.md calls 5 hold (I), combat.md die (C); order 0 acts as guard default
+enum:UnitOrder	6		SPECIAL_ON_BUILDING	C	combat.md 0; movement.md calls 5 hold (I), combat.md die (C); order 0 acts as guard default
+enum:UnitOrder	7		SET_TARGET	C	combat.md 0; movement.md calls 5 hold (I), combat.md die (C); order 0 acts as guard default
+enum:UnitOrder	9		ATTACK_MOVE	I	audit_fields.md +0xc74 flag
+enum:UnitStatus	0		IDLE	C	
+enum:UnitStatus	1		MOVE	C	
+enum:UnitStatus	2		AIM	C	
+enum:UnitStatus	3		DYING	C	
+enum:UnitStatus	4		CORPSE	C	
+enum:UnitStatus	5		PATH_WAIT	C	
+enum:UnitStatus	6		SPECIAL_ACTION	C	C4 (combat.md; movement.md calls 6-9 attack phases I)
+enum:UnitStatus	7		FIRING	C	
+enum:UnitStatus	8		REMOVED	C	hidden/inside; counter 20
+enum:UnitStatus	9		VANISH	C	uses column 6
+enum:UnitType	0		CONSCRIPT	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	1		HEAVY_TANK	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	3		APOCALYPSE_TANK	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	4		SOVIET_ENGINEER	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	7		BEAR	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	9		ROCKET_TROOPER	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	10		PEACEMAKER	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	11		PRISM_TANK	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	12		DOG	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	13		PALADIN	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	16		KIROV	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	17		MIG	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	18		ALLIED_ENGINEER	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	19		JET_FIGHTER	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	22		CENTURY_BOMBER	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	24		FLAK_TROOPER	C	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	2		TESLA_TROOPER	C	stats.md row mapping
+enum:UnitType	5		NATASHA	C	stats.md row mapping
+enum:UnitType	6		TANYA	C	stats.md row mapping
+enum:UnitType	15		SPUTNIK	C	stats.md row mapping
+enum:UnitType	20		TWINBLADE	C	stats.md row mapping
+enum:UnitType	21		SPECIAL_TRANSPORTER	C	campaign, 3500 hp
+enum:UnitType	23		PROSPECTOR	C	stats.md row mapping
+enum:UnitType	25		LEGIONNAIRE	C	stats.md row mapping
+enum:UnitType	27		SHINOBI	C	stats.md row mapping
+enum:UnitType	28		IZUMI	C	stats.md row mapping
+enum:UnitType	29		IMPERIAL_WARRIOR	C	stats.md row mapping
+enum:UnitType	30		TANKBUSTER	C	stats.md row mapping
+enum:UnitType	31		JAPANESE_ENGINEER	C	stats.md row mapping
+enum:UnitType	32		ROCKET_ANGEL	C	stats.md row mapping
+enum:UnitType	33		TSUNAMI_TANK	C	stats.md row mapping
+enum:UnitType	34		WAVEFORCE_ARTILLERY	C	script WAVEFORCE
+enum:UnitType	35		EXPANDER	C	stats.md row mapping
+enum:UnitType	36		SKY_WING	C	stats.md row mapping
+enum:UnitType	37		JET_TENGU	C	stats.md row mapping
+enum:UnitType	38		CHOPPER_VX	C	japan_chopper_vx meshes
+enum:UnitType	26		ALLIED_HELLI	C	formats/scripts.md s1.2 UNIT_TYPE_ symbols; 15/23/35 are the expansion vehicles (ai.md s4.3)
+enum:UnitType	8		UNKNOWN_8	I	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes
+enum:UnitType	14		UNKNOWN_14	I	formats/entities.md unit types table; C = also confirmed from compiled script opcodes (S); 8/14 reuse Natasha meshes

@@ -1,0 +1,6 @@
+# the web page over the game (web_and_store.mm)
+_g_WebViewBack 0x10477c
+_g_WebViewBar 0x104780
+_g_WebView 0x104784
+_g_StoreBadgesCount 0x101840
+_g_ScreenSize 0x4de3dc

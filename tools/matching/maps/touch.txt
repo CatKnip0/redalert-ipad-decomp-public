@@ -1,0 +1,5 @@
+__ZN14CKeyControllerC1Ev 0x3d888
+_g_SquadAircraft 0x101b40
+_g_SquadArmour0 0x101b50
+_g_SquadArmourOther 0x101b60
+__ZN16cHUDTouchSurface9OnMinimapEii 0x37530

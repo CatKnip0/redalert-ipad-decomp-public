@@ -1,0 +1,14 @@
+# overloaded constructors of the network layer
+__ZN4GAPI12MemoryStreamC2Ev 0xb49bc
+__ZN4GAPI12MemoryStreamC1Ev 0xb49dc
+__ZN4GAPI12MemoryStreamC2Em 0xb4a34
+__ZN4GAPI12MemoryStreamC1Em 0xb4a4c
+
+# FD_ISSET of <sys/select.h>
+__ZL17__darwin_fd_issetiPK6fd_set 0xb3bbc
+__ZN4GAPI8SocketBtD0Ev 0xb3aa8
+__ZN4GAPI8SocketBtD1Ev 0xb3acc
+data_LLSDA171 0xf6fc8
+__ZTVN4GAPI8SocketBtE 0xfb4a4
+data_LLSDA182 0xf6fd8
+data_LLSDA175 0xf6fc8

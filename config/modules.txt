@@ -1,0 +1,302 @@
+# Module map: which src/ directory a function's file goes to.
+#   class:<glob>   C++ / Obj-C class (Ghidra namespace); the file is src/<module>/<Class>.c
+#   prefix:<text>  free function whose name starts with <text>; the file is src/<module>/<file>.c
+#   file:<lo>-<hi> free functions in that address run that no class or prefix rule places
+#   range:<lo>-<hi> fallback for unnamed code in that address range (used only when the neighbours
+#                  do not agree on a file; see docs/conventions.md)
+# First match wins. Columns: pattern module [file for prefix rules]
+
+# --- game objects (CEntity hierarchy) ---
+class:ISceneNode        game/entity
+class:CEntity           game/entity
+class:CBuilding         game/entity
+class:CUnit             game/entity
+class:CSWeapon          game/entity
+class:CDecorator        game/entity
+class:CAnimDecorator    game/entity
+class:CGarrison         game/entity
+class:CBridge           game/entity
+class:CControlBridge    game/entity
+class:CExpansionPoint   game/entity
+class:cBuildingShadow   game/entity
+prefix:Projectile_      game/entity   projectile
+prefix:Building_        game/entity   building_funcs
+prefix:Beam_            game/entity   beam
+prefix:EntityCount_     game/entity   entity_count
+prefix:Sabotage_        game/entity   sabotage
+prefix:Spawn            game/entity   spawn
+
+# --- classes known by name from the iPhone version 1.0.6 ---
+class:cFastCQueue*      hud
+class:Event             audio
+class:UtilEntity        game/level
+class:Level             game/level
+class:Script            game/script
+class:ScriptInstructions game/script
+class:Rectangle         game/util
+class:XSprite           render/sprites
+class:Utils             game/util
+class:NetPacker         net
+class:CSpriteActor      render/mesh
+class:StringDictionary  game/level
+class:SHookAnim         game/util
+class:SMesh             app/sdk
+
+# --- movement, pathfinding, collision ---
+class:cCollisionManager game/move
+class:cColPair          game/move
+class:CPriorityQueue*   game/move
+class:CIdxPriorityQueue game/move
+class:Path              game/move
+class:Trajectory        game/move
+prefix:Pathfinder_      game/move     pathfinder
+prefix:PathRequest_     game/move     path_request
+prefix:Order_           game/move     orders
+
+# --- computer player, scripts, economy ---
+class:Player            game/ai
+class:MasterAI          game/ai
+class:OnlinePlayer      net
+prefix:ScriptOp_        game/script   script_ops
+prefix:Script_          game/script   script
+prefix:Production       game/economy  production
+prefix:Refund           game/economy  production
+
+# --- level, terrain, world ---
+class:CLevelInfo        game/level
+class:CLevelStore       game/level
+class:CTerrainSceneNode render/terrain
+class:CTerrainPatch     render/terrain
+class:CTerrainEOS       render/terrain
+class:CSceneManager     render/scene
+class:CAutoVec*         game/util
+class:CList_*           game/util
+class:cStrHash          game/util
+class:cHNod             game/util
+prefix:Terrain_         render/terrain terrain
+prefix:World            game/level    world
+prefix:CAutoVec_        game/util     autovec
+prefix:Crc16_           game/util     crc16
+prefix:Vec16_           game/util     fixed_math
+prefix:Vec_             game/util     fixed_math
+prefix:Matrix_          game/util     fixed_math
+
+# --- HUD, input, text ---
+class:cHUD*             hud
+class:cHudMsg           hud
+class:CTextManager      hud
+class:CKeyController    hud
+prefix:HUD_             hud           hud
+prefix:Selection_       hud           selection
+prefix:Touch_           hud           touch
+prefix:Text_            hud           text
+
+# --- front end (menus) and app ---
+class:CRedAlert3        app
+class:CCamera           render/camera
+class:SDK*              app/sdk
+class:VpadDesigner      app/sdk
+class:Vector            app/sdk
+class:Object            app/sdk
+class:Property          app/sdk
+class:SmeObject         app/sdk
+class:CBaseMenu         menu
+class:MenuManager       menu
+class:Menu*             menu
+class:CMenu*            menu
+class:Panel             menu
+class:ScrollText*       menu
+class:ScrollBar         menu
+class:MTFScrollText     menu
+class:GameButton*       menu
+class:ListBox           menu
+class:ListButton        menu
+class:RadioButton       menu
+class:Scroller          menu
+class:Slider            menu
+class:Container         menu
+class:ComboBox          menu
+class:Counter           menu
+class:SpriteFrame       menu
+class:Label             menu
+class:SunRays           menu
+prefix:Game_            app           game
+prefix:Options_         app           options
+prefix:Camera_          render/camera camera
+prefix:Sme_             app/sdk       sme
+
+# --- rendering, particles, meshes ---
+class:CParticle*        render/particles
+class:CMeshKeyFrame*    render/mesh
+prefix:Sprite_          render/sprites sprites
+prefix:SpriteBatch_     render/sprites sprites
+prefix:TextureCache_    render/sprites texture_cache
+prefix:Instance_        render/mesh   instances
+prefix:AnimPlayer_      render/mesh   anim_player
+prefix:SceneRing_       render/scene  scene_ring
+
+# --- audio ---
+class:AudioDevice       audio
+class:AudioChannel*           audio
+class:VBRAudioChannel*        audio
+class:PCMAudioChannel*        audio
+class:AudioMessageQuerry audio
+class:IAudio            audio
+class:PCMFile           audio
+class:PCMPlayer         audio
+class:VBRFile           audio
+class:MP3Player         audio
+class:MediaPlayer       audio
+class:IPodWatcher       audio
+class:File              audio
+prefix:Voice_           audio         voice
+prefix:AudioQueue_      audio         audio_queue
+prefix:Play             audio         play
+
+# --- network / multiplayer ---
+class:GAPI::*           net/gapi
+class:GameClient        net
+class:GameServer        net
+class:WifiInterface     net
+class:SocketBtDelegate  net
+
+# --- engine library (P*), shipped with symbols ---
+class:P*                engine
+class:GLES              engine/gles
+class:PRand             engine
+
+# --- third-party libraries ---
+class:TiXml*            lib/tinyxml
+class:SBJson*           lib/json
+class:SBJSON            lib/json
+
+# --- iOS app shell and online services (Obj-C) ---
+class:iFuseAppDelegate  ios
+class:EAGLView          ios
+class:MyViewController  ios
+class:EAMTX_*           ios/eamtx
+class:DMG*              ios/dmg
+class:NS*               ios/foundation_calls
+class:UI*               ios/foundation_calls
+class:CA*               ios/foundation_calls
+class:EAGLContext       ios/foundation_calls
+class:GK*               ios/foundation_calls
+class:MP*               ios/foundation_calls
+
+# --- free functions the other rules do not place, by the first and last address of each run ---
+file:0x000020f4-0x00002139         app              main
+file:0x00002150-0x00002151         engine           entry
+file:0x0000242c-0x0000242d         menu             menu_misc
+file:0x00003a2c-0x00003a2d         app              main
+file:0x0000636c-0x00006375         game/entity      entity_misc
+file:0x0000637c-0x00006469         game/util        fixed_math
+file:0x0000baa8-0x0000baa9         hud              hud_message
+file:0x0000bc14-0x0000bc15         audio            play
+file:0x0000cc8c-0x0000cc8d         game/entity      superweapon
+file:0x000114bc-0x000114c1         game/entity      entity_misc
+file:0x00011704-0x00011705         game/entity      entity_misc
+file:0x00011c54-0x000120c1         game/entity      entity_misc
+file:0x00012b38-0x00012b39         game/entity      entity_misc
+file:0x00012fec-0x00012fed         game/entity      targeting
+file:0x00014d0c-0x00015a89         game/entity      projectile
+file:0x0001e6c8-0x0001e6c9         game/util        fixed_math
+file:0x0001f8d0-0x0001f8e5         game/level       areas
+file:0x0001fa74-0x0001fb69         game/level       areas
+file:0x000206f4-0x00020765         hud              hud_misc
+file:0x0002096c-0x0002096d         hud              hud_misc
+file:0x00020b78-0x00020bfd         hud              hud_misc
+file:0x00021b84-0x00021b85         hud              hud_misc
+file:0x00024168-0x00024169         hud              hud_misc
+file:0x00026ae8-0x00026ae9         hud              hud_misc
+file:0x000346f4-0x000346f5         hud              hud_misc
+file:0x00036750-0x00036751         hud              hud_misc
+file:0x00036990-0x00036991         game/level       mission
+file:0x00036ac8-0x00036b01         hud              hud_message
+file:0x00036bc8-0x00036c11         audio            voice
+file:0x0003c8a0-0x0003c8a1         hud              hud_misc
+file:0x0003c9d0-0x0003c9d1         hud              text
+file:0x0003e434-0x0003e459         game/level       stats_tables
+file:0x0003e72c-0x0003e959         game/level       stats_tables
+file:0x0003eb88-0x0003eb89         game/level       game_state
+file:0x0003ec38-0x0003f141         game/level       game_state
+file:0x0003f2c8-0x0003f2c9         game/economy     repair
+file:0x0003f494-0x0003f875         game/level       game_state
+file:0x0003f93c-0x0003f93d         game/economy     repair
+file:0x0003fcb4-0x0003fcb5         game/level       game_state
+file:0x0003fe80-0x00058195         game/level       game_state
+file:0x00058480-0x00058a6d         game/level       load_level
+file:0x00058e0c-0x00059055         game/economy     production
+file:0x00059808-0x00059809         game/economy     production
+file:0x00059fd0-0x0005a02d         game/economy     production
+file:0x0005b960-0x0005b961         game/move        pathfinder
+file:0x0005e428-0x0005f56d         game/script      script
+file:0x0005fe80-0x000604c1         game/script      script
+file:0x00065ff4-0x00066059         game/util        array
+file:0x00066e98-0x00066e99         render/particles particle_manager
+file:0x00067edc-0x00067edd         game/util        fixed_math
+file:0x0006ae08-0x0006ae49         app              app_misc
+file:0x0006ae78-0x0006aeb9         app              app_misc
+file:0x0006c2c4-0x0006ca35         app              draw_world
+file:0x00071b90-0x00071d61         app              app_misc
+file:0x00074960-0x00074961         render/mesh      mesh_step
+file:0x00074f8c-0x00074f8d         game/util        fixed_math
+file:0x000757e4-0x000757e5         render/scene     scene_pick
+file:0x00075bb0-0x00075e69         app/sdk          input_queue
+file:0x0007686c-0x0007686d         app/sdk          sdk_graphics
+file:0x00077348-0x0007792d         app/sdk          sdk_graphics
+file:0x00077b78-0x00077b79         app/sdk          sdk_graphics
+file:0x00078448-0x000784d9         app/sdk          sdk_graphics
+file:0x00078cc0-0x0007a549         app/sdk          image
+file:0x0007b09c-0x0007b09d         app/sdk          sdk_app
+file:0x0007b43c-0x0007b4dd         app/sdk          sdk_app
+file:0x0007e2c4-0x0007e565         app/sdk          sdk_graphics
+file:0x00080088-0x0008019d         app/sdk          image
+file:0x000804b8-0x000804b9         render/sprites   sprite_sheet
+file:0x00082fa4-0x000838a9         render/sprites   sprite_sheet
+file:0x00085630-0x00085631         render/terrain   map_coords
+file:0x00085dfc-0x00085dfd         render/terrain   fog_ghost
+file:0x00089418-0x00089419         render/terrain   terrain
+file:0x0008c3c0-0x0008c455         render/terrain   terrain
+file:0x0008c7f0-0x0008c861         render/terrain   map_coords
+file:0x0008c9fc-0x0008cc0d         render/terrain   tilemap
+file:0x0008d2e4-0x0008f365         lib/zlib         zlib_122
+file:0x000912a0-0x00091519         net              messages
+file:0x00091560-0x00091561         net              net_address
+file:0x0009ceec-0x0009ceed         game/util        fixed_math
+file:0x000a048c-0x000a048d         game/move        priority_queue
+file:0x000a0ac8-0x000a0c51         audio            pcm_mix
+file:0x000a1c04-0x000a1c05         audio            bundle_url
+file:0x000a9f88-0x000a9f89         render/mesh      sme_mesh
+file:0x000aa24c-0x000aa4f9         game/level       campaign_save
+file:0x000ac39c-0x000ad439         ios              web_and_store
+file:0x000ada78-0x000adabd         game/util        fixed_math
+file:0x000b3bbc-0x000b3bbd         net/gapi         fd_set
+file:0x000b4aec-0x000b4c19         net              net_address
+file:0x000b4cfc-0x000b53c5         game/level       map_index
+file:0x000b848c-0x000b848d         engine           draw_surface
+file:0x000b92f0-0x000b932d         engine           pol_loader
+file:0x000b9e20-0x000b9e21         engine           pol_loader
+file:0x000bf358-0x000c04cf         engine/gles      copy_texture
+file:0x000c2148-0x000c2161         engine           pstdlib
+file:0x000c2294-0x000c25bb         engine           pstdlib
+file:0x000c270c-0x000c270d         engine           pstdlib
+file:0x000c2776-0x000c30c1         engine           pstdlib
+file:0x000c323c-0x000c3319         engine           pstdlib
+file:0x000c44b8-0x000c4675         engine           pmath
+file:0x000c46c4-0x000c4909         engine           pmath
+file:0x000c51f4-0x000c8e81         lib/zlib         zlib_123
+file:0x000c96a8-0x000c96a9         engine           system_iphone
+file:0x000c9a8c-0x000c9d51         engine           system_iphone
+file:0x000ca710-0x000ca7e9         engine           system_iphone
+file:0x000cdc1c-0x000cdc1d         lib/tinyxml      ctype
+file:0x000d253c-0x000d7039         ios/eamtx        mtx
+file:0x000dcb14-0x000dcfb5         ios/dmg          mtx_dmg
+file:0x000e077c-0x000e07b5         lib              switch_helpers
+
+# --- address ranges for code the neighbours cannot place ---
+range:0x00002000-0x00002138 app
+range:0x00002138-0x00059000 game
+range:0x00059000-0x00064000 game/ai
+range:0x00064000-0x000b5000 game
+range:0x000b5000-0x000d8000 engine
+range:0x000d8000-0x000e1000 lib

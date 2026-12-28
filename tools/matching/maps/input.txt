@@ -1,0 +1,11 @@
+# what a gesture does
+_g_Hud 0x101974
+_g_SelectionManager 0x101978
+_g_ScriptCameraSpeed 0x1018a8
+_g_FrameDtSeconds 0x103c70
+_g_ScreenWidth 0x103cd8
+_g_ScreenHeight 0x103cdc
+__Z11cHUD_ScrollP4cHUD11FingerPoint 0x21560
+__Z16cHUD_RadarScrollP4cHUD11FingerPoint 0x21058
+__Z15Order_GroupMoveP17CSelectionManager8PVector3ih 0x25ee8
+__ZN7CCamera14AccumulateDragE11FingerPointb 0x50c4

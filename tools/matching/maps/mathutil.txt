@@ -1,0 +1,10 @@
+__ZmliRK8PVector3 0x8f37c
+__ZplRK8PVector3S1_ 0x6158
+__ZmiRK8PVector3S1_ 0x61a4
+__ZngRK8PVector3 0x61f0
+__ZmlRK8PVector3i 0x6230
+_g_PRandState 0x4e1848
+__ZL12g_LinePoints 0x103cf0
+__ZL13g_LineColours 0x103ce8
+__Z41__static_initialization_and_destruction_0ii 0x20f4
+__GLOBAL__I_g_PRandState 0x212c

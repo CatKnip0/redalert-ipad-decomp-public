@@ -1,0 +1,241 @@
+# Sources of the matching build (tools/matching/build.py).
+#   set <name> <Apple GCC build> <flags>
+#   (@sdk4.2, @sdk4.2-old: with the headers of that iOS SDK, see sdk.sh)
+#   <source> <set> [map=<file with "symbol address">] [more flags]
+set game   5666.3  -marm -fPIC -Os -march=armv7-a -fvisibility=hidden -fvisibility-inlines-hidden
+set netgame 5666.3  -marm -fPIC -Os -march=armv7-a -fvisibility=hidden -fvisibility-inlines-hidden -miphoneos-version-min=3.2 @sdk4.2
+set arm    5575.11 -marm -fPIC -Os -march=armv6k -miphoneos-version-min=2.0
+set thumb  5493    -mthumb -fPIC -Os -march=armv6k
+set ios    5666.3  -marm -fPIC -Os -march=armv7-a -fobjc-abi-version=2 -miphoneos-version-min=3.2 -D_FORTIFY_SOURCE=0 @sdk4.2
+# The engine's Objective-C file: Apple GCC 4.0.1, like the rest of the engine library.
+set ios_engine 5493 -mthumb -fPIC -Os -march=armv6k -fobjc-abi-version=2 -miphoneos-version-min=2.0 @sdk4.2-old
+# The JSON library (Objective-C, Thumb): no scheduling of the function entry.
+set objc_thumb 5575.11 -mthumb -fPIC -Os -march=armv6k -fobjc-abi-version=2 -miphoneos-version-min=2.0 @sdk4.2-old
+# EA's library (mtx, DMG): Thumb-2 from the current compiler.
+set thumb2 5666.3  -mthumb -fPIC -Os -march=armv7-a -fobjc-abi-version=2 -miphoneos-version-min=3.2 -D_FORTIFY_SOURCE=0 @sdk4.2
+# The engine library: Apple GCC 4.0.1.
+set engine 5493    -mthumb -fPIC -Os -march=armv6k
+# The same compilers with the qsort of Mac OS X (mac_sort.sh): right for both copies of zlib, and probably for everything.
+set game_mac   5666.3-mac -marm -fPIC -Os -march=armv7-a -fvisibility=hidden -fvisibility-inlines-hidden
+set engine_mac 5493-mac   -mthumb -fPIC -Os -march=armv6k
+
+matching/pilot.cpp                              game   map=tools/matching/maps/common.txt map=tools/matching/maps/pilot.txt
+matching/ios/iFuseAppDelegate.mm                ios -fno-builtin-strcpy    map=tools/matching/maps/common.txt map=tools/matching/maps/ios.txt map=tools/matching/maps/rest1.txt
+matching/ios/EAGLView.m                         ios_engine map=tools/matching/maps/common.txt map=tools/matching/maps/ios.txt map=tools/matching/maps/rest1.txt map=tools/matching/maps/eaglview.txt
+matching/ios/web_and_store.mm               ios map=tools/matching/maps/common.txt map=tools/matching/maps/ios.txt map=tools/matching/maps/web_and_store.txt
+matching/ios/eamtx/mtx.mm                thumb2 grows=__Z15generateSessionv map=tools/matching/maps/common.txt map=tools/matching/maps/eamtx.txt
+matching/ios/eamtx/EAMTX_Banner.m        thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/eamtx.txt
+matching/ios/eamtx/EAMTX_Ticker.m        thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/eamtx.txt
+matching/ios/eamtx/EAMTX_Message.m       thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/eamtx.txt
+matching/ios/eamtx/EAMTX_UserInfo.m      thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/eamtx.txt
+matching/ios/eamtx/EAMTX_Network.mm thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/eamtx.txt
+matching/ios/eamtx/EAMTX_Controller.mm thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/eamtx.txt
+matching/ios/main.m                             ios    map=tools/matching/maps/common.txt map=tools/matching/maps/main.txt
+matching/game/CBuilding.cpp                     game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/buildings.txt
+matching/game/building_funcs.cpp                game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt
+matching/game/CExpansionPoint.cpp               game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/ai_economy.txt
+matching/game/CUnit.cpp                         game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt
+matching/game/Path.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/path.txt
+matching/game/pathfinder.cpp                    game declare=2   map=tools/matching/maps/common.txt map=tools/matching/maps/pathfinding.txt
+matching/game/orders.cpp                        game   map=tools/matching/maps/common.txt map=tools/matching/maps/orders.txt
+matching/game/projectile.cpp                    game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/combat.txt
+matching/game/CEntity.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/entities.txt
+matching/game/CDecorator.cpp  game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/entities.txt
+matching/game/ISceneNode.cpp                    game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/entities.txt
+matching/game/entity_misc.cpp                   game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/entities.txt
+matching/game/script_ops.cpp                    game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt
+matching/game/targeting.cpp                     game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/combat.txt
+matching/game/beam.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/combat.txt
+matching/game/areas.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/combat.txt
+matching/game/CSWeapon.cpp                      game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/combat.txt
+matching/game/MasterAI.cpp                      game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/ai_economy.txt
+matching/game/Player.cpp                        game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/ai_economy.txt
+matching/net/CircularMessageBuffer.cpp          ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/DTPeer.cpp                         ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/GameAddressBT.cpp                  ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/GameAddressTCP.cpp                 ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/GameConnection.cpp                 ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/GameConnectorBT.cpp                ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/GameConnectorTCP.cpp               ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/MemoryStream.cpp                   ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/SocketBt.cpp                       ios    -fvisibility=hidden -fvisibility-inlines-hidden map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/SocketBt_iphone.mm                 ios -fobjc-exceptions -fvisibility=hidden -fvisibility-inlines-hidden map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt map=tools/matching/maps/netgame.txt
+matching/net/SocketTcp.cpp                      ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/SocketUdp.cpp                      ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+matching/net/net_address.cpp                    ios    map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt
+
+# public libraries (setup.sh fetches them)
+matching/engine/PFillRect16.cpp                 arm    map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/custom_fprintf.cpp              arm    map=tools/matching/maps/common.txt map=tools/matching/maps/engine_tinyxml.txt
+$RA_MATCH/src/zlib_engine_cut/adler32.c              engine_mac -DNO_GZIP -include $TOOLS/include/zlib_engine.h map=tools/matching/maps/common.txt map=tools/matching/maps/zlib_thumb.txt
+$RA_MATCH/src/zlib_engine_cut/deflate.c              engine_mac -DNO_GZIP -include $TOOLS/include/zlib_engine.h map=tools/matching/maps/common.txt map=tools/matching/maps/zlib_thumb.txt
+$RA_MATCH/src/zlib_engine_cut/inffast.c              engine_mac -DNO_GZIP -include $TOOLS/include/zlib_engine.h map=tools/matching/maps/common.txt map=tools/matching/maps/zlib_thumb.txt
+$RA_MATCH/src/zlib_engine_cut/inflate.c              engine_mac -DNO_GZIP -include $TOOLS/include/zlib_engine.h map=tools/matching/maps/common.txt map=tools/matching/maps/zlib_thumb.txt
+$RA_MATCH/src/zlib_engine_cut/inftrees.c             engine_mac -DNO_GZIP -include $TOOLS/include/zlib_engine.h map=tools/matching/maps/common.txt map=tools/matching/maps/zlib_thumb.txt
+$RA_MATCH/src/zlib_engine_cut/trees.c                engine_mac -DNO_GZIP -include $TOOLS/include/zlib_engine.h map=tools/matching/maps/common.txt map=tools/matching/maps/zlib_thumb.txt
+$RA_MATCH/src/zlib_engine_cut/zutil.c                engine_mac -DNO_GZIP -include $TOOLS/include/zlib_engine.h map=tools/matching/maps/common.txt map=tools/matching/maps/zlib_thumb.txt
+$RA_MATCH/src/zlib_game_cpp/all.cpp                game_mac -fno-builtin -DNO_GZIP -DPKZIP_BUG_WORKAROUND -fno-inline -include $TOOLS/include/zlib_game.h map=tools/matching/maps/zlib_game.txt
+$RA_MATCH/src/tinyxml_engine/tinystr.cpp        arm    -fexceptions -fvisibility-inlines-hidden -fno-builtin-fprintf map=tools/matching/maps/common.txt map=tools/matching/maps/engine_tinyxml.txt
+$RA_MATCH/src/tinyxml_engine/tinyxml.cpp        arm    -fno-builtin-fprintf -include $TOOLS/include/engine_new.h map=tools/matching/maps/common.txt map=tools/matching/maps/engine_tinyxml.txt
+$RA_MATCH/src/tinyxml_engine/tinyxmlparser.cpp  arm    -fno-builtin-fprintf -include $TOOLS/include/engine_new_scalar.h map=tools/matching/maps/common.txt map=tools/matching/maps/engine_tinyxml.txt
+$RA_MATCH/src/tinyxml_engine/tinyxmlerror.cpp   arm    -fno-builtin-fprintf -include $TOOLS/include/engine_new.h map=tools/matching/maps/common.txt map=tools/matching/maps/engine_tinyxml.txt
+matching/game/script.cpp                       game    map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt
+matching/game/cCollisionManager.cpp             game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/collision.txt
+matching/game/containers.cpp                           game   map=tools/matching/maps/common.txt map=tools/matching/maps/collision.txt map=tools/matching/maps/containers.txt
+matching/game/crc16.cpp                                game   map=tools/matching/maps/common.txt map=tools/matching/maps/collision.txt
+matching/game/CLevelInfo.cpp                           game   map=tools/matching/maps/common.txt map=tools/matching/maps/collision.txt map=tools/matching/maps/levelinfo.txt
+matching/game/campaign_save.cpp                        game   map=tools/matching/maps/common.txt map=tools/matching/maps/collision.txt
+matching/game/CLevelStore.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/hudclasses.txt map=tools/matching/maps/touch.txt map=tools/matching/maps/ai_economy.txt
+matching/game/CKeyController.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hudclasses.txt map=tools/matching/maps/touch.txt map=tools/matching/maps/rest1.txt
+matching/game/hud_misc.cpp                             game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hudclasses.txt map=tools/matching/maps/hud_misc.txt
+matching/game/hud_message.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hudclasses.txt map=tools/matching/maps/rest1.txt
+matching/game/hud_controls.cpp                         game declare=20 declare=1   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hudclasses.txt map=tools/matching/maps/batch.txt map=tools/matching/maps/sprites.txt map=tools/matching/maps/hud_rest.txt
+matching/game/hud_ctors.cpp                         game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hudclasses.txt
+matching/game/game_state.cpp                    game declare=4 map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt map=tools/matching/maps/ai_economy.txt map=tools/matching/maps/combat.txt map=tools/matching/maps/collision.txt map=tools/matching/maps/entities.txt
+matching/game/script_areas.cpp                  game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt
+matching/game/world.cpp                         game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt
+matching/game/objectives.cpp                    game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hud_main.txt
+matching/game/cHUD.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hud_main.txt map=tools/matching/maps/hud_rest.txt
+matching/game/hud_alerts.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hud_main.txt map=tools/matching/maps/hud_rest.txt
+matching/game/hud_alerts2.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hud_main.txt
+matching/game/hud_text.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hud_main.txt map=tools/matching/maps/text.txt
+matching/game/touch.cpp                                game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/touch.txt
+matching/game/selection.cpp                            game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt
+matching/game/squads.cpp                               game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/touch.txt
+matching/game/CCamera.cpp                              game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/touch.txt map=tools/matching/maps/mathutil.txt map=tools/matching/maps/camera.txt
+matching/game/terrain.cpp                       game declare=22 map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/terrain.txt map=tools/matching/maps/mathutil.txt
+matching/game/world_node.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/terrain.txt
+matching/game/hud_layout.cpp                        game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hud_main.txt map=tools/matching/maps/hud_rest.txt
+matching/game/hud_screen.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hud_main.txt map=tools/matching/maps/hud_rest.txt
+matching/game/CParticle.cpp                                    game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/collision.txt map=tools/matching/maps/particles.txt
+matching/game/CParticleEffect.cpp                              game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/collision.txt map=tools/matching/maps/particles.txt
+matching/game/CParticleEffectProperties.cpp                    game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/collision.txt map=tools/matching/maps/particles.txt
+matching/game/CParticleEngine.cpp                              game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/collision.txt map=tools/matching/maps/particles.txt
+matching/game/CParticleSystem.cpp                              game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/collision.txt map=tools/matching/maps/particles.txt
+matching/game/CParticleSystemProperties.cpp                    game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/collision.txt map=tools/matching/maps/particles.txt
+matching/game/cSprite.cpp                       game declare=2   map=tools/matching/maps/common.txt map=tools/matching/maps/sprites.txt
+matching/game/sprite_batch.cpp                  game   map=tools/matching/maps/common.txt map=tools/matching/maps/batch.txt map=tools/matching/maps/sprites.txt
+matching/game/SDKGraphics.cpp                   game declare=38   map=tools/matching/maps/common.txt map=tools/matching/maps/batch.txt map=tools/matching/maps/sprites.txt
+matching/game/MenuManager.cpp                   game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/Panel.cpp                            game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/Container.cpp                        game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/CMenuFrame.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/ComboBox.cpp                         game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/ScrollTextDecorator.cpp              game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/SpriteFrame.cpp                      game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/Label.cpp                            game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/SunRays.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/CBaseMenu.cpp                        game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/MenuButton.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/ListButton.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/GameButton.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/GameButtonCustom.cpp                 game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/CMeshKeyFrameAnimation.cpp               game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt map=tools/matching/maps/mesh.txt
+matching/game/CMeshKeyFrame.cpp                         game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt map=tools/matching/maps/mesh.txt
+matching/game/anim_player.cpp  game  map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt map=tools/matching/maps/mesh.txt
+matching/game/CMeshKeyFrame_3DS.cpp  game  map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt map=tools/matching/maps/mesh.txt map=tools/matching/maps/mathutil.txt
+matching/game/CSceneManager.cpp  game  map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt map=tools/matching/maps/mesh.txt map=tools/matching/maps/mathutil.txt
+matching/game/RadioButton.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/Slider.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/Scroller.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/Counter.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/CMenuMarker.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/CMenuScrollText.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/ScrollText.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/ScrollTextLine.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/ListBox.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/MTFScrollText.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/MenuZepelin.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/MenuBriefing.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/ScrollBar.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/menus.txt
+matching/game/redalert.cpp                      game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt map=tools/matching/maps/sprites.txt map=tools/matching/maps/app.txt map=tools/matching/maps/input.txt
+matching/game/frame_logic.cpp                   game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/level.txt map=tools/matching/maps/app.txt
+matching/game/app_misc.cpp                      game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/app.txt
+matching/game/text.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/sprites.txt map=tools/matching/maps/text.txt
+matching/game/text_draw.cpp                     game   map=tools/matching/maps/common.txt map=tools/matching/maps/sprites.txt map=tools/matching/maps/text.txt
+matching/game/text_string.cpp                   game   map=tools/matching/maps/common.txt map=tools/matching/maps/sprites.txt map=tools/matching/maps/text.txt
+matching/json/SBJsonBase.m            objc_thumb map=tools/matching/maps/common.txt map=tools/matching/maps/json.txt
+matching/json/SBJsonParser.m            objc_thumb map=tools/matching/maps/common.txt map=tools/matching/maps/json.txt
+matching/json/SBJsonWriter.m            objc_thumb map=tools/matching/maps/common.txt map=tools/matching/maps/json.txt
+matching/json/SBJSON.m            objc_thumb map=tools/matching/maps/common.txt map=tools/matching/maps/json.txt
+matching/net/OnlinePlayer.cpp                      game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/netgame.txt
+matching/net/messages.cpp                      game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/netgame.txt
+matching/game/AudioDevice.mm                  game   -fobjc-abi-version=2 map=tools/matching/maps/common.txt map=tools/matching/maps/audio.txt
+matching/game/play.cpp                          game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/audio.txt
+matching/game/Vector.cpp                        game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/sdk.txt
+matching/game/SDKMIDlet.cpp                     game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/sdk.txt
+matching/game/SDK.cpp                           game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/sdk.txt
+matching/game/sdk_app.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/sdk.txt map=tools/matching/maps/pictures.txt
+matching/game/SDKCanvas.cpp                     game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/sdk.txt
+matching/game/sdk_graphics.cpp                  game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/sdk.txt map=tools/matching/maps/pictures.txt
+matching/game/image.cpp                         game declare=47   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/sdk.txt map=tools/matching/maps/pictures.txt
+
+# the engine library (matching/engine)
+matching/engine/PStream.cpp                     engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PMemStream.cpp                  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PVector3.cpp                      engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/pmath.cpp                      engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/gles/GLES.cpp                  engine declare=2 map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PVFS.cpp  engine -fno-inline-functions -fclone-structors map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PFile.cpp  engine -fno-builtin-sprintf @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PZStream.cpp  engine -fexceptions -fno-inline-functions @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PZStreamNew.cpp  engine -fexceptions -fno-inline-functions @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PMatrix3D.cpp  engine -fno-inline-functions map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PPalette.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PHierarchyNode.cpp  engine -fclone-structors map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/pstdlib.cpp  engine -fno-inline-functions map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/game/map_index.cpp                     game   map=tools/matching/maps/common.txt map=tools/matching/maps/map_index.txt
+matching/game/mathutil.cpp                      game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/mathutil.txt
+matching/game/vector_math.cpp                   game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/mathutil.txt
+matching/game/array.cpp                         game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/sdk.txt
+matching/game/mission.cpp                       game   map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/hud_main.txt
+matching/game/matrix_gl.cpp                     thumb  map=tools/matching/maps/common.txt
+matching/net/WifiInterface.cpp                  netgame map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/net.txt map=tools/matching/maps/netgame.txt
+matching/net/GameClient.cpp                  netgame map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/net.txt map=tools/matching/maps/netgame.txt
+matching/net/GameServer.cpp                  netgame -fno-builtin-strcpy map=tools/matching/maps/common.txt map=tools/matching/maps/game.txt map=tools/matching/maps/net.txt map=tools/matching/maps/netgame.txt
+matching/net/SocketBtDelegate.mm                 ios -fobjc-exceptions  map=tools/matching/maps/common.txt map=tools/matching/maps/net.txt map=tools/matching/maps/netgame.txt
+matching/game/CTextManager.cpp                  game   map=tools/matching/maps/common.txt map=tools/matching/maps/text.txt map=tools/matching/maps/sprites.txt map=tools/matching/maps/sdk.txt map=tools/matching/maps/game.txt map=tools/matching/maps/batch.txt map=tools/matching/maps/pictures.txt
+matching/game/map_texts.cpp                     game   map=tools/matching/maps/common.txt map=tools/matching/maps/pictures.txt
+matching/engine/PDisplay.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PiDisplay.cpp  engine @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PiSystemManager.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PBaseObject.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PTicker.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PRand.cpp  engine @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PIFFReader.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PString.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/system_iphone.cpp  engine @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/engine_new.cpp  engine @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/psystem.cpp  engine @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PAABB3.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PPlane3.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PIndexArray3D.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PVertexArray3D.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/P3D.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/P3DBackend.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PAppearance3D.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PMesh3D.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/ios/dmg/DMGCatBar.mm  thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/dmg.txt
+matching/ios/dmg/DMGCatButton.m  thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/dmg.txt
+matching/ios/dmg/DMGController.mm  thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/dmg.txt
+matching/ios/dmg/DMGNavBar.mm  thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/dmg.txt
+matching/ios/dmg/mtx_dmg.mm  thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/dmg.txt
+matching/ios/dmg/DMGLogin.mm  thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/dmg.txt
+matching/ios/dmg/DMGViewController.mm  thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/dmg.txt
+matching/ios/dmg/DMGImageLoader.mm  thumb2 map=tools/matching/maps/common.txt map=tools/matching/maps/dmg.txt
+matching/ios/MediaPlayer.mm                    ios    map=tools/matching/maps/common.txt map=tools/matching/maps/ios.txt map=tools/matching/maps/sdk.txt
+matching/ios/IPodWatcher.mm                    ios    map=tools/matching/maps/common.txt map=tools/matching/maps/ios.txt map=tools/matching/maps/sdk.txt
+matching/engine/PGameApp.cpp  game map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PSurface.cpp  engine -fexceptions @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PSurfacePOL.cpp  engine -fexceptions @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PPNGLoader.cpp  engine -fexceptions @sdk4.2-old map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PDrawableSurface.cpp  engine -fexceptions map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/gles/copy_texture.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PTextureManager.cpp  engine -fexceptions declare=4 map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/draw_surface.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/PSurfaceAlloc.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/engine/pol_loader.cpp  engine map=tools/matching/maps/common.txt map=tools/matching/maps/engine.txt
+matching/ios/MyViewController.mm             ios map=tools/matching/maps/common.txt map=tools/matching/maps/ios.txt map=tools/matching/maps/rest1.txt
+# Apple's own: the compiler's helpers for switch in Thumb code, from the GCC sources, and the program start, an object file of the SDK
+$RA_MATCH/src/gcc-5493/gcc/config/arm/lib1funcs.asm   engine     -DL_switch8 -DL_switch16 -DL_switch32 map=tools/matching/maps/libgcc.txt
+$RA_MATCH/iPhoneOS4.2.sdk/usr/lib/crt1.3.1.o   engine     map=tools/matching/maps/crt1.txt

@@ -1,0 +1,26 @@
+# entity classes: addresses src/index.tsv does not give
+__ZplRK8PVector3S1_ 0x6158
+__ZmiRK8PVector3S1_ 0x61a4
+_IDENTITY 0xe27e8
+__ZN11ScaleMatrix10SetupScaleEiii 0xbed48
+__ZN11ScaleMatrix10MultiplyGLEP4GLES 0xbf10e
+__ZN9CGarrisonD0Ev 0x1110c
+__ZN9CGarrisonD2Ev 0x1123c
+__ZN9CGarrisonD1Ev 0x11364
+__ZN10CDecoratorD2Ev 0xd098
+__ZN10CDecoratorC2Ei 0xd6a8
+__ZN10CDecoratorD0Ev 0xd068
+__ZN10CDecoratorD1Ev 0xd108
+__ZN7CBridgeD0Ev 0xda54
+__ZN7CBridgeD2Ev 0xd1e8
+__ZN14CControlBridgeD0Ev 0x11374
+__ZN14CControlBridgeD2Ev 0x113a4
+__ZN14CControlBridgeC2Ei 0x59dfc
+__ZN14CAnimDecoratorD0Ev 0xd0bc
+__ZN14CAnimDecoratorD2Ev 0xd0ec
+_g_SmeTeamTextureTableB 0x1037ac
+__ZN10ISceneNodeD0Ev 0x6578
+__ZN10ISceneNodeD2Ev 0x659c
+__Z18CEntity_SetCrtAnimv 0x114bc
+__Z20ComputeShortestAngleii 0x114c0
+__ZN9CGarrison4v16cEi 0x11038

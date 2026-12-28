@@ -1,0 +1,4 @@
+# the program start
+start 0x2150
+_main 0x3a2c
+_exit 0xe0aec

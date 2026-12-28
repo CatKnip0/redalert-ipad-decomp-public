@@ -1,0 +1,27 @@
+# the network game
+__ZL7s_order 0x103d0c
+__ZL11s_unitSpawn 0x103d28
+__ZL16s_buildingPlaced 0x103d48
+__ZL6s_sell 0x103d64
+__ZL12s_production 0x103d68
+__ZL8s_moveTo 0x103d70
+__ZL6s_path 0x103d84
+__ZL12s_unitUpdate 0x1046ec
+__ZL16s_buildingUpdate 0x104704
+__ZL7s_lobby 0x10470c
+__ZL8s_damage 0x104710
+__ZL13s_superWeapon 0x104720
+__ZL15s_ejectGarrison 0x104730
+__ZL15s_enterGarrison 0x104734
+__ZL16s_cancelBuilding 0x10473c
+__ZL10s_gameOver 0x104740
+__ZL10s_moveStep 0x104744
+__ZL17s_captureBuilding 0x104748
+__ZN6PlayerD2Ev 0x91240
+_g_BuildJobs 0x118d28
+__ZN13WifiInterface11SetLinkTypeEi 0x91558
+_g_FrameMs 0x103c90
+_g_GameOverSent 0x103c64
+__ZN13WifiInterfaceD2Ev 0x91ab0
+__ZN13WifiInterfaceD1Ev 0x91b78
+_g_MapIndex 0x103ca4

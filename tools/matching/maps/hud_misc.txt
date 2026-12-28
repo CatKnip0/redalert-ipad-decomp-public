@@ -1,0 +1,2 @@
+# the free functions of hud_misc.cpp
+__Z10Stub_3c8a0P12CTextManageri 0x3c8a0

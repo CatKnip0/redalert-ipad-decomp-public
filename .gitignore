@@ -1,0 +1,12 @@
+# the game binary is never committed: supply your own (see README)
+/baserom/*
+!/baserom/README.md
+# pipeline output and Ghidra project copies
+/build/
+*.gpr
+*.rep/
+*.lock
+*.lock~
+__pycache__/
+# game files extracted by tools/assets: kept on your own disk, never committed
+/assets/

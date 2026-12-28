@@ -1,0 +1,6 @@
+# CBuilding
+__ZplRK8PVector3S1_ 0x6158
+__ZN9CBuilding17GetExpansionPointEv 0xbaa0
+_g_SmeTeamTextureTableB 0x1037ac
+__ZmiRK8PVector3S1_ 0x61a4
+__ZN7CTurner13TurnTowards3DEiiibhh 0x00013c70

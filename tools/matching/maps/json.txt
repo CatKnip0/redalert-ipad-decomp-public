@@ -1,0 +1,7 @@
+# the JSON library's data
+_SBJSONErrorDomain 0x10494c
+_ctrl 0x4e20dc
+_kEscapeChars 0x4e2100
+___istype 0xd0b8c
+___switch8$stub 0xe077c
+___switch8 0xe077c

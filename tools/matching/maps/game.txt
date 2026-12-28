@@ -1,0 +1,29 @@
+# game code: names src/index.tsv files under another class
+__ZN9CBuilding7GetLifeEv 0x114f8
+__ZN8CAutoVecIP8cColPairE4FreeEv 0x1eb50
+__ZN8CAutoVecIP8cColPairE4PushES1_ 0x1eb84
+__ZN8CAutoVecIP8cColPairE8RemoveAtEi 0x1eab8
+__ZN8cColPair5RetryEv 0x1eb28
+# data without a name in config/symbols.txt
+_ZERO 0xe43c4
+_g_CollisionManager 0x104754
+_g_ParticleEngine 0x103c58
+_g_SmeTeamTextureTableA 0x1037dc
+__ZN7CEntityD2Ev 0x12a40
+__Z24Pathfinder_GetPathStatusi 0x5b94c
+__ZN10CRedAlert311GetOpponentEv 0x6d1d8
+__ZN11CFogColours13PushBackSpareEP5CUnit 0x1ec10
+__ZN5PRandclEv 0xc46a8
+__ZN7CEntity7GetLifeEv 0x114f8
+_g_Waypoints 0x104a9c
+_AXIS_Z 0xe21a4
+_ZERO2 0xe43bc
+_g_AreaData 0x10539c
+__Z20FindExpansionPointAtiii 0x3e518
+__ZNK9PMatrix3D20TransformPointAffineEP8PVector3RKS0_ 0x637c
+__ZplRK8PVector3S1_ 0x6158
+__ZmiRK8PVector3S1_ 0x61a4
+_IDENTITY 0xe27e8
+_g_BuildJobs 0x118d28
+_g_AreaCount 0x10196c
+_g_AreaRecords 0x10539c

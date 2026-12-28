@@ -1,0 +1,2 @@
+# the start of the program
+_main 0x3a2c

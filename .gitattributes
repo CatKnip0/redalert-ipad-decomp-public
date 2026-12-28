@@ -1,0 +1,4 @@
+# the scripts and the generated files are written with Unix line ends on every system
+* text=auto eol=lf
+*.ps1 text eol=lf
+matching/units.txt merge=union

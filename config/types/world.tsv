@@ -1,0 +1,114 @@
+struct	offset	type	field	conf	note
+CAutoVec	0x4	ptr	data	C	tiles.md
+CAutoVec	0x8	int32	capacity	C	tiles.md
+CAutoVec	0xc	int32	last_index	C	tiles.md count-1
+CAutoVec	0x10	int32	grow	C	tiles.md
+CList	size	0xc		C	stl::CList: the head has the layout of a node
+CList	0x4	ptr	first	C	next node; CList_ISceneNodePtr::RemoveAt
+CList	0x8	ptr	value	I	the node's object; unused in the head
+CTerrainEOS	0x8	ptr	chunk_hit_list	I	tiles.md chunk list used when ray flag bit 0 set
+CTerrainEOS	0xc	int32	chunk_count	C	tiles.md chunks of 0xb8 bytes
+CTerrainEOS	0x10	int32	chunk_hit_count	I	tiles.md count of list at +0x08
+CTerrainEOS	0x18	ptr	chunks	I	tiles.md chunk array
+CTerrainEOS	0x30	int32	chunk_size	C	tiles.md chunk size 16.16
+CTerrainEOS	0x34	int32	cells_per_chunk	C	fog.cpp:131 4 cells per chunk
+CTerrainEOS	0x38	int32	colour_mode	I	tiles.md ctor sets 1; colour modes
+CTerrainEOS	0x3c	uint8	flip_vertical	C	tiles.md height TGA read bottom-up when set
+CTerrainEOS	0x4e	uint16	size_a	I	tiles.md sizes zeroed in ctor
+CTerrainEOS	0x50	uint16	size_b	I	tiles.md
+CTerrainEOS	0x52	uint16	size_c	I	tiles.md
+CTerrainEOS	0x60	int32	playable_x0	C	hud.cpp:1321 playable rectangle +0x60..+0x6c
+CTerrainEOS	0x64	int32	playable_z0	C	hud.cpp:1321
+CTerrainEOS	0x68	int32	playable_x1	C	hud.cpp:1321
+CTerrainEOS	0x6c	int32	playable_z1	C	hud.cpp:1321
+CTerrainEOS	0x70	uint16*	zone_counter_a	C	tiles.md per-cell u16 zone counters w*h*2 bytes
+CTerrainEOS	0x74	uint16*	zone_counter_b	C	tiles.md
+CTerrainEOS	0x78	uint32	creep_grid_texture	C	tiles.md creepGrid build grid texture
+CTerrainEOS	0x7c	float	place_x	I	hud.cpp:3706 touched placement point
+CTerrainEOS	0x84	float	place_z	I	hud.cpp:3706
+CTerrainEOS	0x88	int32	unknown_neg1	I	tiles.md ctor -1
+CTerrainEOS	0x8c	uint8	placement_active	I	tiles.md placement byte cleared by FUN_000852a0
+CTerrainEOS	0x8d	uint8	placement_byte2	I	tiles.md
+CTerrainEOS	0x90	ptr	fog_positions	C	systems.md s1.1 16.16 x y z index xi*(+0xc4)+zi
+CTerrainEOS	0x94	ptr	fog_colours	C	systems.md s1.1 RGBA black alpha = fog
+CTerrainEOS	0x98	ptr	fog_indices_full	C	systems.md s1.1
+CTerrainEOS	0x9c	ptr	fog_indices_minimap	C	systems.md s1.1 coarse grid
+CTerrainEOS	0xa0	ptr	fog_viewer_count	C	systems.md s1.1 s8 per vertex
+CTerrainEOS	0xa4	ptr	fog_fade_target	C	systems.md s1.1 bit0 queued
+CTerrainEOS	0xa8	CAutoVec	fog_fade_list	C	systems.md s1.1 data +0xac count-1 +0xb4
+CTerrainEOS	0xc4	int32	fog_vertices_z	C	systems.md s1.1 cells_h + 1
+CTerrainEOS	0xc8	int32	fog_vertices_x	C	systems.md s1.1 cells_w + 1
+CTerrainEOS	0xcc	int32	fog_spacing	C	systems.md s1.1 4 world units
+CTerrainPatch	size	0xb8		C	tiles.md chunk object 0xb8 bytes
+CTerrainPatch	0x4	PAABB3	box	C	tiles.md PAABB3::Zero
+CTerrainPatch	0x38	ptr	colour_array	C	tiles.md vertex colour array
+CTerrainPatch	0x44	ptr	index_list_a	C	tiles.md two index lists
+CTerrainPatch	0x48	ptr	index_list_b	C	tiles.md
+CTerrainPatch	0x54	CList	entity_list	C	stl::CList<ISceneNode*>; first node at +0x58
+CTerrainPatch	0x60	CList	bridge_list	C	stl::CList<ISceneNode*>; tiles.md bridges
+CTerrainPatch	0x6c	CAutoVec	bridge_deck_list	C	tiles.md CAutoVec<CBridge*> deck rays
+CTerrainPatch	0x80	CAutoVec	fog_ghost_list	C	CAutoVec<cBuildingShadow*>, systems.md s1.6 fog ghosts; grow 3
+CTerrainPatch	0x94	CAutoVec	fog_node_list	C	tiles.md grow 5; scene nodes with vt+0x28
+CTerrainPatch	0xa8	int32	accessor_a	I	tiles.md vt+0x14 returns +0xa8
+CTerrainPatch	0xac	int32	accessor_b	I	tiles.md vt+0x18 returns +0xac
+CollisionMapTga	0x12	uint8[768]	palette	C	tiles.md 256 entry 24-bit palette; indices 252..255 used
+SprHeader	0x0	uint8	header	C	sprites.md s2 ignored
+SprHeader	0x1	uint16	module_count	C	sprites.md s2 M
+SprHeader	0x3	uint16[M*4]	module_rects	C	sprites.md s2 x y w h arrays
+Sprite	0x1c	ptr	frame_start_table	C	sprites.md s2 prefix sums
+TilemapFile	0x0	uint32	version	C	tiles.md seek 4 always 0 (leading u32)
+TilemapFile	0x4	uint8	width	C	tiles.md
+TilemapFile	0x5	uint8	height	C	tiles.md
+TilemapFile	0x6	int16[w*h]	tile_ids	C	tiles.md row-major | alt: orient
+TilesetFile	0x0	uint16	count	C	tiles.md followed by records
+TilesetRecord	size	0xa		C	tiles.md 10 byte record
+TilesetRecord	0x0	int16	x	C	tiles.md atlas pixels
+TilesetRecord	0x2	int16	y	C	tiles.md
+TilesetRecord	0x4	int16	w	C	tiles.md
+TilesetRecord	0x6	int16	h	C	tiles.md
+TilesetRecord	0x8	uint8	orient	C	tiles.md base orientation bit2 swaps axes
+TilesetRecord	0x9	uint8	unused	C	tiles.md
+enum:CollisionColour	252		BLOCKED_RED	C	tiles.md Correction red index 252 blocked
+enum:CollisionColour	253		OPEN_GREEN	C	tiles.md Correction green index 253 open
+enum:CollisionColour	254		ORE_SQUARE_CYAN	C	tiles.md Correction cyan under each expansion point
+enum:CollisionColour	255		PLAYABLE_CORNER_BLUE	C	tiles.md Correction blue corners of playable rectangle
+enum:EntityTag	0		DECORATOR	C	world.md s4 CDecorator tag 0
+enum:EntityTag	2		ANIM_DECORATOR	C	world.md s4 CAnimDecorator
+enum:EntityTag	4		WAYPOINT	C	ai.cpp:67 tag-4 records
+enum:EntityTag	5		UNIT	C	world.md s4
+enum:EntityTag	6		BUILDING	C	world.md s4
+enum:EntityTag	8		BRIDGE	C	world.md s4
+enum:EntityTag	9		CONTROL_BRIDGE	C	world.md s4
+enum:EntityTag	10		EXPANSION_POINT	C	world.md s4
+enum:EntityTag	11		GARRISON	C	world.md s4
+enum:EntityTag	108		AREA	C	script.cpp:388 area records tag 0x6c
+enum:HudMode	4		SUPER_WEAPON_ARMED	C	systems.md s3.2
+enum:HudMode	5		CONTEXT_SLOT	C	systems.md s2.1
+enum:ScriptRunnerState	1		STORY	C	script_api.h:25
+enum:ScriptRunnerState	4		AI	C	script_api.h:23
+enum:SelectionFrame	0		UNIT_OWN	C	sprites.md s3
+enum:SelectionFrame	1		UNIT_ENEMY	C	sprites.md s3
+enum:SelectionFrame	6		BUILDING_DEFAULT_OWN	C	sprites.md s3
+enum:SelectionFrame	34		BUILDING_LARGE_OWN	C	sprites.md s3
+enum:SelectionFrame	36		REACTOR_OWN	C	sprites.md s3
+enum:SelectionFrame	38		SOVIET_REFINERY_OWN	C	sprites.md s3
+enum:SelectionFrame	40		WAR_FACTORY_OWN	C	sprites.md s3
+enum:SelectionFrame	42		ALLIED_OBSERVATION_POINT_OWN	C	sprites.md s3
+enum:SelectionFrame	44		SMALL_SQUARE_OWN	C	sprites.md s3
+enum:SelectionFrame	65		AIR_TALL_OWN	C	sprites.md s3
+enum:SelectionFrame	67		AIR_BOX_OWN	C	sprites.md s3
+enum:SprFlag	1		FLIP_X	C	sprites.md s2
+enum:SprFlag	2		FLIP_Y	C	sprites.md s2
+enum:SprFlag	4		ROTATE_90	C	sprites.md s2 clockwise
+enum:SuperWeaponRestriction	0		NONE	C	systems.md s3.1
+enum:SuperWeaponRestriction	1		NUKE	C	systems.md s3.1 Soviet
+enum:SuperWeaponRestriction	2		WEATHER	C	systems.md s3.1 Allied
+enum:SuperWeaponRestriction	4		PSIONIC_DETONATOR	C	systems.md s3.1 Japan
+enum:TileOrientation	0		IDENTITY	C	tiles.md
+enum:TileOrientation	1		MIRROR_H	C	tiles.md
+enum:TileOrientation	2		MIRROR_V	C	tiles.md
+enum:TileOrientation	3		ROTATE_180	C	tiles.md
+enum:TileOrientation	4		ROTATE_90_CW	C	tiles.md
+enum:TileOrientation	5		TRANSVERSE	C	tiles.md
+enum:TileOrientation	6		TRANSPOSE	C	tiles.md
+enum:TileOrientation	7		ROTATE_90_CCW	C	tiles.md

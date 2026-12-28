@@ -1,0 +1,4 @@
+# destructors have no plain name in src/index.tsv
+__ZN39CPriorityQueue_CPathfinderNodeFieldsPtrD0Ev 0x5e380
+__ZTV39CPriorityQueue_CPathfinderNodeFieldsPtr 0xf946c
+__ZN9PCMPlayer9NewOutputEv 0xa10b8

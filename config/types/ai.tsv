@@ -1,0 +1,453 @@
+struct	offset	type	field	conf	note
+AiGroup	size	0x10		C	formats/ai.md s1
+AiGroup	0x0	int32	members	C	formats/ai.md s1
+AiGroup	0x4	int32	active	C	formats/ai.md s1 1 after a group order
+AiGroup	0x8	int32	arrived	C	formats/ai.md s1 arrived counter
+AiGroup	0xc	int32	path_waypoint	C	formats/ai.md s1 waypoint id, -1 = plain point
+Area	size	0x48		C	formats/scripts.md s2.1 runtime record
+Area	0x18	int32	count	C	formats/scripts.md s3 units inside passing the filters
+AreaRecordFile	size	0x1d		C	formats/scripts.md s3 entity tag 0x6c, 29 bytes
+AreaRecordFile	0x0	int16	id	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x2	int16	x	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x4	int16	y	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x6	int16	w	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x8	int16	h	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0xa	int8	state	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0xb	int8	once	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0xc	int8	type	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0xd	int8	owner	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0xe	int16	entity	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x10	int8	threshold	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x11	int16	script	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x13	int16	give_id	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x15	int16	p0	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x17	int16	p1	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x19	int16	p2	C	formats/scripts.md s3 offsets derived from the sequential record layout
+AreaRecordFile	0x1b	int16	p3	C	formats/scripts.md s3 offsets derived from the sequential record layout
+BuildSlot	size	0x24		I	formats/economy.md s13.1 9 ints; field order assumed from the s5.1 slot list
+BuildSlot	0x0	int32	type	I	formats/economy.md s5.1 4 global slots; order assumed
+BuildSlot	0x4	int32	placed	I	formats/economy.md s5.1 4 global slots; order assumed
+BuildSlot	0x8	int32	entity	I	formats/economy.md s5.1 4 global slots; order assumed
+BuildSlot	0xc	int32	owner	I	formats/economy.md s5.1 4 global slots; order assumed
+BuildSlot	0x10	int32	faction	I	formats/economy.md s5.1 4 global slots; order assumed
+BuildSlot	0x14	int32	x	I	formats/economy.md s5.1 4 global slots; order assumed
+BuildSlot	0x18	int32	z	I	formats/economy.md s5.1 4 global slots; order assumed
+BuildSlot	0x1c	int32	timer_ms	I	formats/economy.md s5.1 4 global slots; order assumed
+BuildSlot	0x20	int32	total_ms	I	formats/economy.md s5.1 4 global slots; order assumed
+BuildingStats	size	0x94		C	formats/economy.md s0 37 int32 per row
+BuildingStats	0x0	int32	exit_offset_x	C	formats/economy.md s6.4 fields 0-1
+BuildingStats	0x4	int32	exit_offset_z	C	formats/economy.md s6.4
+BuildingStats	0xc	int32	prerequisite_mask	C	formats/economy.md bit t = building type t; -1 none, 0 never
+BuildingStats	0x18	int32	unit_mask_lo	C	formats/economy.md s6.1 64-bit unit mask fields 6..7
+BuildingStats	0x1c	int32	unit_mask_hi	C	formats/economy.md s6.1
+BuildingStats	0x20	int32	tech_bits	C	formats/economy.md not read anywhere
+BuildingStats	0x24	int32	build_radius	C	formats/economy.md s5.3 named sight in dumps; cells
+BuildingStats	0x2c	int32	ai_group	C	formats/economy.md ai.md s5.3 >=0 triggers defence response
+BuildingStats	0x40	int32	cost	C	formats/economy.md s5.1
+BuildingStats	0x44	int32	power	C	formats/economy.md s4.1 >0 consumes, <=0 produces
+BuildingStats	0x50	int32	sabotage_time	C	formats/economy.md s1 800, -1 for defences
+BuildingStats	0x54	int32	build_time_s	C	formats/economy.md s5.1
+BuildingStats	0x58	int32	income_ms	C	formats/economy.md s3.1 refinery interval
+BuildingStats	0x5c	int32	income	C	formats/economy.md s3.1 refinery payout
+BuildingStats	0x60	int32	repair_delay	C	formats/economy.md s5.7
+BuildingStats	0x64	int32	repair_hp	C	formats/economy.md s5.7
+BuildingStats	0x68	int32	repair_interval	C	formats/economy.md s5.7
+BuildingStats	0x6c	int32	repair_cost	C	formats/economy.md s5.7
+BuildingStats	0x90	int32	fog_radius	I	formats/economy.md ai.md s10.3 building_stats[36]
+CCamera	size	0x2a0		C	world.md s6 camera object size
+CCamera	0x4	float	zoom_height	C	world.md s6 zoom value starts 60.8 clamp 35.8..85.8
+CCamera	0x10	float	base_pitch	C	world.md s6 acos(forward . down) = 41.9 deg
+CCamera	0x14	float	min_pitch	C	world.md s6 base - 15
+CCamera	0x18	float	height_delta	I	camera.md 4 FUN_00004e34 (16.16 fixed in the original)
+CCamera	0x1c	PVector3	eye	C	camera.md 4 +0x1c..+0x24
+CCamera	0x54	float	zoom_input	C	camera.h:54 pending pinch value | alt: pending_pinch
+CCamera	0x58	int32[7]	footprint_bounds	I	camera.md 4 +0x58..+0x84 min/max
+CCamera	0x88	PVector3	forward	C	camera.md 4
+CCamera	0x94	PVector3	up	C	camera.md 1/4
+CCamera	0xa0	PVector3	right	C	camera.md 4
+CCamera	0xac	int32	dirty	C	camera.md 4
+CCamera	0xc0	float	move_target_x	C	scripts.md s6.4 | alt: target_x
+CCamera	0xc4	float	move_target_z	C	scripts.md s6.4 | alt: target_z
+CCamera	0xd8	int32	mode	C	scripts.md s6.4 see enum:CameraMode | alt: script_mode
+CCamera	0x144	ptr	scene	C	camera.md 4
+CCamera	0x148	int32	near	C	camera.md 4
+CCamera	0x14c	int32	far	C	camera.md 4
+CCamera	0x150	int32	half_angle_x	C	camera.md 1/4 25 degrees | alt: half_angle
+CCamera	0x154	int32	aspect	C	camera.md 1 768/1024
+CCamera	0x158	int32	frustum_half_height	C	Camera_SetFrustum; glFrustumx bottom/top
+CCamera	0x15c	int32	frustum_half_width	C	Camera_SetFrustum; glFrustumx left/right
+CCamera	0x160	uint32	id	I	CCamera::GetId returns it
+CCamera	0x164	int32[16]	projection_matrix	C	4x4, Camera_SetFrustum fills it, Camera_Unproject multiplies by it
+CCamera	0x27c	int32	clamp_plane_y	C	camera.md 1
+CCamera	0x288	int32	mode5_progress	C	camera.md 4 | alt: zoom_accum
+CCamera	0x28c	int32	mode5_from	C	camera.md 4 | alt: zoom_from
+CCamera	0x290	int32	mode5_to	C	camera.md 4 | alt: zoom_to
+CCamera	0x294	int32	move_state	C	scripts.md s6.4 2 = arrived
+CLevelInfo	0x8	int32[2]	faction	C	formats/economy.md s2 per player [user, ai]
+CLevelInfo	0x10	int32[2]	money	C	formats/economy.md s2 Money[0], Money[1]
+CLevelInfo	0x18	int32[2]	command_points	C	formats/economy.md s2 unit caps
+CLevelInfo	0x20	int32[2]	build_points	C	formats/economy.md s2 building caps
+CLevelInfo	0x2c	int32	ai_script_id	C	formats/economy.md s2 AIScript passed to FUN_0005e678
+CLevelInfo	0x34	ptr	script_files	C	formats/economy.md s2 Script list, count at +0xd4
+CLevelInfo	0xd4	int32	script_count	C	formats/economy.md s2
+CLevelInfo	0xd8	uint32	buildings_restricted	C	formats/economy.md s2 bit per building type
+CLevelInfo	0xdc	uint32	units_restricted_lo	C	formats/economy.md s2 unit types 0..31
+CLevelInfo	0xe0	uint32	units_restricted_hi	C	formats/economy.md s2 unit types 32..
+CLevelInfo	0xe4	uint32	superweapons_restricted	C	formats/economy.md s2 bit per faction | alt: super_weapons_restricted
+CLevelInfo	0xe8	ptr	terrain_sprite	C	tiles.md
+CLevelInfo	0xf0	ptr	optimized_image	C	tiles.md Tileset@optimized_image .pvr
+CLevelInfo	0xf4	int32	terrain_width	C	tiles.md
+CLevelInfo	0xf8	int32	terrain_height	C	tiles.md
+CLevelInfo	0xfc	ptr	tilemap_file	C	tiles.md
+CLevelInfo	0x100	ptr	collision_file	C	tiles.md
+CLevelInfo	0x104	ptr	light_height_file	C	tiles.md
+CLevelInfo	0x108	ptr	entities_file	C	tiles.md
+CLevelInfo	0x110	ptr	briefing_script	C	frontend.md 3.4 BriefingScript blob
+MasterAI	size	0x834		C	formats/ai.md s0 object size (Player base; OnlinePlayer is 0x838)
+MasterAI	0x0	ptr	vtable	C	formats/ai.md vtable 0xf9364, 50 slots
+MasterAI	0x4	int32	frame_counter	C	formats/ai.md s1 work done when it reaches 8
+MasterAI	0x8	AiGroup[128]	groups	C	formats/ai.md s1 0x10 bytes each, 0x8..0x807
+MasterAI	0x808	int32	ai_script_slot	C	formats/ai.md s1 script slot of the level AIScript, -1 none
+MasterAI	0x80c	bool8	defence_response_on	C	formats/ai.md s1 script opcode 0x7f
+MasterAI	0x80d	bool8	ai_script_on	C	formats/ai.md s1 script opcode 0x80; level start sets 1
+MasterAI	0x810	int32[4]	superweapon_timers	C	formats/ai.md s1 decremented per frame while >0; nothing sets them
+MasterAI	0x820	int32	base_ref_top	C	formats/ai.md s1 entity id (+0x3c) of building with smallest z
+MasterAI	0x824	int32	base_ref_east	C	formats/ai.md s1 largest x
+MasterAI	0x828	int32	base_ref_bottom	C	formats/ai.md s1 largest z
+MasterAI	0x82c	int32	base_ref_west	C	formats/ai.md s1 smallest x
+MasterAI	0x830	int32	base_ref_search	C	formats/ai.md s1 reference automatic placement searches around
+Objective	size	0x30		C	formats/scripts.md s6.3
+Objective	0x0	int32	id	C	formats/scripts.md s6.3
+Objective	0x8	int32	marker	C	formats/scripts.md s6.3 widget index
+Objective	0xc	int32	text	C	formats/scripts.md s6.3
+Objective	0x14	int32	state	C	formats/scripts.md s6.3 1 active 2 done 3 failed
+Objective	0x18	int32	param	C	formats/scripts.md s6.3
+Objective	0x1c	float	world_x	I	formats/scripts.md s6.3 0 = none (type and axis order assumed)
+Objective	0x20	float	world_y	I	formats/scripts.md s6.3  (type and axis order assumed)
+Objective	0x24	float	world_z	I	formats/scripts.md s6.3  (type and axis order assumed)
+OnlinePlayer	size	0x838		C	formats/ai.md s0
+OnlinePlayer	0x450	uint32	menu_field	I	formats/ai.md s10 set by FUN_00091558 (menu FUN_00094d4c); type unknown
+Player	size	0x834		C	formats/ai.md s0 same object as MasterAI
+PlayerEco	size	0x1c		C	formats/economy.md s1 stride; p0 0x1019ac, p1 0x1019c8
+PlayerEco	0x0	int32	power_output	C	formats/economy.md s1 sum of -power for power<=0
+PlayerEco	0x4	int32	power_used	C	formats/economy.md s1 sum of power for power>0
+PlayerEco	0x8	int32	money	C	formats/economy.md s1
+PlayerEco	0xc	int32	unit_count	C	formats/economy.md s1 rebuilt every frame
+PlayerEco	0x10	int32	unit_cap	C	formats/economy.md s1 level_info CommandPoints
+PlayerEco	0x14	int32	build_count	C	formats/economy.md s1 completed buildings
+PlayerEco	0x18	int32	build_cap	C	formats/economy.md s1 level_info BuildPoints
+RepairJob	size	0x8		C	formats/economy.md s13.1 2 ints; list at 0x118ed0, 10 jobs
+RepairJob	0x0	int32	entity	C	formats/economy.md s12
+RepairJob	0x4	int32	accumulator_ms	C	formats/economy.md s12
+SabotageTable	size	0xcc		C	formats/economy.md s1 int[3 owners][17 types], stride 0x44 per owner
+ScriptRunner	size	0x14		C	formats/scripts.md s2.1
+ScriptRunner	0x0	int16	id	C	formats/scripts.md s2.1 script id, -1 free
+ScriptRunner	0x2	int16	script_index	C	formats/scripts.md s2.1 index into g_ScriptTable
+ScriptRunner	0x4	int16	state	C	formats/scripts.md s2.1 0 free 1 story 4 AI
+ScriptRunner	0x6	int16	pc	C	formats/scripts.md s2.1 program counter in words
+ScriptRunner	0x8	int16	cond	C	formats/scripts.md s2.1 test result 0/1; shared with wait counter
+ScriptRunner	0xa	int16	reg0	C	formats/scripts.md s2.1 REG_0
+ScriptRunner	0xc	int16	reg1	C	formats/scripts.md s2.1 REG_1
+ScriptRunner	0xe	int16	reg2	C	formats/scripts.md s2.1 REG_2
+ScriptRunner	0x10	int16	reg3	C	formats/scripts.md s2.1 REG_3
+UnitSlot	size	0x18		C	formats/economy.md s13.1 6 ints, 10 global slots shared by both players
+UnitSlot	0x0	int32	type	C	formats/ai.md s4.2 / formats/economy.md s6.2 set to -1 when ended
+UnitSlot	0x4	int32	building_tag	C	formats/ai.md s4.2 / formats/economy.md s6.2 building script id, -1 = none
+UnitSlot	0x8	int32	factory_type	C	formats/ai.md s4.2 / formats/economy.md s6.2 producer building type, stays after end
+UnitSlot	0xc	int32	owner	C	formats/ai.md s4.2 / formats/economy.md s6.2 0 human 1 computer, set to -1 when ended
+UnitSlot	0x10	int32	button	I	formats/ai.md s4.2 / formats/economy.md s6.2 HUD button, order assumed
+UnitSlot	0x14	int32	timer_ms	I	formats/ai.md s4.2 / formats/economy.md s6.2 unit build_time_s*1000, order assumed
+UnitStats	0x8	int32	sight	I	ai.md s10.3 unit_stats[2] fog radius base
+UnitStats	0x24	int32	deploy_ms	I	economy.md s9 unit_stats[9] anim column 6 duration
+UnitStats	0x28	int32	cost	C	economy.md s6.2 unit_stats[10]
+UnitStats	0x2c	int32	ai_group	C	ai.md s5.3 unit_stats[11] >= 0
+UnitStats	0x70	int32	build_time_s	C	economy.md s6.2 unit_stats[28]
+Waypoint	size	0x18		C	formats/ai.md s6 runtime 6 ints, max 96; int layout not stated
+WaypointRecordFile	size	0xc		C	formats/ai.md s6 entity tag 4
+WaypointRecordFile	0x0	int16	id	C	formats/ai.md s6
+WaypointRecordFile	0x2	uint16	x	C	formats/ai.md s6
+WaypointRecordFile	0x4	uint16	y	C	formats/ai.md s6
+WaypointRecordFile	0x6	uint16	z	C	formats/ai.md s6
+WaypointRecordFile	0x8	int16	next	C	formats/ai.md s6
+WaypointRecordFile	0xa	int16	unk	C	formats/ai.md s6
+cHUD	0x6	uint8	drag_rect_shown	C	hud.md s5.2 / s8 (hud+6)
+cHUD	0x10	ptr	marker_instance0	I	hud.md s8d three model instances +0x10..+0x18
+cHUD	0x14	ptr	marker_instance1	I	hud.md s8d
+cHUD	0x18	ptr	marker_instance2	I	hud.md s8d
+cHUD	0x2c	ptr	text	I	hud.md s8d destructor frees the text +0x2c
+cHUD	0x30	CAutoVec	message_list	C	hud.md s8d
+cHUD	0x54	int32	letterbox_progress	C	scripts.md s6.5 opcode 0xa6 zeroed
+cHUD	0x58	int32	letterbox_mode	C	scripts.md s6.5
+cHUD	0x5c	int32	letterbox_speed	C	scripts.md s6.5
+cHUD	0x60	int32[3]	retreat_point	C	scripts.md opcode 0xb0 +0x60..+0x68 | alt: retreat_x
+cHUD	0x64	int32	retreat_y	C	hud.md s3
+cHUD	0x68	int32	retreat_z	C	hud.md s3
+cHUD	0x6c	int32	retreat_visible	C	scripts.md opcode 0xb0 | alt: retreat_set
+cHUD	0x70	CAutoVec	widget_list	C	hud.md s8d
+cHUD	0x84	ptr	category_button_list	C	scripts.md opcode 0xa1 | alt: category_buttons
+cHUD	0x98	CAutoVec	structures_items	C	hud.md s4.1
+cHUD	0xac	CAutoVec	infantry_items	C	hud.md s4.1
+cHUD	0xc0	CAutoVec	mechanized_items	C	hud.md s4.1
+cHUD	0xd4	cHUDButton*	squad_tab1	C	hud.md s3 squad tabs +0xd4.. (3)
+cHUD	0xd8	cHUDButton*	squad_tab2	I	hud.md s3
+cHUD	0xdc	cHUDButton*	squad_tab3	I	hud.md s3
+cHUD	0xe0	uint32[3]	squad_flash_mask	C	hud.md s5.1 hud+0xe0+4i flash masks
+cHUD	0xec	int32	squad_flash_step	C	hud.md s5.1
+cHUD	0xf8	cHUDButton*	minimap_border	C	hud.md s3
+cHUD	0xfc	cHUDTouchSurface*	minimap_surface	C	hud.md s3
+cHUD	0x100	cHUDButton*	drag_select_button	C	hud.md s3
+cHUD	0x104	cHUDButton*	add_to_squad_button	C	hud.md s3
+cHUD	0x108	cHUDButton*	select_all_button	C	hud.md s3
+cHUD	0x10c	cHUDButton*	retreat_button	C	hud.md s3
+cHUD	0x110	cHUDGauge*	power_meter	C	hud.md s3
+cHUD	0x114	cHUDPosGauge*	power_arrow	C	hud.md s3
+cHUD	0x118	cHUDButton*	repair_button	C	hud.md s3
+cHUD	0x120	cHUDButton*	menu_button	C	hud.md s3
+cHUD	0x124	ptr	skip_button	C	scripts.md s7.2
+cHUD	0x128	ptr[]	marker_widgets	C	scripts.md s6.3 hud+0x128 + 4*marker
+cHUD	0x13c	cHUDButton*	sell_button	C	hud.md s3
+cHUD	0x140	cHUDItem*	hint_widget	C	hud.md s8 tooltip/hint widget
+cHUD	0x144	cHUDItem*	countdown_widget	C	hud.md s8 countdown widget
+cHUD	0x1c4	int32	mode_armed	C	hud.md s5.1
+cHUD	0x1c8	int32	mode	C	hud.md s4.4/s5.4: -1 none, 8 placement, 0xd drag-select, 0xf add-to-squad, 0x10 list drag
+cHUD	0x1d8	int32	power_scale	C	hud.md s5.4 starts 1000
+cHUD	0x1dc	ptr	tutorial_target_widget	C	hud.md s8c
+cHUD	0x1e0	int32	tutorial_target_x	C	hud.md s8c
+cHUD	0x1e4	int32	tutorial_target_y	C	hud.md s8c
+cHUD	0x1e8	int32	tutorial_step	C	hud.md s8c
+cHUD	0x204	int32	hand_shown	C	scripts.md opcode 0x9c/0xab | alt: tutorial_hand_shown
+cHUD	0x208	int32	tutorial_hand_anim	C	hud.md s8c
+cHUD	0x20c	int32	tutorial_step_count	C	hud.md s8c
+cHUD	0x210	int32	tutorial_mode	C	hud.md s8c
+cHUD	0x214	int32	tutorial_scroll	C	hud.md s8c
+cHUD	0x218	int32	state	C	scripts.md s6.1 see enum:HudState
+cHUD	0x21c	int32	drag_x0	C	hud.md s5.2 drag rectangle start x
+cHUD	0x220	int32	drag_y0	C	hud.md s5.2
+cHUD	0x224	int32	drag_x1	C	hud.md s5.2
+cHUD	0x228	int32	drag_y1	C	hud.md s5.2
+cHUD	0x274	cHUDList*	build_list	C	hud.md s3
+cHUD	0x278	ptr	category_strip	C	scripts.md opcode 0xa1
+cHUD	0x27c	int32	structures_list_open	I	hud.md s8 drag row: structures list flag =1; tutorial sets 0
+cHUD	0x280	ptr	hide_arrow	C	scripts.md opcode 0xa1
+cHUD	0x298	int32	previous_state	C	scripts.md s6.1 | alt: hud_state
+cHUD	0x2a0	int32	skip_countdown	C	hud.md s8 skip countdown (32000)
+cHudMsg	0x4	ptr	sprite	C	hud.md s8b ingame_menu_red/blue/yellow.spr
+cHudMsg	0x24	int32	text	C	formats/scripts.md s6.2 (layout tagged I there)
+cHudMsg	0x28	int32	title	C	formats/scripts.md s6.2 (layout tagged I there)
+cHudMsg	0x30	int32	style	C	formats/scripts.md s6.2 (layout tagged I there) | alt: phase
+cHudMsg	0x38	int32	step	C	hud.md s8b
+cHudMsg	0x40	int32	portrait	C	formats/scripts.md s6.2 (layout tagged I there)
+cHudMsg	0x44	int32	side	C	formats/scripts.md s6.2 (layout tagged I there)
+cHudMsg	0x48	ptr	avatars_sprite	C	hud.md s8b avatars.spr
+cHudMsg	0x4c	int32	scroll	C	hud.md s8b
+cHudMsg	0x60	int32	kind	C	hud.md s8b vt+0xb4
+enum:Allegiance	0		PLAYER	C	formats/scripts.md s1.1 owner index; ENEMY = the computer
+enum:Allegiance	1		ENEMY	C	formats/scripts.md s1.1 owner index; ENEMY = the computer
+enum:Allegiance	-1		ANY	C	formats/scripts.md s1.1 owner index; ENEMY = the computer
+enum:Allegiance	2		NEUTRAL	I	formats/scripts.md s1.1 owner index; ENEMY = the computer
+enum:AreaState	0		IDLE	I	formats/scripts.md s3 state 0 -> 1 armed; once>=1 -> 2
+enum:AreaState	1		ARMED	I	formats/scripts.md s3 state 0 -> 1 armed; once>=1 -> 2
+enum:AreaState	2		FIRED	I	formats/scripts.md s3 state 0 -> 1 armed; once>=1 -> 2
+enum:CameraMode	0		FREE	C	formats/scripts.md s6.4
+enum:CameraMode	1		MOVE	C	formats/scripts.md s6.4
+enum:CameraMode	2		FOLLOW	C	formats/scripts.md s6.4
+enum:CameraMode	3		JUMP	C	formats/scripts.md s6.4
+enum:CameraMode	4		FOLLOW_KEEP	C	formats/scripts.md s6.4
+enum:CameraMode	5		ZOOM	C	formats/scripts.md s6.4
+enum:CompareMode	0		EQ	C	formats/scripts.md s1.1
+enum:CompareMode	1		NE	C	formats/scripts.md s1.1
+enum:CompareMode	2		LT	C	formats/scripts.md s1.1
+enum:CompareMode	3		GT	C	formats/scripts.md s1.1
+enum:CompareMode	4		LE	C	formats/scripts.md s1.1
+enum:CompareMode	5		GE	C	formats/scripts.md s1.1
+enum:Difficulty	0		EASY	C	formats/ai.md s8 global 0x103cb8
+enum:Difficulty	1		NORMAL	C	formats/ai.md s8 global 0x103cb8
+enum:Difficulty	2		HARD	C	formats/ai.md s8 global 0x103cb8
+enum:EntityFileTag	4		WAYPOINT	C	formats/scripts.md s3 / ai.md s6
+enum:EntityFileTag	108		AREA	C	formats/scripts.md s3 / ai.md s6
+enum:EntityPoolBase	0		UNITS_BASE	C	formats/economy.md s14 / scripts.md s4 pool index ranges
+enum:EntityPoolBase	128		BUILDINGS_BASE	C	formats/economy.md s14 / scripts.md s4 pool index ranges
+enum:EntityPoolBase	256		PROPS_BASE	C	formats/economy.md s14 / scripts.md s4 pool index ranges
+enum:EntityPoolBase	1480		GARRISONS_BASE	C	formats/economy.md s14 / scripts.md s4 pool index ranges
+enum:EntityPoolBase	1570		EXPANSION_POINTS_BASE	C	formats/economy.md s14 / scripts.md s4 pool index ranges
+enum:EntityPoolBase	1658		POOL_END	I	formats/economy.md s14 / scripts.md s4 pool index ranges
+enum:EvaEvent	0		PLACEMENT_MODE	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	1		CANT_DEPLOY	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	2		BUILDING	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	3		BUILDING_IN_PROGRESS	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	4		CONSTRUCTION_COMPLETE	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	13		CANCELED	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	14		REPAIRING	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	15		STRUCTURE_REPAIRED	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	18		STRUCTURE_SOLD	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	20		INSUFFICIENT_FUNDS	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	21		ORE_NEAR_DEPLETION	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	22		ORE_DEPLETED	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	23		LOW_POWER	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	24		INSUFFICIENT_COMMAND_POINTS	I	formats/economy.md s11 ids C, names I
+enum:EvaEvent	25		TRAINING	I	formats/economy.md s11 ids C, names I
+enum:HudState	0		NORMAL	C	formats/scripts.md s6.1
+enum:HudState	1		NORMAL_AFTER_LOAD	C	formats/scripts.md s6.1
+enum:HudState	4		MESSAGE_WINDOW	C	formats/scripts.md s6.1
+enum:HudState	5		CINEMATIC	C	formats/scripts.md s6.1
+enum:HudState	6		PAGE	C	formats/scripts.md s6.1
+enum:HudState	7		LETTERBOX	C	formats/scripts.md s6.1
+enum:HudState	8		END_MESSAGES	C	formats/scripts.md s6.1
+enum:MessageKind	0		STORY	I	formats/scripts.md s6.2 (4..6 loosely described)
+enum:MessageKind	1		OBJECTIVES	I	formats/scripts.md s6.2 (4..6 loosely described)
+enum:MessageKind	2		MISSION_WON	I	formats/scripts.md s6.2 (4..6 loosely described)
+enum:MessageKind	3		MISSION_LOST	I	formats/scripts.md s6.2 (4..6 loosely described)
+enum:MessageKind	4		MP_TEXT	I	formats/scripts.md s6.2 (4..6 loosely described)
+enum:MessageKind	5		CLOSE_WINDOWS	I	formats/scripts.md s6.2 (4..6 loosely described)
+enum:MessageKind	6		CLOSE_AND_MENU	I	formats/scripts.md s6.2 (4..6 loosely described)
+enum:ObjectiveState	1		ACTIVE	C	formats/scripts.md s6.3
+enum:ObjectiveState	2		DONE	C	formats/scripts.md s6.3
+enum:ObjectiveState	3		FAILED	C	formats/scripts.md s6.3
+enum:PlayerControl	0		CONTROL_USER	C	formats/economy.md s2 CLevelInfo per-player arrays
+enum:PlayerControl	1		CONTROL_AI	C	formats/economy.md s2 CLevelInfo per-player arrays
+enum:RunnerState	0		FREE	C	formats/scripts.md s2.1
+enum:RunnerState	1		STORY	C	formats/scripts.md s2.1
+enum:RunnerState	4		AI	C	formats/scripts.md s2.1
+enum:ScriptMemorySlot	0		AI_CAN_ATTACK	C	formats/scripts.md s1.2 / s5
+enum:ScriptMemorySlot	1		AI_CAN_TRAIN	C	formats/scripts.md s1.2 / s5
+enum:ScriptMemorySlot	7		AI_GROUP	C	formats/scripts.md s1.2 / s5
+enum:ScriptMemorySlot	42		WHILE_TEST	C	formats/scripts.md s1.2 / s5
+enum:ScriptMemorySlot	43		WHILE_TEST2	C	formats/scripts.md s1.2 / s5
+enum:ScriptMemorySlot	38		SAVED_REG_0	I	formats/scripts.md s1.2 / s5
+enum:ScriptMemorySlot	39		SAVED_REG_1	I	formats/scripts.md s1.2 / s5
+enum:ScriptMemorySlot	40		SAVED_REG_2	I	formats/scripts.md s1.2 / s5
+enum:ScriptMemorySlot	41		SAVED_REG_3	I	formats/scripts.md s1.2 / s5
+enum:ScriptMemorySlot	46		TEST_AREA_COUNT	I	formats/scripts.md s1.2 / s5
+enum:ScriptOpcode	0		BLOCK	C	formats/scripts.md s5 handler block
+enum:ScriptOpcode	1		IF	C	formats/scripts.md s5 handler if
+enum:ScriptOpcode	2		WHILE	C	formats/scripts.md s5 handler while
+enum:ScriptOpcode	19		SET_FLAGS	C	formats/scripts.md s5 handler SetFlags
+enum:ScriptOpcode	31		TEST_VARIABLE	C	formats/scripts.md s5 handler TestVariable
+enum:ScriptOpcode	32		SET_VARIABLE	C	formats/scripts.md s5 handler SetVariable
+enum:ScriptOpcode	33		TEST_REGISTER	C	formats/scripts.md s5 handler TestRegister
+enum:ScriptOpcode	34		SET_REGISTER	C	formats/scripts.md s5 handler SetRegister
+enum:ScriptOpcode	35		TEST_STATE	C	formats/scripts.md s5 handler TestState
+enum:ScriptOpcode	37		ADD_REGISTER	C	formats/scripts.md s5 handler AddRegister
+enum:ScriptOpcode	41		START_SCRIPT	C	formats/scripts.md s5 handler StartScript
+enum:ScriptOpcode	45		TEST_MEMORY	C	formats/scripts.md s5 handler TestMemory
+enum:ScriptOpcode	46		SET_MEMORY	C	formats/scripts.md s5 handler SetMemory
+enum:ScriptOpcode	47		SAVE_MEMORY	C	formats/scripts.md s5 handler SaveMemory
+enum:ScriptOpcode	48		KILL_SCRIPTS	C	formats/scripts.md s5 handler KillScripts
+enum:ScriptOpcode	52		BREAK	C	formats/scripts.md s5 handler break
+enum:ScriptOpcode	100		SPAWN_UNIT	C	formats/scripts.md s5 handler SpawnUnit
+enum:ScriptOpcode	102		GROUP_UNITS	C	formats/scripts.md s5 handler GroupUnits
+enum:ScriptOpcode	103		TEST_NR_UNITS	C	formats/scripts.md s5 handler TestNrUnits
+enum:ScriptOpcode	104		TEST_NR_BUILDINGS	C	formats/scripts.md s5 handler TestNrBuildings
+enum:ScriptOpcode	105		TRAIN_UNIT	C	formats/scripts.md s5 handler TrainUnit
+enum:ScriptOpcode	106		START_ATTACK	C	formats/scripts.md s5 handler StartAttack
+enum:ScriptOpcode	108		TEST_RANDOM	C	formats/scripts.md s5 handler TestRandom
+enum:ScriptOpcode	129		FIRE_SUPER_WEAPON	C	formats/scripts.md s5 handler FireSuperWeapon
+enum:ScriptOpcode	139		BUILD_STRUCTURE	C	formats/scripts.md s5 handler BuildStructure
+enum:ScriptOpcode	143		SET_GROUP_ACTION	C	formats/scripts.md s5 handler SetGroupAction
+enum:ScriptOpcode	144		TEST_AREA_UNITS	C	formats/scripts.md s5 handler TestAreaUnits
+enum:ScriptOpcode	145		TEST_AREA_BUILDINGS	C	formats/scripts.md s5 handler TestAreaBuildings
+enum:ScriptOpcode	160		SET_PRIMARY	C	formats/scripts.md s5 handler SetPrimary
+enum:ScriptOpcode	167		TEST_NR_GROUP_UNITS	C	formats/scripts.md s5 handler TestNrGroupUnits
+enum:ScriptOpcode	168		GET_POS_X_POS_Y	C	formats/scripts.md s5 handler GetPosXPosY
+enum:ScriptOpcode	12		SetPosition	C	script.cpp:1703
+enum:ScriptOpcode	14		RemoveEntity	C	script.cpp:1731
+enum:ScriptOpcode	15		CameraFollow	C	script.cpp:2016
+enum:ScriptOpcode	20		ClearFlags	C	script.cpp:1757
+enum:ScriptOpcode	36		SetState	C	script.cpp:1518
+enum:ScriptOpcode	38		GetVariable	C	script.cpp:1524
+enum:ScriptOpcode	40		WaitFrames	C	script.cpp:1529
+enum:ScriptOpcode	101		SelectUnits	C	script.cpp:1816
+enum:ScriptOpcode	109		CameraMove	C	script.cpp:1995
+enum:ScriptOpcode	110		MoveUnit	C	script.cpp:1844
+enum:ScriptOpcode	111		Message	C	script.cpp:2045
+enum:ScriptOpcode	120		TestTrue	C	script.cpp:1597
+enum:ScriptOpcode	123		TestSabotaged	C	script.cpp:1636
+enum:ScriptOpcode	125		RevealArea	C	script.cpp:2081
+enum:ScriptOpcode	126		TestAreaState	C	script.cpp:1641
+enum:ScriptOpcode	131		UnitOrder	C	script.cpp:1849
+enum:ScriptOpcode	135		SetNoFlinch	C	script.cpp:1771
+enum:ScriptOpcode	141		SetCameraMode	C	script.cpp:2030
+enum:ScriptOpcode	142		SetAreaState	C	script.cpp:2084
+enum:ScriptOpcode	149		SetCameraSpeed	C	script.cpp:2033
+enum:ScriptOpcode	150		AddObjective	C	script.cpp:2051
+enum:ScriptOpcode	151		AddObjectiveAt	C	script.cpp:2054
+enum:ScriptOpcode	152		SetObjectiveState	C	script.cpp:2057
+enum:ScriptOpcode	155		WaitSeconds	C	script.cpp:1536
+enum:ScriptOpcode	159		ResetGroup	C	script.cpp:1950
+enum:ScriptOpcode	164		CameraZoom	C	script.cpp:2036
+enum:ScriptOpcode	166		Letterbox	C	script.cpp:2069
+enum:ScriptOpcode	169		SaveRegisters	C	script.cpp:1591
+enum:ScriptOpcode	170		LoadRegisters	C	script.cpp:1594
+enum:ScriptOpcode	176		SetRetreatPoint	C	script.cpp:2076
+enum:ScriptOpcode	177		SetSpeed	C	script.cpp:1783
+enum:ScriptOpcode	179		SetDamage	C	script.cpp:1788
+enum:ScriptOpcode	10		NOP0_A	I	formats/scripts.md s5 handler Nop0A
+enum:ScriptOpcode	13		CREATE_ENTITY	I	formats/scripts.md s5 handler CreateEntity
+enum:ScriptOpcode	107		NOP6_B	I	formats/scripts.md s5 handler Nop6B
+enum:ScriptOpcode	112		NOP_EVAL70	I	formats/scripts.md s5 handler NopEval70
+enum:ScriptOpcode	113		NOP_EVAL71	I	formats/scripts.md s5 handler NopEval71
+enum:ScriptOpcode	114		NOP_EVAL72	I	formats/scripts.md s5 handler NopEval72
+enum:ScriptOpcode	115		NOP_EVAL73	I	formats/scripts.md s5 handler NopEval73
+enum:ScriptOpcode	116		NOP_EVAL74	I	formats/scripts.md s5 handler NopEval74
+enum:ScriptOpcode	117		NOP_EVAL75	I	formats/scripts.md s5 handler NopEval75
+enum:ScriptOpcode	118		NOP_EVAL76	I	formats/scripts.md s5 handler NopEval76
+enum:ScriptOpcode	122		SET_HUD_STATE	I	formats/scripts.md s5 handler SetHudState
+enum:ScriptOpcode	124		NOP_EVAL7_C	I	formats/scripts.md s5 handler NopEval7C
+enum:ScriptOpcode	127		SET_AI_DEFENCE	I	formats/scripts.md s5 handler SetAiDefence
+enum:ScriptOpcode	128		SET_AI_SCRIPT	I	formats/scripts.md s5 handler SetAiScript
+enum:ScriptOpcode	132		NOP84	I	formats/scripts.md s5 handler Nop84
+enum:ScriptOpcode	136		AI_SUPER_WEAPON	I	formats/scripts.md s5 handler AiSuperWeapon
+enum:ScriptOpcode	147		NOP93	I	formats/scripts.md s5 handler Nop93
+enum:ScriptOpcode	148		NOP94	I	formats/scripts.md s5 handler Nop94
+enum:ScriptOpcode	153		NOP_EVAL99	I	formats/scripts.md s5 handler NopEval99
+enum:ScriptOpcode	154		NOP_EVAL9_A	I	formats/scripts.md s5 handler NopEval9A
+enum:ScriptOpcode	156		HUD_MENU_PAGE	I	formats/scripts.md s5 handler HudMenuPage
+enum:ScriptOpcode	157		HUD_HINT_RESET	I	formats/scripts.md s5 handler HudHintReset
+enum:ScriptOpcode	158		HUD_HINT	I	formats/scripts.md s5 handler HudHint
+enum:ScriptOpcode	161		HUD_SHOW	I	formats/scripts.md s5 handler HudShow
+enum:ScriptOpcode	162		SET_BUILDING_HOLD	I	formats/scripts.md s5 handler SetBuildingHold
+enum:ScriptOpcode	165		SELECT_SQUAD	I	formats/scripts.md s5 handler SelectSquad
+enum:ScriptOpcode	171		HUD_FLAG	I	formats/scripts.md s5 handler HudFlag
+enum:ScriptOpcode	172		HUD_HAND_AT	I	formats/scripts.md s5 handler HudHandAt
+enum:ScriptOpcode	173		HUD_POINT_AT	I	formats/scripts.md s5 handler HudPointAt
+enum:ScriptOpcode	174		HUD_TABS	I	formats/scripts.md s5 handler HudTabs
+enum:ScriptOpcode	175		LOAD_LEVEL_STORE	I	formats/scripts.md s5 handler LoadLevelStore
+enum:ScriptOpcode	178		SET_COUNTDOWN	I	formats/scripts.md s5 handler SetCountdown
+enum:ScriptOpcode	180		SET_SUPER_WEAPON_RESTRICTION	I	formats/scripts.md s5 handler SetSuperWeaponRestriction
+enum:ScriptOpcode	181		SET_SUPER_WEAPON_TIME	I	formats/scripts.md s5 handler SetSuperWeaponTime
+enum:ScriptOpcode	182		SET_OBJECTIVE_PARAM	I	formats/scripts.md s5 handler SetObjectiveParam
+enum:ScriptOpcode	183		SET_LEVEL_STORE_FLAG	I	formats/scripts.md s5 handler SetLevelStoreFlag
+enum:ScriptOpcode	184		HUD_FINGERS	I	formats/scripts.md s5 handler HudFingers
+enum:ScriptOpcode	185		HUD_HINT_OFF	I	formats/scripts.md s5 handler HudHintOff
+enum:ScriptOpcode	186		HUD_FINGERS_MOVE3	I	formats/scripts.md s5 handler HudFingersMove3
+enum:ScriptOpcode	187		HUD_FINGERS_MOVE	I	formats/scripts.md s5 handler HudFingersMove
+enum:ScriptOpcode	163		CAMERA_FOLLOW_KEEP	I	formats/scripts.md s5 same handler as 0x0f
+enum:ScriptRegister	15000		REG_0	C	formats/scripts.md s1.1
+enum:ScriptRegister	15001		REG_1	C	formats/scripts.md s1.1
+enum:ScriptRegister	15002		REG_2	C	formats/scripts.md s1.1
+enum:ScriptRegister	15003		REG_3	C	formats/scripts.md s1.1
+enum:ScriptVariable	7		ENTITY_ALLEGIANCE	C	formats/scripts.md s4 owner
+enum:ScriptVariable	105		AI_FREE_POWER	C	formats/scripts.md s4 computer out - used
+enum:ScriptVariable	106		TIMER	C	formats/scripts.md s4 entity operand = timer index; value in s
+enum:ScriptVariable	120		AI_FACTION	C	formats/scripts.md s4 Script_1000 picks the skirmish AI set by it
+enum:ScriptVariable	1		ENTITY_STATUS	I	formats/scripts.md s4 status +0x28
+enum:ScriptVariable	2		POS_X	I	formats/scripts.md s4 map x
+enum:ScriptVariable	3		POS_Y	I	formats/scripts.md s4 map y
+enum:ScriptVariable	4		ORIENTATION	I	formats/scripts.md s4 byte +0x30
+enum:ScriptVariable	5		FIELD_2C	I	formats/scripts.md s4 +0x2c
+enum:ScriptVariable	8		HP	I	formats/scripts.md s4
+enum:ScriptVariable	9		RANK	I	formats/scripts.md s4
+enum:ScriptVariable	10		FACTION	I	formats/scripts.md s4
+enum:ScriptVariable	11		MP_SLOT	I	formats/scripts.md s4 *0x101984
+enum:ScriptVariable	12		MULTIPLAYER	I	formats/scripts.md s4 game+0x11c
+enum:ScriptVariable	13		MAX_HP	I	formats/scripts.md s4
+enum:ScriptVariable	100		PLAYER_MONEY	I	formats/scripts.md s4
+enum:ScriptVariable	101		PLAYER_POWER_OUT	I	formats/scripts.md s4
+enum:ScriptVariable	102		PLAYER_POWER_FREE	I	formats/scripts.md s4 out - used
+enum:ScriptVariable	103		COMPUTER_MONEY	I	formats/scripts.md s4
+enum:ScriptVariable	104		COMPUTER_POWER_OUT	I	formats/scripts.md s4
+enum:ScriptVariable	107		HUD_STATE	I	formats/scripts.md s4
+enum:ScriptVariable	108		PLAYER_UNIT_CAP	I	formats/scripts.md s4
+enum:ScriptVariable	109		COMPUTER_UNIT_CAP	I	formats/scripts.md s4
+enum:ScriptVariable	111		FRAME_SECONDS	I	formats/scripts.md s4 frame counter / 60
+enum:ScriptVariable	119		PLAYER_FACTION	I	formats/scripts.md s4

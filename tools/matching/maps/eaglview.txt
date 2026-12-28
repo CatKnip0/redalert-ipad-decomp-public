@@ -1,0 +1,2 @@
+# the view the game draws in (EAGLView.m)
+_g_EAGLView 0x4e20d8

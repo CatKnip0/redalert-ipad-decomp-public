@@ -1,0 +1,8 @@
+# symbols every source can refer to: the engine's own operator new / delete, which take the place of the C++ library's
+__Znwm 0xca7c0
+__Znam 0xca7ca
+__ZdlPv 0xca7d4
+__ZdaPv 0xca7de
+_ZERO_PLAIN 0xe43c4
+# SDKString::~SDKString, called as a free function
+__Z15TextStr_ReleaseP7TextStr 0x7d848

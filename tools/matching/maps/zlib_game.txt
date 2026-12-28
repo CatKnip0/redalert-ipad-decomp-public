@@ -1,0 +1,24 @@
+# the game's private copy of zlib (PNG decoder): compiled symbol, name in src/index.tsv
+_inflateReset zlib122_inflateReset
+_inflateInit2_ zlib122_inflateInit2_
+_inflateInit_ zlib122_inflateInit_
+_inflateEnd zlib122_inflateEnd
+_inflate_fast zlib122_inflate_fast
+_inflate_table zlib122_inflate_table
+_adler32 zlib122_adler32
+_inflate zlib122_inflate
+_zcalloc zlib122_zcalloc
+_zcfree zlib122_zcfree
+_uncompress uncompress
+_updatewindow zlib122_updatewindow
+_fixedtables zlib122_fixedtables
+_AllocArrayZeroed newArrFunc
+_FreeArray deleteArrFunc
+_PMemCopy 0xc2564
+__ZZ11fixedtablesE6lenfix 0xe198a
+__ZZ11fixedtablesE7distfix 0xe190a
+__ZZ13inflate_tableE5lbase 0xe18a6
+__ZZ13inflate_tableE4lext 0xe1868
+__ZZ13inflate_tableE5dbase 0xe1828
+__ZZ13inflate_tableE4dext 0xe17e8
+__ZZ7inflateE5order 0xe18e4

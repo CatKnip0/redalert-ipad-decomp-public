@@ -1,0 +1,13 @@
+# TinyXML's data, and the engine's replacement for fprintf. Found with build.py --learn: every function that uses one of
+# them agrees on the address.
+__ZN11TiXmlString8nullrep_E 0x10486c
+__ZN11TiXmlString4nposE 0xe57d4
+__ZN9TiXmlBase6entityE 0x1048c0
+__ZN9TiXmlBase11errorStringE 0x10487c
+__ZN9TiXmlBase13utf8ByteTableE 0xe57e4
+__ZN9TiXmlBase18condenseWhiteSpaceE 0x104878
+_FIRST_BYTE_MARK.4719 0xe5bec
+_fprintf 0xca7e8
+# the private copy of __istype from <ctype.h> in tinyxmlparser
+___istype 0xcdc1c
+__Z14custom_fprintfP5PFilePKcz 0xca7e8

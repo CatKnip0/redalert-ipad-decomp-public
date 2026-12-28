@@ -1,0 +1,7 @@
+# addresses for the small leftover functions
+_g_ScreenSize 0x4de3dc
+_g_MtxTickerView 0x104a20
+_g_AutorotateAllowed 0x104805
+_g_RotationStarted 0x104806
+__ZN14CKeyControllerC2Ev 0x3d888
+_g_EAGLView 0x4e20d8

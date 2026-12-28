@@ -1,0 +1,297 @@
+struct	offset	type	field	conf	note
+AudioChannel	size	0x14		C	sound.md s2.3
+AudioChannel	0x0	ptr	vtable	C	sound.md s2.3
+AudioChannel	0x4	int32	position	C	sound.md s2.3 bytes
+AudioChannel	0x8	uint32	flags	C	sound.md s2.3 1 loop, 2 playing, 4 stop request
+AudioChannel	0xc	int32	volume	C	sound.md s2.3 16.16
+AudioChannel	0x10	PCMFile*	sound	C	sound.md s2.3
+AudioDevice	size	0xd4		C	sound.md s2.1
+AudioDevice	0x4	uint8	music_enabled	C	sound.md s2.1
+AudioDevice	0x8	MP3Player	music_player	C	sound.md s2.1 to +0x4b (vtable 0xfa4dc)
+AudioDevice	0x4c	PCMPlayer	pcm_mixer	C	sound.md s2.1 to +0xc8 (vtable 0xfa518)
+AudioDevice	0xc9	uint8	interrupted	C	sound.md s2.1
+AudioDevice	0xcc	ptr	ipod_watcher	C	sound.md s2.1
+AudioDevice	0xd0	ptr	music_state_callback	C	sound.md s2.1 FUN_0006d7a8
+AudioMessageQuerry	0x0	AudioChannel	channel	C	sound.md s3 fields +0..+0x13 as AudioChannel
+AudioMessageQuerry	0x14	VoiceEntry[16]	entries	C	sound.md s3 8 bytes each: PCMFile* sound, key=seq|prio<<24
+AudioMessageQuerry	0x94	int32	count	C	sound.md s3
+AudioMessageQuerry	0x98	AudioDevice*	device	C	sound.md s3
+AudioMessageQuerry	0x9c	uint32	sequence	C	sound.md s3
+AudioMessageQuerry	0xa0	uint8	enabled	C	sound.md s3
+CRedAlert3	0x74	int32	music_volume_fixed	C	sound.md s6.1 16.16 copy
+CRedAlert3	0x78	int32	sfx_volume_fixed	C	sound.md s6.1 16.16 copy
+CRedAlert3	0x7c	AudioDevice*	audio_device	C	sound.md s2.1 game+0x7c
+CRedAlert3	0x80	int32	music_position	C	sound.md s2.5 packets | alt: music_channel_state
+CRedAlert3	0x84	uint32	music_flags	I	sound.md s2.5 bit0 loop bit1 playing (s5.3 also tests app+0x84 as menu manager flag: conflict)
+CRedAlert3	0x88	VBRFile*	music_file	C	sound.md s2.5
+CRedAlert3	0x8c	int32	music_forced_on	I	sound.md s5.3 set by button 0x328
+CRedAlert3	0x98	uint32	boot_step	C	frontend.md 1.1
+CRedAlert3	0x9c	int32	app_state	C	sound.md s3/s5.3 3 in-game menu; 2 front end; 1/3 game
+CRedAlert3	0xa0	int32	world_paused	C	frontend.md 1.1 also counts drawn frames in states 1/3
+CRedAlert3	0xa4	uint8	skip_one_frame	C	frontend.md 1.1 | alt: skip_voice_pump
+CRedAlert3	0xa5	uint8	player_faction_mirror	I	frontend.md 4 mirror of menu param 11
+CRedAlert3	0xa8	int32	loading_progress	C	frontend.md 1.1 0..360
+CRedAlert3	0xac	int32	remote_loading_progress	C	frontend.md 1.1 multiplayer
+CRedAlert3	0xe4	ptr	display	C	frontend.md 1.1 PDisplay
+CRedAlert3	0xe8	ptr	gles	C	frontend.md 1.1 GLES
+CRedAlert3	0x110	int32	load_step	C	frontend.md 1.1
+CRedAlert3	0x11c	int32	multiplayer	C	frontend.md 1.1
+PCMPlayer	0x40	int32	max_channels	C	sound.md s2.2 (relative to mixer, = AudioDevice+0x8c); 64
+PCMPlayer	0x44	int32	channel_count	C	sound.md s2.2
+PCMPlayer	0x48	AudioChannel**	channels	C	sound.md s2.2 channel array
+SpriteTable	0x18	ptr	hud	C	hud.md s1 slots of *0x103c84: hud_soviet.spr
+SpriteTable	0x1c	ptr	selection	C	hud.md s1 slots of *0x103c84: selection.spr
+SpriteTable	0x28	ptr	hand_cursor	C	hud.md s1 slots of *0x103c84: hand_cursor.spr
+SpriteTable	0x2c	ptr	move_icons	C	hud.md s1 slots of *0x103c84: move_icons.spr
+SpriteTable	0x30	ptr	special_weapon_icon	C	hud.md s1 slots of *0x103c84: special weapon button
+SpriteTable	0x34	ptr	buildings_icons	C	hud.md s1 slots of *0x103c84: faction build icons
+SpriteTable	0x48	ptr	slider	C	hud.md s1 slots of *0x103c84: slider.spr
+SpriteTable	0x74	ptr	minimaps	C	hud.md s1 slots of *0x103c84: minimaps.spr
+cHUDButton	0x4	ptr	sprite	C	hud.md s2 base widget
+cHUDButton	0x8	int32	x	C	hud.md s2
+cHUDButton	0xc	int32	y	C	hud.md s2
+cHUDButton	0x10	int32	frame	C	hud.md s2
+cHUDButton	0x14	uint32	flags	C	hud.md s2/s8d: 1 disabled, 4 hidden, 8 unit item, 0x10 bubble on, 0x20 no voice, 0x80 tooltip
+cHUDButton	0x18	int32	list_index	C	hud.md s4.1 prop 0xb
+cHUDButton	0x1c	int32	category	C	hud.md s4.1 prop 0xc: 1 infantry, 2 mechanized, 0 structures
+cHUDButton	0x24	int32	touch_x0	C	hud.md s2 touch rect
+cHUDButton	0x28	int32	touch_x1	C	hud.md s2
+cHUDButton	0x2c	int32	touch_y0	C	hud.md s2
+cHUDButton	0x30	int32	touch_y1	C	hud.md s2
+cHUDButton	0x34	int32	repeats	C	hud.md s4.2/s8d queued repeat count (max 9)
+cHUDButton	0x38	int32	alt_frame	C	hud.md s2
+cHUDButton	0x40	uint32	prereq_mask	C	hud.md s4.1 prop 7
+cHUDButton	0x44	int32	state	C	hud.md s2 0 normal,1 alt,2 opening,3 closing,4 wait linked
+cHUDButton	0x48	int32	production_slot	C	hud.md s4.3/s8d
+cHUDButton	0x4c	int32	cost	C	hud.md s4.1 prop 5
+cHUDButton	0x58	int32	tooltip_title_id	I	hud.md s2 (+0x58/+0x60); also pending-state vfunc slot
+cHUDButton	0x5c	int32	tooltip_ms	C	hud.md s8d 3000 ms
+cHUDButton	0x60	int32	tooltip_text_id	I	hud.md s2
+cHUDButton	0x68	int32	name_text_id	C	hud.md s4.1 prop 6
+cHUDButton	0x6c	int32	action	C	hud.md s2 state 0 action
+cHUDButton	0x70	int32	action_arg	C	hud.md s2
+cHUDButton	0x74	int32	alt_action	C	hud.md s2 state 1 action
+cHUDButton	0x78	int32	alt_action_arg	C	hud.md s2
+cHUDButton	0x84	int32	anim_step	C	hud.md s8d set step +0x84
+cHUDButton	0x90	int32	alt_touch_x0	C	hud.md s2 state-1 rect +0x90..+0x9c (order assumed x0,x1,y0,y1)
+cHUDButton	0x94	int32	alt_touch_x1	I	hud.md s2
+cHUDButton	0x98	int32	alt_touch_y0	I	hud.md s2
+cHUDButton	0x9c	int32	alt_touch_y1	I	hud.md s2
+cHUDButton	0xa0	int32	open_anim	C	hud.md s2
+cHUDButton	0xa4	int32	close_anim	C	hud.md s2
+cHUDButton	0xa8	cHUDItem*	linked_widget	C	hud.md s2 vfunc 0x78 wait for linked widget
+cHUDButton	0xb0	int32	pending_state	C	hud.md s5.1 / s8d
+cHUDData	0x30	int32	countdown	C	hud.md s8 opcode 0xb2 countdown
+cHUDData	0x11c	uint8	skirmish_flag	I	hud.md s8 skip row: game+0x11c = 0 single player
+cHUDData	0x1134	SuperWeaponSlot[]	super_weapon_slots	C	hud.md s8d 2000 ms, texts 0x265/0x264
+cHUDData	0x11b8	ContextSlot[]	context_slots	C	hud.md s8d/s8 ids -1, rect 85k+200
+cHUDData	0x1934	AttachedMesh[8]	attached_meshes	C	hud.md s8d 8 x 0x10
+cHUDData	0x1a38	PVector3	camera_offset	I	hud.md s8d game+0x1a38 offset
+cHUDData	0x1a44	ptr	event_ring	C	hud.md s8d event ring (mask +0x10)
+cHUDList	0xb4	uint8	is_structures	C	hud.md s4.1 set to 1 for structures list
+cHUDList	0xc4	int32	reset_value	I	hud.md s8d reset sets +0xc4=-1
+cHUDList	0xe0	int32	reset_value2	I	hud.md s8d reset sets +0xe0=0
+cHUDList	0xe8	int32	scroll_offset	C	hud.md s8d off += vel
+cHUDList	0x104	int32	item_in_production	C	hud.md s4.2
+cHUDList	0x108	uint32	production_prereq_or	C	hud.md s4.2 OR of prerequisite masks of items in production
+enum:AudioPlayFlag	1		LOOP	C	sound.md s2.3 (8 = play flag passed to AudioChannel::Play)
+enum:AudioPlayFlag	2		PLAYING	C	sound.md s2.3 (8 = play flag passed to AudioChannel::Play)
+enum:AudioPlayFlag	4		STOP_REQUEST	C	sound.md s2.3 (8 = play flag passed to AudioChannel::Play)
+enum:AudioPlayFlag	8		RESTART	C	sound.md s2.3 (8 = play flag passed to AudioChannel::Play)
+enum:HudAction	1		CATEGORY	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	2		CATEGORY_ALT	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	6		SQUAD_TAB	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	7		BUILD_BUILDING	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	8		PLACEMENT	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	9		TRAIN_UNIT	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	10		REPAIR	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	11		SELL	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	12		MESSAGE_NEXT	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	13		DRAG_SELECT	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	14		STOP_REPAIR	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	15		ADD_TO_SQUAD	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	16		LIST_DRAG	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	17		MENU	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	18		SKIP	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	19		SELECT_ALL	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	20		RETREAT	C	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	4		SUPER_WEAPON	I	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudAction	5		CONTEXT_SLOT	I	hud.md s3/s4/s5 FUN_00033204 cases
+enum:HudBubbleKind	0		NOT_ENOUGH_MONEY	I	hud.md s4.3/s8 bubble kinds (5 resources hint, 7 garrison)
+enum:HudBubbleKind	1		REQUIRES	I	hud.md s4.3/s8 bubble kinds (5 resources hint, 7 garrison)
+enum:HudBubbleKind	3		BUILDING_IN_PROGRESS	I	hud.md s4.3/s8 bubble kinds (5 resources hint, 7 garrison)
+enum:HudBubbleKind	4		TRAINING_IN_PROGRESS	I	hud.md s4.3/s8 bubble kinds (5 resources hint, 7 garrison)
+enum:HudBubbleKind	5		RESOURCES_A	I	hud.md s4.3/s8 bubble kinds (5 resources hint, 7 garrison)
+enum:HudBubbleKind	6		REFINERY_RESOURCES	I	hud.md s4.3/s8 bubble kinds (5 resources hint, 7 garrison)
+enum:HudBubbleKind	7		GARRISON_INFO	I	hud.md s4.3/s8 bubble kinds (5 resources hint, 7 garrison)
+enum:HudBubbleKind	8		BUILDING_NAME	I	hud.md s4.3/s8 bubble kinds (5 resources hint, 7 garrison)
+enum:HudBubbleKind	9		COMMAND_POINTS	I	hud.md s4.3/s8 bubble kinds (5 resources hint, 7 garrison)
+enum:HudCategory	0		STRUCTURES	C	hud.md s4.1
+enum:HudCategory	1		INFANTRY	C	hud.md s4.1
+enum:HudCategory	2		MECHANIZED	C	hud.md s4.1
+enum:HudContextSlot	0		MOVE	I	hud.md s8 context slots
+enum:HudContextSlot	1		DEPLOY	I	hud.md s8 context slots
+enum:HudContextSlot	2		EVACUATE	I	hud.md s8 context slots
+enum:HudContextSlot	3		IZUMI_POWER	I	hud.md s8 context slots
+enum:HudContextSlot	4		EMPTY	I	hud.md s8 context slots
+enum:HudWidgetFlag	1		DISABLED	C	hud.md s2/s8d flags +0x14
+enum:HudWidgetFlag	4		HIDDEN	C	hud.md s2/s8d flags +0x14
+enum:HudWidgetFlag	8		UNIT_ITEM	C	hud.md s2/s8d flags +0x14
+enum:HudWidgetFlag	16		BUBBLE_ON	C	hud.md s2/s8d flags +0x14
+enum:HudWidgetFlag	32		NO_VOICE	C	hud.md s2/s8d flags +0x14
+enum:HudWidgetFlag	128		TOOLTIP	C	hud.md s2/s8d flags +0x14
+enum:HudWidgetState	0		NORMAL	C	hud.md s2 vt+0x60
+enum:HudWidgetState	1		ALTERNATE	C	hud.md s2 vt+0x60
+enum:HudWidgetState	2		OPENING	C	hud.md s2 vt+0x60
+enum:HudWidgetState	3		CLOSING	C	hud.md s2 vt+0x60
+enum:HudWidgetState	4		WAIT_LINKED	C	hud.md s2 vt+0x60
+enum:SfxId	49		SFX_AUAPOLL_MOVSTART2B	C	sound.md s4.2 file AUApoll_movStart2b.wav
+enum:SfxId	50		SFX_AUAPOLL_WEAFIRE2B	C	sound.md s4.2 file AUApoll_weaFire2b.wav
+enum:SfxId	51		SFX_AUCENTU_MOVSTARTE	C	sound.md s4.2 file AUCentu_movStartE.wav
+enum:SfxId	52		SFX_AUGUARD_MOVSTARTA	C	sound.md s4.2 file AUGuard_movStartA.wav
+enum:SfxId	53		SFX_AUGUARD_WEA1FIREB	C	sound.md s4.2 file AUGuard_wea1FireB.wav
+enum:SfxId	54		SFX_AUMIRAG_MOVSTARTC	C	sound.md s4.2 file AUMirag_movStartC.wav
+enum:SfxId	55		SFX_AUMIRAG_WEA1FIREC	C	sound.md s4.2 file AUMirag_wea1FireC.wav
+enum:SfxId	56		SFX_AUPRISM_WEA1FIRED	C	sound.md s4.2 file AUPrism_wea1FireD.wav
+enum:SfxId	57		SFX_AUPROSP_DEPLOYB	C	sound.md s4.2 file AUProsp_deployB.wav
+enum:SfxId	58		SFX_AUPROSP_MOVSTARTA	C	sound.md s4.2 file AUProsp_movStartA.wav
+enum:SfxId	59		SFX_SUAPOCA_CANNOND	C	sound.md s4.2 file SUApoca_cannonD.wav
+enum:SfxId	60		SFX_SUAPOCA_MOVSTARTA	C	sound.md s4.2 file SUApoca_movStarta.wav
+enum:SfxId	61		SFX_SUHAMME_MOVSTARTA	C	sound.md s4.2 file SUHamme_movStarta.wav
+enum:SfxId	62		SFX_SUHAMMER_CANNONC	C	sound.md s4.2 file SUHammer_cannonC.wav
+enum:SfxId	63		SFX_SUKIROV_BOMBEXPLOSF	C	sound.md s4.2 file SUKirov_bombExplosf.wav
+enum:SfxId	64		SFX_SUKIROV_BOMDROPA	C	sound.md s4.2 file SUKirov_bomDropA.wav
+enum:SfxId	65		SFX_SUKIROV_CRASH1C	C	sound.md s4.2 file SUKirov_crash1c.wav
+enum:SfxId	66		SFX_SUKIROV_MOVSTARTB	C	sound.md s4.2 file SUKirov_movStartb.wav
+enum:SfxId	67		SFX_SUMIG_MOVSTARTE	C	sound.md s4.2 file SUMig_movStartE.wav
+enum:SfxId	68		SFX_SUMIG_ROCKETFIREE	C	sound.md s4.2 file SUMig_rocketFireE.wav
+enum:SfxId	69		SFX_SUSPUTN_MOVSTARTLANDE	C	sound.md s4.2 file SUSputn_movStartLandE.wav
+enum:SfxId	70		SFX_SUTWINB_WEAPFIRE1G	C	sound.md s4.2 file SUTwinb_weapFire1g.wav
+enum:SfxId	71		SFX_WUVEHIC_EXPLBGJ	C	sound.md s4.2 file WUVehic_explBGj.wav
+enum:SfxId	72		SFX_WUVEHIC_EXPLBGQ	C	sound.md s4.2 file WUVehic_explBGq.wav
+enum:SfxId	73		SFX_WUVEHIC_EXPLFGB	C	sound.md s4.2 file WUVehic_explFGb.wav
+enum:SfxId	74		SFX_AUDOG_DIEWHINEA	C	sound.md s4.2 file AUDog_dieWhineA.wav
+enum:SfxId	75		SFX_AUDOG_DIEWHINEB	C	sound.md s4.2 file AUDog_dieWhineB.wav
+enum:SfxId	76		SFX_AUENGIN_VOIDIEA	C	sound.md s4.2 file AUEngin_VoiDiea.wav
+enum:SfxId	77		SFX_AUENGIN_VOIDIEB	C	sound.md s4.2 file AUEngin_VoiDieb.wav
+enum:SfxId	78		SFX_AUJAVEL_VOIDIEF	C	sound.md s4.2 file AUJavel_VoiDief.wav
+enum:SfxId	79		SFX_AUJAVEL_VOIDIEG	C	sound.md s4.2 file AUJavel_VoiDieg.wav
+enum:SfxId	80		SFX_AUJAVEL_ROCKETFIREA	C	sound.md s4.2 file AUJavel_rocketFireA.wav
+enum:SfxId	81		SFX_AUJAVEL_ROCKETFIREB	C	sound.md s4.2 file AUJavel_rocketFireB.wav
+enum:SfxId	82		SFX_AUJAVEL_ROCKETFIRED	C	sound.md s4.2 file AUJavel_rocketFireD.wav
+enum:SfxId	83		SFX_AUPEACE_WEA1FIREA	C	sound.md s4.2 file AUPeace_wea1FireA.wav
+enum:SfxId	84		SFX_AUPEACE_WEA1FIREB	C	sound.md s4.2 file AUPeace_wea1FireB.wav
+enum:SfxId	85		SFX_AUPEACE_VOIDIEC	C	sound.md s4.2 file AUPeace_VoiDiec.wav
+enum:SfxId	86		SFX_AUPEACE_VOIDIED	C	sound.md s4.2 file AUPeace_VoiDied.wav
+enum:SfxId	87		SFX_SUBEAR_VOIDIELANDA	C	sound.md s4.2 file SUBear_voiDieLanda.wav
+enum:SfxId	88		SFX_SUBEAR_VOIDIELANDB	C	sound.md s4.2 file SUBear_voiDieLandb.wav
+enum:SfxId	89		SFX_SUCONSC_WEAFIREA	C	sound.md s4.2 file SUConsc_weaFirea.wav
+enum:SfxId	90		SFX_SUCONSC_WEAFIREB	C	sound.md s4.2 file SUConsc_weaFireb.wav
+enum:SfxId	91		SFX_SUCONSC_WEAFIREE	C	sound.md s4.2 file SUConsc_weaFiree.wav
+enum:SfxId	92		SFX_SUCONSC_VOIDIEA	C	sound.md s4.2 file SUConsc_VoiDiea.wav
+enum:SfxId	93		SFX_SUCONSC_VOIDIEB	C	sound.md s4.2 file SUConsc_VoiDieb.wav
+enum:SfxId	94		SFX_SUENGIN_VOIDIEA	C	sound.md s4.2 file SUEngin_VoiDiea.wav
+enum:SfxId	95		SFX_SUENGIN_VOIDIEB	C	sound.md s4.2 file SUEngin_VoiDieb.wav
+enum:SfxId	96		SFX_SUFLAKT_WEAPFIRE2A	C	sound.md s4.2 file SUFlakT_weapFire2a.wav
+enum:SfxId	97		SFX_SUFLAKT_WEAPFIRE2B	C	sound.md s4.2 file SUFlakT_weapFire2b.wav
+enum:SfxId	98		SFX_SUFLAKT_VOIDIEA	C	sound.md s4.2 file SUFlakt_VoiDiea.wav
+enum:SfxId	99		SFX_SUFLAKT_VOIDIEB	C	sound.md s4.2 file SUFlakt_VoiDieb.wav
+enum:SfxId	100		SFX_SUTESLA_CHARGEA	C	sound.md s4.2 file SUTesla_chargea.wav
+enum:SfxId	101		SFX_SUTESLA_CHARGEB	C	sound.md s4.2 file SUTesla_chargeb.wav
+enum:SfxId	102		SFX_SUTESLA_VOIDIEA	C	sound.md s4.2 file SUTesla_VoiDiea.wav
+enum:SfxId	103		SFX_SUTESLA_VOIDIEB	C	sound.md s4.2 file SUTesla_VoiDieb.wav
+enum:SfxId	104		SFX_AUTANYA_VOIDIEA	C	sound.md s4.2 file AUTanya_VoiDiea.wav
+enum:SfxId	105		SFX_AUTANYA_VOIDIEB	C	sound.md s4.2 file AUTanya_VoiDieb.wav
+enum:SfxId	106		SFX_AUTANYA_VOIDIEC	C	sound.md s4.2 file AUTanya_VoiDiec.wav
+enum:SfxId	107		SFX_AUTANYA_PISTOLFIREA	C	sound.md s4.2 file AUTanya_pistolFireA.wav
+enum:SfxId	108		SFX_AUTANYA_PISTOLFIREB	C	sound.md s4.2 file AUTanya_pistolFireB.wav
+enum:SfxId	109		SFX_AUTANYA_PISTOLFIREC	C	sound.md s4.2 file AUTanya_pistolFireC.wav
+enum:SfxId	110		SFX_SUNATAS_VOIDIEA	C	sound.md s4.2 file SUNatas_voiDiea.wav
+enum:SfxId	111		SFX_SUNATAS_VOIDIEB	C	sound.md s4.2 file SUNatas_voiDieb.wav
+enum:SfxId	112		SFX_SUNATAS_VOIDIEC	C	sound.md s4.2 file SUNatas_voiDiec.wav
+enum:SfxId	113		SFX_SUNATASHA_RIFLEA	C	sound.md s4.2 file SUNatasha_rifleA.wav
+enum:SfxId	114		SFX_SUNATASHA_RIFLEB	C	sound.md s4.2 file SUNatasha_rifleB.wav
+enum:SfxId	115		SFX_SUNATASHA_RIFLEC	C	sound.md s4.2 file SUNatasha_rifleC.wav
+enum:SfxId	116		SFX_AUHELLI_FIREC	C	sound.md s4.2 file AUHelli_firec.wav
+enum:SfxId	117		SFX_AUCENTU_BOMBEXPLOB	C	sound.md s4.2 file AUCentu_bombExploB.wav
+enum:SfxId	118		SFX_JUSHINOBI_VOIDIEA	C	sound.md s4.2 file JUShinobi_VoiDiea.wav
+enum:SfxId	119		SFX_JUSHINOBI_VOIDIEB	C	sound.md s4.2 file JUShinobi_VoiDieb.wav
+enum:SfxId	120		SFX_JUIZUMI_VOIDIEUPA	C	sound.md s4.2 file JUIzumi_VoiDieUpa.wav
+enum:SfxId	121		SFX_JUIZUMI_FIRE	C	sound.md s4.2 file JUIzumi_fire.wav
+enum:SfxId	122		SFX_JUIZUMI_PSYCHOBURSTF	C	sound.md s4.2 file JUIzumi_psychoBurstF.wav
+enum:SfxId	123		SFX_JUIMPER_VOIDIEA	C	sound.md s4.2 file JUImper_VoiDiea.wav
+enum:SfxId	124		SFX_JUIMPER_VOIDIEB	C	sound.md s4.2 file JUImper_VoiDieb.wav
+enum:SfxId	125		SFX_JUIMPER_WEAPGUNA	C	sound.md s4.2 file JUImper_weapGuna.wav
+enum:SfxId	126		SFX_JUIMPER_WEAPGUNB	C	sound.md s4.2 file JUImper_weapGunb.wav
+enum:SfxId	127		SFX_JUIMPER_WEAPGUNC	C	sound.md s4.2 file JUImper_weapGunc.wav
+enum:SfxId	128		SFX_JUTANKB_WEAPFIRE1D	C	sound.md s4.2 file JUTankB_weapFire1d.wav
+enum:SfxId	129		SFX_JUTANKB_DIEA	C	sound.md s4.2 file JUTankB_diea.wav
+enum:SfxId	130		SFX_JUENGIN_VOIDIEA	C	sound.md s4.2 file JUEngin_VoiDiea.wav
+enum:SfxId	131		SFX_JUROCKE_FIREA	C	sound.md s4.2 file JURocke_firea.wav
+enum:SfxId	132		SFX_JUROCKE_DIEA	C	sound.md s4.2 file JURocke_diea.wav
+enum:SfxId	133		SFX_JUTSUNA_WEAPFIRE1B	C	sound.md s4.2 file JUTsuna_weapFire1b.wav
+enum:SfxId	134		SFX_JUTSUNA_MOVSTARTLANDA	C	sound.md s4.2 file JUTsuna_movStartLandA.wav
+enum:SfxId	135		SFX_JUWAVEF_MOVSTARTA	C	sound.md s4.2 file JUWavef_movStartA.wav
+enum:SfxId	136		SFX_JUWAVEF_WEAPFIRED	C	sound.md s4.2 file JUWavef_weapFired.wav
+enum:SfxId	137		SFX_JUEXPANDER_MOVSTARTLANDD	C	sound.md s4.2 file JUExpander_movStartLandD.wav
+enum:SfxId	138		SFX_JUEXPANDER_DEPLOYLANDA	C	sound.md s4.2 file JUExpander_deployLandA.wav
+enum:SfxId	139		SFX_JUSEAWI_MOVSTARTAIRE	C	sound.md s4.2 file JUSeaWi_movStartAirE.wav
+enum:SfxId	140		SFX_JUSEAWI_MISSILEFIREA	C	sound.md s4.2 file JUSeaWi_missileFireA.wav
+enum:SfxId	141		SFX_JUSKYWING_CRASHA	C	sound.md s4.2 file JUSkyWing_crashA.wav
+enum:SfxId	142		SFX_JUJETTE_MOVSTARTC	C	sound.md s4.2 file JUJetTe_movStartc.wav
+enum:SfxId	143		SFX_JUJETTENGU_MISSILEFIREB	C	sound.md s4.2 file JUJetTengu_missileFireB.wav
+enum:SfxId	144		SFX_JUCHOPP_MOVSTARTA	C	sound.md s4.2 file JUChopp_movStarta.wav
+enum:SfxId	145		SFX_JUCHOPP_WEAPMISSB	C	sound.md s4.2 file JUChopp_weapMissb.wav
+enum:SoundHandleRange	0		VOICE_FIRST	C	sound.md s1.2 g_SoundHandles index
+enum:SoundHandleRange	48		VOICE_LAST	C	sound.md s1.2 g_SoundHandles index
+enum:SoundHandleRange	49		SFX_FIRST	C	sound.md s1.2 g_SoundHandles index
+enum:SoundHandleRange	145		SFX_LAST	C	sound.md s1.2 g_SoundHandles index
+enum:VoiceId	0		VOICE_SELECTDESTINATION	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	1		VOICE_CANTDEPLOHERE	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	2		VOICE_BUILDING	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	3		VOICE_BUILINPROGRES	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	4		VOICE_CONCOMPLETE	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	5		VOICE_AIRPORTCAPT	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	6		VOICE_HOSPITALCAPT	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	7		VOICE_OBSERVATIONPOSTCAPT	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	8		VOICE_ENEMYBUILDINGCAPT	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	9		VOICE_BUILDINGCAPT	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	10		VOICE_CONYARDUNDATTACK	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	11		VOICE_BASEUNDATTACK	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	12		VOICE_BRIDGEREPAIRED	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	13		VOICE_CANCELED	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	14		VOICE_REPAIRING	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	15		VOICE_STRUCTUREREPA	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	16		VOICE_CRITSTRUCLOST	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	17		VOICE_ENEMYBASEDEST	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	18		VOICE_STRUCTURESOLD	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	20		VOICE_INSUFFICFUNDS	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	21		VOICE_ORENODENEARDEPLETION	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	22		VOICE_ORENODEDEPLETED	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	23		VOICE_LOWPOWER	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	24		VOICE_INSUFCOMMANDPOINTS	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	25		VOICE_TRAINING	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	26		VOICE_SELECTUNIT	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	27		VOICE_UNITUNDATTACK	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	28		VOICE_UNITLOST	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	29		VOICE_YOUAREVICTORIOUS	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	30		VOICE_YOUHAVELOST	C	sound.md s4.1 file stem after Seva_/Aeva_/Jeva_
+enum:VoiceId	31		VOICE_HERO_ATTACK_1	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	32		VOICE_HERO_ATTACK_2	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	33		VOICE_HERO_ATTACK_3	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	34		VOICE_HERO_C4_1	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	35		VOICE_HERO_C4_2	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	36		VOICE_HERO_C4_3	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	37		VOICE_HERO_ATTACK_MOVE_1	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	38		VOICE_HERO_ATTACK_MOVE_2	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	39		VOICE_HERO_ATTACK_MOVE_3	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	40		VOICE_HERO_MOVE_1	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	41		VOICE_HERO_MOVE_2	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	42		VOICE_HERO_MOVE_3	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	43		VOICE_HERO_SELECT_1	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	44		VOICE_HERO_SELECT_2	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	45		VOICE_HERO_SELECT_3	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	46		VOICE_HERO_UNDER_FIRE_1	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	47		VOICE_HERO_UNDER_FIRE_2	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	48		VOICE_HERO_UNDER_FIRE_3	C	sound.md s4.1 one of three per hero (S/A/J); C4 only Tanya
+enum:VoiceId	19		VOICE_FUNDS_TRANSFER_UNUSED	I	sound.md s9: slot 19 NULL, FundsTransfer.wav ships but is not loaded

@@ -1,0 +1,4 @@
+# the compiler's helpers for switch in Thumb code
+___switch8 0xe077c
+___switch16 0xe0794
+___switch32 0xe07b4

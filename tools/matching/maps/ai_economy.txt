@@ -1,0 +1,20 @@
+# computer player, Player
+__ZN8MasterAID0Ev 0x5b8bc
+__ZN6PlayerD2Ev 0x91240
+__ZN6PlayerD1Ev 0x91258
+__ZN6PlayerD0Ev 0x9121c
+__ZN6PlayerC2Ev 0x9125c
+# expansion point
+__ZN15CExpansionPointD0Ev 0xa7940
+__ZN15CExpansionPointD2Ev 0xa7970
+__ZN15CExpansionPointC2Ev 0xa7998
+__ZN10CDecoratorD2Ev 0xd098
+_IDENTITY 0xe27e8
+# production and tables
+_g_BuildJobs 0x118d28
+_g_UnitJobs 0x118de0
+_g_BuildingAnimsAllied 0x10198c
+_g_BuildingAnimsSoviet 0x101990
+_g_BuildingAnimsJapan 0x101994
+_g_UnitAnimStats 0x1019e4
+_g_PlayerPowerOutput 0x1019ac

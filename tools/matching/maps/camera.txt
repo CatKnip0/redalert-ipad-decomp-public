@@ -1,0 +1,17 @@
+# the camera
+__ZN7CCameraC2EP4GLES 0x3aa8
+__ZN7CCamera10CameraMoveEv 0x3c4c
+__ZN7CCamera19UpdateFollowEntity2Ev 0x46fc
+__ZN7CCamera18UpdateFollowEntityEv 0x47bc
+__ZN7CCamera3YawEi 0x4b60
+__ZN7CCamera5PitchEi 0x52b8
+__ZN7CCamera6RenderEP4GLES 0x5898
+__ZN7CCamera8IsEntityEv 0x636c
+__ZN7CCamera8CheckFOWEv 0x6374
+__ZN7CCamera10CheckEmptyEv 0x6378
+__Z14PVector3_CrossRK8PVector3S1_ 0x62e4
+__ZTV7CCamera 0xf7aa4
+_AXIS_X 0xe218c
+_AXIS_Y 0xe2198
+__Z21PAABB3_IntersectPlanePK6PAABB3PK8PVector3i 0xbbb2a
+__ZN7CCamera14AccumulateDragE11FingerPointb 0x50c4

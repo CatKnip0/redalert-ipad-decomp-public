@@ -1,0 +1,21 @@
+# .mesh load-time centring references (RA iPad 1.8.20, docs/formats/world.md section 2).
+# Every .mesh load call (FUN_00040ca8 units/buildings, FUN_00051028 props) passes centre = 1. When the
+# divisor is not 1.0, FUN_00072574 moves each position frame by (-cx, -minY, -cz) before dividing:
+# cx / cz = middle of frame 0's x / z range (FUN_00072178), minY = lowest y of that frame. A load
+# call that passes a reference mesh (6th argument) uses the reference's cx / cz and its +0x20 (the
+# minY it was left with: the last position frame it loaded) instead. An .sme reference has 0, 0, 0.
+# <file> <reference slot> (slot = index into the mesh table 0x117df4, as slot_divisors.txt).
+soviet_apocalypse_turet_fire.mesh 51
+soviet_apocalypse_turet_muzzle_flash.mesh 51
+soviet_apocalypse_turet_idle.mesh 54
+soviet_apocalypse_turet_move.mesh 58
+soviet_apocalypse_turet_die.mesh 96
+allies_prism_tank_turet_idle.mesh 211
+allies_prism_tank_turet_move.mesh 213
+jet_fighter_af_idle.mesh 224
+jet_fighter_turbine_idle.mesh 224
+jet_fighter_af_walk.mesh 227
+jet_fighter_turbine_walk.mesh 227
+soviet_mig_IDLE_JET_FIRE.mesh 175
+soviet_mig_WALK_JET_FIRE.mesh 177
+allies_construction_yard_fans.mesh 295

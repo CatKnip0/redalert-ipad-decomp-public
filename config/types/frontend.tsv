@@ -1,0 +1,348 @@
+struct	offset	type	field	conf	note
+BriefingRecord	size	0x18		C	frontend.md 3.4 24-byte Message opcode records
+CBaseMenu	size	0x44		C	frontend.md 3.1 vtable 0xf9b6c 38 slots (subclasses larger)
+CBaseMenu	0x0	ptr	vtable	C	frontend.md 3.1
+CBaseMenu	0x4	uint8	template_id	C	frontend.md 3.1
+CBaseMenu	0x6	uint16	child_count	C	frontend.md 3.1
+CBaseMenu	0x8	int16	x	C	frontend.md 3.1
+CBaseMenu	0xa	int16	y	C	frontend.md 3.1
+CBaseMenu	0xc	int16	w	C	frontend.md 3.1
+CBaseMenu	0xe	int16	h	C	frontend.md 3.1
+CBaseMenu	0x10	uint16	menu_id	C	frontend.md 3.1
+CBaseMenu	0x12	uint8	flags	C	frontend.md 3.1 bit0 enabled bit1 visible
+CBaseMenu	0x14	int32	touch_left	C	frontend.md 3.1
+CBaseMenu	0x18	int32	touch_right	C	frontend.md 3.1
+CBaseMenu	0x1c	int32	touch_top	C	frontend.md 3.1
+CBaseMenu	0x20	int32	touch_bottom	C	frontend.md 3.1
+CBaseMenu	0x24	int16	text_id	C	frontend.md 3.1
+CBaseMenu	0x28	ptr	iteration_cursor	C	frontend.md 3.1
+CBaseMenu	0x2c	ptr	next_sibling	C	frontend.md 3.1
+CBaseMenu	0x30	ptr	prev_sibling	C	frontend.md 3.1
+CBaseMenu	0x34	ptr	first_child	C	frontend.md 3.1
+CBaseMenu	0x38	ptr	focused_child	C	frontend.md 3.1
+CBaseMenu	0x3c	ptr	parent	C	frontend.md 3.1
+CBaseMenu	0x40	ptr	menu_manager	C	frontend.md 3.1
+CLevelStore	0x4	int32	save_allowed	C	frontend.md 8.4 CLevelStore +4
+CMenuMarker	0x44	uint32	anim_player	C	frontend.md 3.4
+CMenuMarker	0x48	int32	font	C	frontend.md 3.4
+CMenuMarker	0x4c	uint8	anchor	C	frontend.md 3.4
+CMenuMarker	0x4d	uint8	sprite	C	frontend.md 3.4
+CMenuMarker	0x4e	uint8	frame	C	frontend.md 3.4
+CMenuMarker	0x4f	uint8	anim	C	frontend.md 3.4
+CampaignSav	size	0xe		C	frontend.md 8.1 RA_campaign.sav 14 bytes
+CampaignSav	0x0	uint16	crc	C	frontend.md 8.1 CRC of bytes 2..13
+CampaignSav	0x2	int32	soviet_progress	C	frontend.md 8.1
+CampaignSav	0x6	int32	allied_progress	C	frontend.md 8.1
+CampaignSav	0xa	int32	japan_progress	C	frontend.md 8.1
+ComboBox	0x44	ptr	active_child	C	frontend.md 3.4
+FlagsIni	size	0x4		C	frontend.md 8.3
+FlagsIni	0x0	int32	launch_flags	C	frontend.md 8.3
+GameButton	0xa0	int16	game_id	C	frontend.md 3.4
+GameButton	0xa4	int16	game_flags	C	frontend.md 3.4 unused store leftover
+GameButton	0xa6	int16	credits	C	frontend.md 3.4 unused store leftover
+LevelStoreRecord	size	0x1100c		C	frontend.md 8.4 L = 69644
+LevelStoreRecord	0x0	int32	level_index	C	frontend.md 8.4 g_LevelIndex
+LevelStoreRecord	0x4	int32	downloaded_map_id	C	frontend.md 8.4
+LevelStoreRecord	0x8	int32	player_faction	C	frontend.md 8.4
+LevelStoreRecord	0xc	int32	enemy_faction	C	frontend.md 8.4
+LevelStoreRecord	0x10	uint8	skirmish_flag	C	frontend.md 8.4
+LevelStoreRecord	0x11	uint8[1658]	slot_in_use	C	frontend.md 8.4
+LevelStoreRecord	0x68b	uint32[1658]	slot_dword_at_entity_0x10	C	frontend.md 8.4
+LevelStoreRecord	0x2073	uint32	unknown_1037a4	I	frontend.md 8.4
+LevelStoreRecord	0x2077	uint32	unknown_1037a8	I	frontend.md 8.4
+LevelStoreRecord	0x207b	uint32	unknown_1019a4	I	frontend.md 8.4
+LevelStoreRecord	0x207f	uint32	unknown_107dd8	I	frontend.md 8.4
+LevelStoreRecord	0x2083	uint8[56]	player_economy_blocks	C	frontend.md 8.4
+LevelStoreRecord	0x20bb	int32[10]	statistics_counters	C	frontend.md 8.4
+LevelStoreRecord	0x20e3	uint8[204]	sabotage_table	C	frontend.md 8.4
+LevelStoreRecord	0x21af	int32[15036]	entity_counts	C	frontend.md 8.4 3 owners x 0x1394 ints 60144 bytes
+LevelStoreRecord	0x10c9f	uint64	game_clock_ms	C	frontend.md 8.4
+LevelStoreRecord	0x10ca7	uint8[256]	script_timers	C	frontend.md 8.4 32 timers
+LevelStoreRecord	0x10da7	uint64	frame_counter	C	frontend.md 8.4
+LevelStoreRecord	0x10daf	int32	debug_dt	C	frontend.md 8.4
+LevelStoreRecord	0x10db3	int32	active_squad	C	frontend.md 8.4
+LevelStoreRecord	0x10db7	uint8[64]	hud_blocks	C	frontend.md 8.4 4 x 16 bytes
+LevelStoreRecord	0x10df7	uint8[520]	unknown_118d18_block	I	frontend.md 8.4 16+144+40+240+80 bytes
+LevelStoreRecord	0x10fff	uint32	cheat_bits	C	frontend.md 8.4
+LevelStoreRecord	0x11003	uint32	unknown_103838	I	frontend.md 8.4
+LevelStoreRecord	0x11007	uint8	fast_forward_flag	C	frontend.md 8.4
+LevelStoreRecord	0x11008	int32	super_weapons_restricted	C	frontend.md 8.4 CLevelInfo +0xe4
+MenuButton	0x44	uint8	sprite	C	frontend.md 3.4
+MenuButton	0x45	uint8	frame	C	frontend.md 3.4
+MenuButton	0x48	int32	font	C	frontend.md 3.4
+MenuButton	0x4c	uint8	label_align	C	frontend.md 3.4
+MenuButton	0x4e	uint32	sprite_anim_player_a	I	frontend.md 3.4 +0x4e/+0x56/+0x5e players
+MenuButton	0x56	uint32	sprite_anim_player_b	I	frontend.md 3.4
+MenuButton	0x5e	uint32	sprite_anim_player_c	I	frontend.md 3.4
+MenuButton	0x74	uint8	pressed_flag_a	I	frontend.md 3.4
+MenuButton	0x75	uint8	pressed	C	frontend.md 3.4
+MenuButton	0x98	int32	click_anim	C	frontend.md 3.4
+MenuButton	0x9c	ptr	text_object	C	frontend.md 3.4
+MenuManager	size	0x148		C	frontend.md 4
+MenuManager	0x0	ptr[32]	screen_stack	C	frontend.md 4 +0x00..+0x7c back stack
+MenuManager	0x80	int8	stack_top	C	frontend.md 4 -1 empty
+MenuManager	0x84	ptr	root	C	frontend.md 4 menus.bin
+MenuManager	0x88	ptr	background_root	C	frontend.md 4 menuBackground.bin
+MenuManager	0x8c	ptr	current_screen	C	frontend.md 4
+MenuManager	0x90	ptr	popup_screen	C	frontend.md 4
+MenuManager	0x94	ptr	pending_screen	C	frontend.md 4
+MenuManager	0x98	uint32	path_count	C	frontend.md 4
+MenuManager	0x9c	ptr	paths	C	frontend.md 4 0x34 bytes each
+MenuManager	0xa4	uint8	input_flags	C	frontend.md 4 bit0 input on bit1 locked bit2 switch pending
+MenuManager	0xa6	int16	draw_offset_x	C	frontend.md 4
+MenuManager	0xa8	int16	draw_offset_y	C	frontend.md 4
+MenuManager	0xac	int32[16]	params	C	frontend.md 4 params table
+MenuManager	0xe0	int32	sound_volume_slider	C	frontend.md 4
+MenuManager	0xe4	int32	music_volume_slider	C	frontend.md 4
+MenuManager	0xe8	int32	scroll_speed_slider	C	frontend.md 4
+MenuManager	0x12c	int32	input_lock_frames	C	frontend.md 3.3
+MenuManager	0x130	int32	touch_x	C	frontend.md 3.3
+MenuManager	0x134	int32	touch_y	C	frontend.md 3.3
+MenuManager	0x138	int32	touch_state	C	frontend.md 3.3
+MenuManager	0x13c	ptr	string_buffer	C	text object of 64 characters, allocated by the constructor
+MenuManager	0x140	ptr	level_name	C	frontend.md 4
+MenuManager	0x144	int32	continue_saved_game	C	frontend.md 4
+ObjectiveEntry	size	0x30		C	frontend.md 3.4 table g_ObjectiveTable
+ObjectiveEntry	0xc	int32	text_id	C	frontend.md 3.4 -1 skipped
+ObjectiveEntry	0x14	int32	state	C	frontend.md 3.4 0/1 available 2 done 3 failed
+OptionsIni	size	0x18		C	frontend.md 8.2 24 bytes
+OptionsIni	0x0	int32	difficulty	C	frontend.md 8.2 default 1
+OptionsIni	0x4	int32	menu_skin	C	frontend.md 8.2 0 classic 1 Empire
+OptionsIni	0x8	float	sound_volume	C	frontend.md 8.2 default 1.0
+OptionsIni	0xc	float	music_volume	C	frontend.md 8.2 default 1.0
+OptionsIni	0x10	int32	usage_tracking	C	frontend.md 8.2
+OptionsIni	0x14	int32	file_version	C	frontend.md 8.2 182
+Panel	0x44	uint8	open_percent	C	frontend.md 3.4
+Panel	0x45	uint8	expand_from	C	frontend.md 3.4
+Path	size	0x34		C	frontend.md 2.2 vtable 0xfa054
+ScrollBar	size	0x50		C	frontend.md 3.4
+ScrollText	0x48	int32	content_height	C	frontend.md 3.4
+ScrollText	0x50	int32	drag_offset	I	frontend.md 3.4 drag scrolls (+0x50)
+ScrollText	0x58	int32	content_offset	C	frontend.md 3.4 / PC additions
+Slider	0x4c	int32	value	C	frontend.md 3.4 16.16 0..0x10000
+SunRays	0x44	uint16	angle	C	frontend.md 3.4 0.1 degree units 0..3600
+SunRays	0x46	uint16	frame_time_accumulator	C	frontend.md 3.4
+enum:AppState	0		BOOT	C	frontend.md 1.2
+enum:AppState	1		PLAYING	C	frontend.md 1.2
+enum:AppState	2		FRONT_END	C	frontend.md 1.2
+enum:AppState	3		INGAME_MENU	C	frontend.md 1.2
+enum:AppState	4		LEVEL_LOADING	C	frontend.md 1.2
+enum:AppState	5		BACK_TO_MENUS	C	frontend.md 1.2
+enum:AppState	6		SKIN_RELOAD	C	frontend.md 1.2
+enum:AvailableGames	0		DEBUG	C	frontend.md 2.6
+enum:AvailableGames	1		SKIRMISH1	C	frontend.md 2.6
+enum:AvailableGames	2		SKIRMISH2	C	frontend.md 2.6
+enum:AvailableGames	3		SKIRMISH3	C	frontend.md 2.6
+enum:AvailableGames	4		SKIRMISH4	C	frontend.md 2.6
+enum:AvailableGames	5		SKIRMISH5	C	frontend.md 2.6
+enum:AvailableGames	6		SKIRMISH6	C	frontend.md 2.6
+enum:AvailableGames	7		SKIRMISH7	C	frontend.md 2.6
+enum:AvailableGames	8		SKIRMISH8	C	frontend.md 2.6
+enum:AvailableGames	9		RUSSIAN_CAMPAIGN1	C	frontend.md 2.6
+enum:AvailableGames	10		RUSSIAN_CAMPAIGN2	C	frontend.md 2.6
+enum:AvailableGames	11		RUSSIAN_CAMPAIGN3	C	frontend.md 2.6
+enum:AvailableGames	12		RUSSIAN_CAMPAIGN4	C	frontend.md 2.6
+enum:AvailableGames	13		RUSSIAN_CAMPAIGN5	C	frontend.md 2.6
+enum:AvailableGames	14		ALLIED_CAMPAIGN1	C	frontend.md 2.6
+enum:AvailableGames	15		ALLIED_CAMPAIGN2	C	frontend.md 2.6
+enum:AvailableGames	16		ALLIED_CAMPAIGN3	C	frontend.md 2.6
+enum:AvailableGames	17		ALLIED_CAMPAIGN4	C	frontend.md 2.6
+enum:AvailableGames	18		ALLIED_CAMPAIGN5	C	frontend.md 2.6
+enum:AvailableGames	19		JAPANESE_CAMPAIGN1	C	frontend.md 2.6
+enum:AvailableGames	20		JAPANESE_CAMPAIGN2	C	frontend.md 2.6
+enum:AvailableGames	21		JAPANESE_CAMPAIGN3	C	frontend.md 2.6
+enum:AvailableGames	22		JAPANESE_CAMPAIGN4	C	frontend.md 2.6
+enum:AvailableGames	23		JAPANESE_CAMPAIGN5	C	frontend.md 2.6
+enum:AvailableGames	24		LEVEL_DOWNLOADED	C	frontend.md 2.6
+enum:CheatBits	1		UNLOCK_ALL	C	frontend.md 5 id 91
+enum:CheatBits	2		GOD	C	frontend.md 5 id 92
+enum:CheatBits	4		MONEY	C	frontend.md 5 id 93
+enum:CheatBits	8		ALL_TEXTS	C	frontend.md 5 id 94
+enum:MenuFont	1		BIG	C	frontend.md 2.4
+enum:MenuFont	2		SMALL	C	frontend.md 2.4
+enum:MenuFont	4		MESSAGES	C	frontend.md 2.4
+enum:MenuFont	8		SCREEN_TITLE	C	frontend.md 2.4
+enum:MenuFont	16		HUD	C	frontend.md 2.4
+enum:MenuFont	32		HUD_GREY	C	frontend.md 2.4
+enum:MenuFont	64		MAIN_MENU	C	frontend.md 2.4
+enum:MenuFont	128		MAIN_MENU_WHITE	C	frontend.md 2.4
+enum:MenuFont	256		MAIN_MENU_GREY	C	frontend.md 2.4
+enum:MenuFont	512		MAIN_MENU_CAPS	C	frontend.md 2.4
+enum:MenuFont	1024		MAIN_MENU_CAPS_WHITE	C	frontend.md 2.4
+enum:MenuFont	2048		JAPANESE_HUD	C	frontend.md 2.4
+enum:MenuFont	4096		JAPANESE_MAINMENU	C	frontend.md 2.4
+enum:MenuFont	8192		JAPANESE_MESSAGES	C	frontend.md 2.4
+enum:MenuFont	16384		COPYRIGHT	C	frontend.md 2.4
+enum:MenuFont	32768		MAIN_MENU_EMPIRE	C	frontend.md 2.4
+enum:MenuFont	65536		MESSAGES_EMPIRE	C	frontend.md 2.4
+enum:MenuFont	131072		SCREEN_TITLE_EMPIRE	C	frontend.md 2.4
+enum:MenuFont	262144		MESSAGES_BRIEFING	C	frontend.md 2.4
+enum:MenuFont	524288		MESSAGES_EMPIRE_BRIEFING	C	frontend.md 2.4
+enum:MenuId	1		SCREEN_MAIN_MENU	C	frontend.md 6 Appendix A
+enum:MenuId	2		SCREEN_SKIRMISH	C	frontend.md 6 Appendix A
+enum:MenuId	3		SCREEN_SKIRMISH_OPTIONS	C	frontend.md 6 Appendix A
+enum:MenuId	5		SCREEN_CAMPAIGN	C	frontend.md 6 Appendix A
+enum:MenuId	8		SCREEN_OPTIONS	C	frontend.md 6 Appendix A
+enum:MenuId	18		SCREEN_GOTO_MAIN_MENU_CONFIRM	C	frontend.md 6 restart confirm popup
+enum:MenuId	21		SCREEN_INGAME_MENU	C	frontend.md 6 Appendix A
+enum:MenuId	60		BUTTON_BACK	C	frontend.md 5
+enum:MenuId	61		MARKER_SWITCH	C	frontend.md 3.4
+enum:MenuId	62		INGAME_BACK	C	frontend.md 5
+enum:MenuId	64		CLIENT_UPDATE_BACK	C	frontend.md 5
+enum:MenuId	102		BUTTON_CONTINUE	C	frontend.md 5
+enum:MenuId	103		BUTTON_CAMPAIGN	C	frontend.md 5
+enum:MenuId	104		BUTTON_MULTIPLAYER	C	frontend.md 5
+enum:MenuId	105		BUTTON_SKIRMISH	C	frontend.md 5
+enum:MenuId	106		BUTTON_OPTIONS	C	frontend.md 5
+enum:MenuId	107		BUTTON_HELP	C	frontend.md 5
+enum:MenuId	108		BUTTON_STORE	C	frontend.md 5
+enum:MenuId	110		BUTTON_MORE_GAMES	C	frontend.md 5
+enum:MenuId	111		BUTTON_ABOUT	C	frontend.md 5
+enum:MenuId	220		BUTTON_SKIRMISH_START	C	frontend.md 5
+enum:MenuId	224		BUTTON_SKIRMISH_OPTIONS	C	frontend.md 5
+enum:MenuId	226		MARKER_SKIRMISH_LEVEL_NAME	C	frontend.md 3.4
+enum:MenuId	227		MARKER_SKIRMISH_LEVEL_MAP	C	frontend.md 3.4
+enum:MenuId	311		BUTTON_PLAY_SKIRMISH	C	frontend.md 5
+enum:MenuId	325		RADIO_DIFFICULTY_EASY	C	frontend.md 5
+enum:MenuId	326		RADIO_DIFFICULTY_NORMAL	C	frontend.md 5
+enum:MenuId	327		RADIO_DIFFICULTY_HARD	C	frontend.md 5
+enum:MenuId	500		BUTTON_CAMPAIGN_SOVIET	C	frontend.md 5
+enum:MenuId	501		BUTTON_CAMPAIGN_ALLIED	C	frontend.md 5
+enum:MenuId	502		BUTTON_CAMPAIGN_JAPAN	C	frontend.md 5
+enum:MenuId	503		BUTTON_CAMPAIGN_NEXT	C	frontend.md 5
+enum:MenuId	701		BUTTON_SHARE_USAGE_TOGGLE	C	frontend.md 5
+enum:MenuId	702		BUTTON_SHARE_USAGE_OPEN	C	frontend.md 5
+enum:MenuId	750		BUTTON_LEGAL_EULA	C	frontend.md 5
+enum:MenuId	751		BUTTON_LEGAL_PRIVACY	C	frontend.md 5
+enum:MenuId	752		BUTTON_LEGAL_TOS	C	frontend.md 5
+enum:MenuId	801		SLIDER_SOUND_VOLUME	C	frontend.md 8.2
+enum:MenuId	802		SLIDER_MUSIC_VOLUME	C	frontend.md 8.2
+enum:MenuId	803		SLIDER_SCROLL_SPEED	C	frontend.md 8.2
+enum:MenuId	805		BUTTON_CHEATS	C	frontend.md 5
+enum:MenuId	807		BUTTON_LANGUAGE	C	frontend.md 5
+enum:MenuId	808		BUTTON_GAME_MUSIC	C	frontend.md 5
+enum:MenuId	1501		BUTTON_PLAY_LEVEL	C	frontend.md 5
+enum:MenuId	1502		SCROLLTEXT_BRIEFING_MESSAGE	C	frontend.md 3.4
+enum:MenuId	1503		MARKER_BRIEFING_AVATAR_NAME	C	frontend.md 3.4
+enum:MenuId	1506		MARKER_BRIEFING_MAP	C	frontend.md 3.4
+enum:MenuId	1507		MARKER_BRIEFING_AVATAR	C	frontend.md 3.4
+enum:MenuId	1508		BUTTON_BRIEFING_PREV	C	frontend.md 5
+enum:MenuId	1509		BUTTON_BRIEFING_NEXT	C	frontend.md 5
+enum:MenuId	1510		BRIEFING_COMPONENT	C	frontend.md 3.4
+enum:MenuId	1801		BUTTON_RESTART_YES	C	frontend.md 5
+enum:MenuId	1901		BUTTON_VICTORY_NEXT	C	frontend.md 5
+enum:MenuId	1902		PANEL_END_STORY	C	frontend.md 6
+enum:MenuId	1903		END_STORY_TEXT	C	frontend.md 3.4
+enum:MenuId	2001		BUTTON_DEFEAT_RETRY	C	frontend.md 5
+enum:MenuId	2002		BUTTON_DEFEAT_MENU	C	frontend.md 5
+enum:MenuId	2003		BUTTON_VICTORY_MENU	C	frontend.md 5
+enum:MenuId	2101		BUTTON_INGAME_RETURN	C	frontend.md 5
+enum:MenuId	2102		BUTTON_INGAME_MAIN_MENU	C	frontend.md 5
+enum:MenuId	2103		BUTTON_INGAME_OPTIONS	C	frontend.md 5
+enum:MenuId	2104		BUTTON_INGAME_OBJECTIVES	C	frontend.md 5
+enum:MenuId	2105		BUTTON_INGAME_RESTART	C	frontend.md 5
+enum:MenuId	2106		BUTTON_INGAME_HELP	C	frontend.md 5
+enum:MenuId	2201		OBJECTIVES_SCROLLTEXT	C	frontend.md 3.4
+enum:MenuId	2301		BUTTON_LOSE_SAVE_YES	C	frontend.md 5
+enum:MenuId	3501		BACKGROUND_NET	C	frontend.md 3.4
+enum:MenuId	4102		MISSION_OBJECTIVE	C	frontend.md 3.4
+enum:MenuId	4108		BUTTON_CAMPAIGN_LEVEL	C	frontend.md 3.4
+enum:MenuId	4109		BUTTON_SKIN_CLASSIC	C	frontend.md 5
+enum:MenuId	11		SCREEN_LEVEL_SELECT_ALLIED	I	frontend.md 6 level select + briefing
+enum:MenuId	12		SCREEN_LEVEL_SELECT_SOVIET	I	frontend.md 6
+enum:MenuId	13		SCREEN_LANGUAGE	I	frontend.md 6
+enum:MenuId	14		SCREEN_ABOUT	I	frontend.md 6
+enum:MenuId	15		SCREEN_BRIEFING	I	frontend.md 6 stand-alone unreachable
+enum:MenuId	16		SCREEN_HELP	I	frontend.md 6
+enum:MenuId	19		SCREEN_VICTORY_SOVIET	I	frontend.md 6
+enum:MenuId	20		SCREEN_DEFEAT	I	frontend.md 6
+enum:MenuId	22		SCREEN_OBJECTIVES	I	frontend.md 6
+enum:MenuId	23		SCREEN_LOSE_LAST_SAVE_CONFIRM	I	frontend.md 6
+enum:MenuId	24		SCREEN_VICTORY_ALLIED	I	frontend.md 6
+enum:MenuId	25		SCREEN_LEVEL_SELECT_JAPAN	I	frontend.md 6
+enum:MenuId	31		SCREEN_VICTORY_JAPAN	I	frontend.md 6
+enum:MenuId	35		SCREEN_BACKGROUND	I	frontend.md 6 menuBackground.bin
+enum:MenuId	36		SCREEN_BACKGROUND_EMPIRE	I	frontend.md 6
+enum:MenuId	37		SCREEN_INGAME_HELP	I	frontend.md 6
+enum:MenuId	38		SCREEN_INGAME_OPTIONS	I	frontend.md 6
+enum:MenuId	39		SCREEN_MAIN_MENU_OLD	I	frontend.md 6
+enum:MenuId	42		SCREEN_SHARE_USAGE	I	frontend.md 6
+enum:MenuId	90		SCREEN_CHEATS	I	frontend.md 6
+enum:MenuId	91		CHEAT_UNLOCK_ALL	I	frontend.md 5
+enum:MenuId	92		CHEAT_GOD	I	frontend.md 5
+enum:MenuId	93		CHEAT_MONEY	I	frontend.md 5
+enum:MenuId	94		CHEAT_ALL_TEXTS	I	frontend.md 5
+enum:MenuId	95		CHEAT_OFF	I	frontend.md 5
+enum:MenuId	96		CHEAT_BACK	I	frontend.md 5
+enum:MenuId	218		LIST_SKIRMISH_MAPS	I	frontend.md 3.1 skirmish map list 218
+enum:MenuId	300		RADIO_PLAYER_FACTION_SOVIET	I	frontend.md 5 300..303
+enum:MenuId	304		RADIO_AI_FACTION_SOVIET	I	frontend.md 5 304..307
+enum:MenuId	310		BUTTON_SKIRMISH_OPTIONS_BACK	I	frontend.md 5
+enum:MenuId	320		COUNTER_INC	I	frontend.md 3.4
+enum:MenuId	321		COUNTER_DEC	I	frontend.md 3.4
+enum:MenuId	610		SCREEN_ALL_TEXTS	I	frontend.md 6
+enum:MenuId	1301		BUTTON_LANGUAGE_EN	I	frontend.md 5 1301..1306 language 0..5
+enum:MenuId	4110		BUTTON_SKIN_EMPIRE	I	frontend.md 5
+enum:MenuParam	3		LEVEL_INDEX	C	frontend.md 4 mirrors g_LevelIndex
+enum:MenuParam	10		STARTING_MONEY	C	frontend.md 4
+enum:MenuParam	11		PLAYER_FACTION	C	frontend.md 4
+enum:MenuParam	12		ENEMY_FACTION	C	frontend.md 4
+enum:MenuParam	16		BRIEFING_TEXT	C	frontend.md 4
+enum:MenuParam	17		BRIEFING_PORTRAIT	C	frontend.md 4
+enum:MenuParam	18		MULTIPLAYER_PROTOCOL	C	frontend.md 4
+enum:MenuParam	19		SHARE_USAGE_FLAG	C	frontend.md 4
+enum:MenuParam	21		DOWNLOADED_MAP_ID	C	frontend.md 4
+enum:MenuParam	22		DIFFICULTY	C	frontend.md 4
+enum:MenuSkin	0		CLASSIC	C	frontend.md 8.2
+enum:MenuSkin	1		EMPIRE	C	frontend.md 8.2
+enum:MenuSprite	0		SPRITE_LOADING_SCREEN	C	frontend.md 2.3
+enum:MenuSprite	1		SPRITE_AVATARS	C	frontend.md 2.3
+enum:MenuSprite	2		ENDSCREEN_EMPIRE	C	frontend.md 2.3
+enum:MenuSprite	3		SPRITE_BRIEFING_MAPS	C	frontend.md 2.3
+enum:MenuSprite	4		SPRITE_ENDSCREEN	C	frontend.md 2.3
+enum:MenuSprite	5		SPRITE_MENU_BCK_EMPIRE	C	frontend.md 2.3
+enum:MenuSprite	6		SPRITE_HUDSOVIET	C	frontend.md 2.3
+enum:MenuSprite	8		SPRITE_MAINMENU_BCK_EMPIRE	C	frontend.md 2.3
+enum:MenuSprite	13		SPRITE_BUILDING_ICONS	C	frontend.md 2.3
+enum:MenuSprite	14		MAIN_MENU_BKG	C	frontend.md 2.3
+enum:MenuSprite	17		MAIN_MENU_STAR	C	frontend.md 2.3
+enum:MenuSprite	18		MAIN_MENU_SLIDER	C	frontend.md 2.3
+enum:MenuSprite	19		CAMPAIGN_PAGE	C	frontend.md 2.3
+enum:MenuSprite	20		MENU_BKG	C	frontend.md 2.3
+enum:MenuSprite	26		MAIN_INGAME_MENU_RED	C	frontend.md 2.3
+enum:MenuSprite	27		MAIN_INGAME_MENU_BLUE	C	frontend.md 2.3
+enum:MenuSprite	28		MAIN_INGAME_MENU_YELLOW	C	frontend.md 2.3
+enum:MenuSprite	29		SPRITE_INGAME_RADAR_MAPS	C	frontend.md 2.3
+enum:MenuSprite	30		SPRITE_ENDSCREEN_BG	C	frontend.md 2.3
+enum:MenuSprite	31		SPRITE_CHANGE_SKIN	C	frontend.md 2.3
+enum:MenuSprite	32		SPRITE_INFO_MOREGAMES	C	frontend.md 2.3
+enum:MenuTemplate	1		MENU_SCREEN	C	frontend.md 2.1
+enum:MenuTemplate	2		MENU_BUTTON	C	frontend.md 2.1
+enum:MenuTemplate	4		MARKER	C	frontend.md 2.1
+enum:MenuTemplate	7		SCROLL_TEXT_CAPTION	C	frontend.md 2.1
+enum:MenuTemplate	9		PANEL	C	frontend.md 2.1
+enum:MenuTemplate	10		SCROLL_TEXT	C	frontend.md 2.1
+enum:MenuTemplate	11		SCROLL_TEXT_LINE	C	frontend.md 2.1
+enum:MenuTemplate	12		SCROLL_TEXT_DECORATOR	C	frontend.md 2.1
+enum:MenuTemplate	19		ZEPELIN	C	frontend.md 2.1
+enum:MenuTemplate	20		BRIEFING	C	frontend.md 2.1
+enum:MenuTemplate	40		MENU_FRAME	C	frontend.md 2.1 code-only
+enum:MenuTemplate	51		LIST_BUTTON	C	frontend.md 2.1 also Path in waypoints
+enum:MenuTemplate	52		LIST_BOX	C	frontend.md 2.1
+enum:MenuTemplate	53		GAME_BUTTON	C	frontend.md 2.1
+enum:MenuTemplate	54		COMBO_BOX	C	frontend.md 2.1
+enum:MenuTemplate	55		COUNTER	C	frontend.md 2.1
+enum:MenuTemplate	56		MTF_TEXT	C	frontend.md 2.1
+enum:MenuTemplate	57		SUN_RAYS	C	frontend.md 2.1
+enum:MenuTemplate	128		RADIO_BUTTON	C	frontend.md 2.1
+enum:MenuTemplate	129		SLIDER	C	frontend.md 2.1
+enum:MenuTemplate	130		SCROLLER	C	frontend.md 2.1
+enum:MenuTemplate	131		CONTAINER	C	frontend.md 2.1
+enum:MenuTemplate	132		SPRITE_FRAME	C	frontend.md 2.1
+enum:MenuTemplate	133		LABEL	C	frontend.md 2.1
+enum:TextAlign	1		LEFT	C	frontend.md 2.4
+enum:TextAlign	2		HCENTER	C	frontend.md 2.4
+enum:TextAlign	4		RIGHT	C	frontend.md 2.4
+enum:TextAlign	8		TOP	C	frontend.md 2.4
+enum:TextAlign	16		VCENTER	C	frontend.md 2.4
+enum:TextAlign	32		BOTTOM	C	frontend.md 2.4

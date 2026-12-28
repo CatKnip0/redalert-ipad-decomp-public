@@ -1,0 +1,186 @@
+struct	offset	type	field	conf	note
+CMeshKeyFrame	0x4	ptr	frame_data	C	per-stream buffers; LoadBody, ComputeMeshCentre
+CMeshKeyFrame	0x14	PAABB3*	bounding_box	C	allocated by LoadBody; Draw passes it to PAABB3::Render
+CMeshKeyFrame	0x18	int32	centre_x	C	ComputeMeshCentre: middle of the frame 0 x range
+CMeshKeyFrame	0x1c	int32	centre_z	C	ComputeMeshCentre: middle of the frame 0 z range
+CMeshKeyFrame	0x20	int32	min_y	C	ScaleMeshVertices: lowest y of the frame
+CMeshKeyFrame	0x2c	uint16	frames	C	animation.md s1
+CMeshKeyFrame	0x2e	uint8	attach_point_count	C	effects.md s9 mesh +0x2e; read with ldrb
+CMeshKeyFrame	0x30	uint32	stream_flags	C	animation.md s1 1 pos,2 uv,4 colour,8 matrix,0x10 no colour chunk
+CMeshKeyFrame	0x34	int32	ms_per_frame	C	animation.md s1
+CMeshKeyFrame	0x38	ptr	attach_points	C	per-frame arrays of point pointers; ScaleMeshVertices
+CMeshKeyFrame	0x3c	int32	matrix_count	C	animation.md s1
+CMeshKeyFrame	0x44	int32	scale	C	16.16 divisor of ScaleMeshVertices; GetScale returns it
+CMeshKeyFrame_3DS	0x50	PMatrix3D	scale_matrix	C	world.md s2 SetupScale 1/d; Draw
+CMeshKeyFrameAnimation	0x4	ptr[6]	slot_mesh	C	animation.md s2 +0x04+4i
+CMeshKeyFrameAnimation	0x34	uint32[6]	slot_flags	C	animation.md s2 0x100 loop, 0x2/0x200 frozen
+CMeshKeyFrameAnimation	0x4c	uint32[6]	slot_texture	I	animation.md s3 +0x4c filled by FUN_000740b8
+CMeshKeyFrameAnimation	0x6c	uint16	slot_count	C	animation.md s6b
+CMeshKeyFrameAnimation	0x6e	uint16[6]	slot_frame	C	animation.md s2 +0x6e+2i
+CMeshKeyFrameAnimation	0x7c	uint32[6]	slot_ms_accum	C	animation.md s2 +0x7c+4i
+CMeshKeyFrameAnimation	0x94	uint32	loop_counter_frames	I	animation.md s2 second always-looping counter (+0x94 frame count, +0xac acc, +0xc4 index)
+CMeshKeyFrameAnimation	0xdc	int32[12]	identity_matrices	I	animation.md s6b +0xdc..+0x168 identity matrices; +0xdc yaw matrix
+CMeshKeyFrameAnimation	0x10c	int32[12]	instance_matrix	I	effects.md s9 turns attachment points
+CMeshKeyFrameAnimation	0x16c	ptr[30]	slot_buffers	C	animation.md s6b 30 slot buffers
+CParticle	size	0x38		C	effects.md s8.1
+CParticle	0x0	ptr	vtable	C	effects.md s8.1 vtable 0xf9494
+CParticle	0x4	uint32	position_and_state	I	effects.md s8.1 holds position, velocity, acceleration, age, track cursors (offsets not documented), size unknown
+CParticleEffect	size	0x2c		C	effects.md s8.1
+CParticleEffect	0x4	int32[3]	position	C	effects.md s8.1 position +0x04..+0x0c 16.16
+CParticleEffect	0x10	ptr	owned_object	C	effects.md s8.1 object deleted by destructor
+CParticleEffect	0x14	int32	effect_id	C	effects.md s8.1 (FUN_00066728 compares -1 with it)
+CParticleEffect	0x18	CAutoVec	systems	C	effects.md s8.1 CAutoVec<CParticleSystem*> 16 slots grow 16 last -1
+CParticleEffectProperties	size	0xc		C	effects.md s1
+CParticleEngine	size	0x54		C	effects.md s1
+CParticleEngine	0xc	CAutoVec	managed_effects	I	effects.md s1 list at manager+0xc (vtable word; array +0x10, last index +0x18); s8.1 says list +0x10
+CParticleEngine	0x10	ptr	managed_effects_array	I	effects.md s8.1 array of CParticleEffect*
+CParticleEngine	0x18	int32	managed_effects_last	I	effects.md s8.1 last index, -1 when empty
+CParticleEngine	0x20	uint32[12]	texture_handles	C	effects.md s1 12 textures
+CParticleSystem	size	0x3c		C	effects.md s8.1
+CParticleSystem	0x0	ptr	vtable	C	effects.md s8.1 vtable 0xf95ec
+CParticleSystem	0x8	ptr	definition_copy	C	effects.md s8.1 CParticleSystemProperties copy
+CParticleSystem	0xc	int32[3]	emitter	C	effects.md s8.1 emitter +0x0c..+0x14 16.16
+CParticleSystem	0x18	bool8	one_shot	C	effects.md s2 1 for loop==0; set by Stop
+CParticleSystem	0x1c	ptr	vertex_array	I	effects.md s8.1 arrays +0x1c..+0x28: vertex/UV/colour/index (order assumed)
+CParticleSystem	0x20	ptr	uv_array	I	effects.md s8.1
+CParticleSystem	0x24	ptr	colour_array	I	effects.md s8.1
+CParticleSystem	0x28	ptr	index_array	I	effects.md s8.1
+CParticleSystem	0x34	bool8	ramp_done	C	effects.md s2 ramp byte, set once elapsed>=emit_time
+CParticleSystemProperties	size	0xa0		C	effects.md s8.1
+CParticleSystemProperties	0x4	int32	texture	C	effects.md s1 loader FUN_0006a1f8 index into 12 textures
+CParticleSystemProperties	0x8	int32	loop	C	effects.md s1 loader FUN_0006a1f8 1 loop, 0 one-shot
+CParticleSystemProperties	0xc	uint32	tex_env	C	effects.md s1 loader FUN_0006a1f8 GL env mode 0x104 ADD 0x2100 MODULATE 0x1e01 REPLACE; ctor default 0x2100
+CParticleSystemProperties	0x10	int32	count_start	C	effects.md s1 loader FUN_0006a1f8 16.16 particle count at start
+CParticleSystemProperties	0x14	int32	count_max	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x18	int32	emit_time	C	effects.md s1 loader FUN_0006a1f8 16.16 seconds (ms/1000)
+CParticleSystemProperties	0x1c	int32	lifetime	C	effects.md s1 loader FUN_0006a1f8 16.16 seconds
+CParticleSystemProperties	0x20	int32	time_scale	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x24	int32	spawn_min_x	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x28	int32	spawn_min_y	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x2c	int32	spawn_min_z	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x30	int32	spawn_max_x	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x34	int32	spawn_max_y	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x38	int32	spawn_max_z	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x3c	int32	speed_min	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x40	int32	speed_max	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x44	int32	cone_min	C	effects.md s1 loader FUN_0006a1f8 turns (deg/360*65536)
+CParticleSystemProperties	0x48	int32	cone_max	C	effects.md s1 loader FUN_0006a1f8 turns
+CParticleSystemProperties	0x4c	int32	unused_0	C	effects.md s1 loader FUN_0006a1f8 unused
+CParticleSystemProperties	0x50	int32	unused_1	C	effects.md s1 loader FUN_0006a1f8 unused
+CParticleSystemProperties	0x54	int32	unused_2	C	effects.md s1 loader FUN_0006a1f8 unused
+CParticleSystemProperties	0x58	int32	accel_x	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x5c	int32	accel_y	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x60	int32	accel_z	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x64	int32	accel_damp_x	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x68	int32	accel_damp_y	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x6c	int32	accel_damp_z	C	effects.md s1 loader FUN_0006a1f8 16.16
+CParticleSystemProperties	0x70	int32	size_key_count	C	effects.md s1 loader FUN_0006a1f8 size track key count
+CParticleSystemProperties	0x74	ptr	size_key_times	I	effects.md s1/s8.1 I: offset derived from layout (3 words per track pair)
+CParticleSystemProperties	0x78	ptr	size_key_values	I	effects.md s1/s8.1 I: half size
+CParticleSystemProperties	0x7c	int32	colour_key_count	C	effects.md s1/s8.1 C
+CParticleSystemProperties	0x80	ptr	colour_key_times	I	effects.md s1/s8.1 I
+CParticleSystemProperties	0x84	ptr	colour_key_r	I	effects.md s1/s8.1 I
+CParticleSystemProperties	0x88	ptr	colour_key_g	I	effects.md s1/s8.1 I
+CParticleSystemProperties	0x8c	ptr	colour_key_b	I	effects.md s1/s8.1 I
+CParticleSystemProperties	0x90	ptr	colour_key_a	I	effects.md s1/s8.1 I
+CParticleSystemProperties	0x94	int32	rotation_key_count	C	effects.md s1/s8.1 C
+CParticleSystemProperties	0x98	ptr	rotation_key_times	I	effects.md s1/s8.1 I
+CParticleSystemProperties	0x9c	ptr	rotation_key_values	I	effects.md s1/s8.1 I
+CTerrainSceneNode	0x14	uint32	texture_handle	C	tiles.md optimized_image texture bound by terrain draw
+CTerrainSceneNode	0x18	CTerrainEOS*	terrain	C	tiles.md
+CTerrainSceneNode	0x1c	ptr	array_a	I	tiles.md freed by destructor
+CTerrainSceneNode	0x24	ptr	array_b	I	tiles.md freed by destructor
+CTerrainSceneNode	0x28	ptr	array_c	I	tiles.md freed by destructor
+CTerrainSceneNode	0x2c	uint32	option_value	I	tiles.md vt+0x14 returns +0x2c
+CTerrainSceneNode	0x30	ptr	uv_array_layer2	I	shading.md s3.1
+CTerrainSceneNode	0x3c	ptr	light_map	C	shading.md s3.1 0 = no light map
+CTerrainSceneNode	0x4c	bool8	second_layer	I	shading.md s3.1 / effects.md s7 creepGrid
+CTerrainSceneNode	0x4e	uint16	grid_width_minus1	C	effects.md s5
+CTerrainSceneNode	0x50	uint16	grid_height_minus1	C	effects.md s5
+CTerrainSceneNode	0x52	uint16	grid_stride	C	effects.md s5 = w
+CTerrainSceneNode	0x54	ptr	collision_grid	C	effects.md s5 live grid
+CTerrainSceneNode	0x58	ptr	collision_grid2	C	effects.md s5 init 11
+CTerrainSceneNode	0x5c	ptr	collision_grid_orig	C	effects.md s5
+CTerrainSceneNode	0x60	int32[4]	playable_rect	C	effects.md s5 +0x60..0x6c
+CTerrainSceneNode	0x70	ptr	occupancy_refcount_a	I	effects.md s5 u16 refcounts
+CTerrainSceneNode	0x74	ptr	occupancy_refcount_b	I	effects.md s5
+CTerrainSceneNode	0x78	uint32	second_texture	I	shading.md s3.1
+TerrainChunk	0x34	ptr	colour_array	C	shading.md s3.1
+TerrainChunk	0x48	ptr	index_array	C	shading.md s3.1
+TerrainChunk	0x50	int32	index_count	C	shading.md s3.1
+enum:AttachPointFlag	1		DEFAULT	C	effects.md s9 from attachment names
+enum:AttachPointFlag	2		DAMAGE	C	effects.md s9 from attachment names
+enum:AttachPointFlag	4		FIRE	C	effects.md s9 from attachment names
+enum:AttachPointFlag	32		FLAG	C	effects.md s9 from attachment names
+enum:AttachPointFlag	64		EFFECT	C	effects.md s9 from attachment names
+enum:BuildingAnimState	0		NORMAL	I	animation.md s3 states 0..8 (5 = 33H meshes, 6 = 66H meshes, 4 low power, 8 construction; 1 sold)
+enum:BuildingAnimState	1		SELL	I	animation.md s3 states 0..8 (5 = 33H meshes, 6 = 66H meshes, 4 low power, 8 construction; 1 sold)
+enum:BuildingAnimState	2		ACTION	I	animation.md s3 states 0..8 (5 = 33H meshes, 6 = 66H meshes, 4 low power, 8 construction; 1 sold)
+enum:BuildingAnimState	3		DESTROYED	I	animation.md s3 states 0..8 (5 = 33H meshes, 6 = 66H meshes, 4 low power, 8 construction; 1 sold)
+enum:BuildingAnimState	4		LOW_POWER	I	animation.md s3 states 0..8 (5 = 33H meshes, 6 = 66H meshes, 4 low power, 8 construction; 1 sold)
+enum:BuildingAnimState	5		DAMAGED_33	I	animation.md s3 states 0..8 (5 = 33H meshes, 6 = 66H meshes, 4 low power, 8 construction; 1 sold)
+enum:BuildingAnimState	6		DAMAGED_66	I	animation.md s3 states 0..8 (5 = 33H meshes, 6 = 66H meshes, 4 low power, 8 construction; 1 sold)
+enum:BuildingAnimState	7		STATE7	I	animation.md s3 states 0..8 (5 = 33H meshes, 6 = 66H meshes, 4 low power, 8 construction; 1 sold)
+enum:BuildingAnimState	8		BUILD_UP	I	animation.md s3 states 0..8 (5 = 33H meshes, 6 = 66H meshes, 4 low power, 8 construction; 1 sold)
+enum:CollisionCellType	2		ORANGE_UNUSED	C	effects.md s5 colour -> type
+enum:CollisionCellType	4		NAVY_UNUSED	C	effects.md s5 colour -> type
+enum:CollisionCellType	11		BLOCKED_RED	C	effects.md s5 colour -> type
+enum:CollisionCellType	12		BLOCKED_MAGENTA_BUILDING	C	effects.md s5 colour -> type
+enum:CollisionCellType	13		BLOCKED_BLUE_BOUNDS	C	effects.md s5 colour -> type
+enum:CollisionCellType	255		UNKNOWN_COLOUR	C	effects.md s5 colour -> type
+enum:CollisionCellType	0		PASSABLE_GREEN	I	effects.md s5 colour -> type
+enum:CollisionCellType	1		ORE_OCCUPIED_YELLOW	I	effects.md s5 colour -> type
+enum:CollisionCellType	3		EXPANSION_POINT_CYAN	I	effects.md s5 colour -> type
+enum:InstancePlayFlag	256		LOOP	C	animation.md s2
+enum:InstancePlayFlag	2		FROZEN_A	C	animation.md s2
+enum:InstancePlayFlag	512		FROZEN_B	C	animation.md s2
+enum:MeshStreamFlag	1		POSITIONS	C	animation.md s1
+enum:MeshStreamFlag	2		UVS	C	animation.md s1
+enum:MeshStreamFlag	4		COLOURS	C	animation.md s1
+enum:MeshStreamFlag	8		MATRICES	C	animation.md s1
+enum:MeshStreamFlag	16		NO_COLOUR_CHUNK	C	animation.md s1
+enum:ParticleSystem	0		EXPLOSION_FLAME	C	effects.md s1/s3
+enum:ParticleSystem	1		EXPLOSION_FUMES	C	effects.md s1/s3
+enum:ParticleSystem	2		EXPLOSION_DEBRIS	C	effects.md s1/s3
+enum:ParticleSystem	3		FIRE_FLAME	C	effects.md s1/s3
+enum:ParticleSystem	4		FIRE_FUMES	C	effects.md s1/s3
+enum:ParticleSystem	5		SMOKE_FUMES	C	effects.md s1/s3
+enum:ParticleSystem	6		DUST_POWDER	C	effects.md s1/s3
+enum:ParticleSystem	7		ROCKET_FUMES	C	effects.md s1/s3
+enum:ParticleSystem	8		DUST_WEATHER	C	effects.md s1/s3
+enum:ParticleSystem	9		LIGHT_WEATHER	C	effects.md s1/s3
+enum:ParticleSystem	10		FIRE_FLAME_ONLY_ONCE	C	effects.md s1/s3
+enum:ParticleSystem	11		ABOMB_BLAST	C	effects.md s1/s3
+enum:ParticleSystem	12		ABOMB_RING1	C	effects.md s1/s3
+enum:ParticleSystem	13		ABOMB_RING2	C	effects.md s1/s3
+enum:ParticleSystem	17		ROCKET_ANGEL_TRAIL	C	effects.md s1/s3
+enum:ParticleSystem	14		STAGE_EXPLOSION_FLAME	I	effects.md s1/s3 (stage_* names assumed from tex 0/1/2)
+enum:ParticleSystem	15		STAGE_EXPLOSION_FUMES	I	effects.md s1/s3 (stage_* names assumed from tex 0/1/2)
+enum:ParticleSystem	16		STAGE_EXPLOSION_DEBRIS	I	effects.md s1/s3 (stage_* names assumed from tex 0/1/2)
+enum:ParticleTexEnv	260		GL_ADD	C	effects.md s3
+enum:ParticleTexEnv	8448		GL_MODULATE	C	effects.md s3
+enum:ParticleTexEnv	7681		GL_REPLACE	C	effects.md s3
+enum:ParticleTexture	0		EXPLOSION_FLAME	C	effects.md s1 particles/*.png
+enum:ParticleTexture	1		EXPLOSION_FUMES	C	effects.md s1 particles/*.png
+enum:ParticleTexture	2		EXPLOSION_DEBRIS	C	effects.md s1 particles/*.png
+enum:ParticleTexture	3		FIRE_FLAME	C	effects.md s1 particles/*.png
+enum:ParticleTexture	4		FIRE_FUMES	C	effects.md s1 particles/*.png
+enum:ParticleTexture	5		SMOKE_FUMES	C	effects.md s1 particles/*.png
+enum:ParticleTexture	6		DUST_POWDER	C	effects.md s1 particles/*.png
+enum:ParticleTexture	7		WEATHER_CLOUD	C	effects.md s1 particles/*.png
+enum:ParticleTexture	8		WEATHER_LIGHT	C	effects.md s1 particles/*.png
+enum:ParticleTexture	9		ABOMB_BLAST	C	effects.md s1 particles/*.png
+enum:ParticleTexture	10		ABOMB_SMOKE	C	effects.md s1 particles/*.png
+enum:ParticleTexture	11		ROCKET_ANGEL_TRAIL	C	effects.md s1 particles/*.png
+enum:TeamColour	0		RED	C	shading.md s5
+enum:TeamColour	1		BLUE	C	shading.md s5
+enum:TeamColour	2		YELLOW	C	shading.md s5
+enum:TeamColour	3		GREY_NEUTRE	C	shading.md s5
+enum:UnitAnimColumn	2		IDLE	C	animation.md s3 columns requested
+enum:UnitAnimColumn	3		MOVING	C	animation.md s3 columns requested
+enum:UnitAnimColumn	4		ATTACK	C	animation.md s3 columns requested
+enum:UnitAnimColumn	5		DEATH	C	animation.md s3 columns requested
+enum:UnitAnimColumn	6		DEPLOY	C	animation.md s3 columns requested
+enum:UnitAnimColumn	8		ATTACK_ALT	C	animation.md s3 columns requested
+enum:UnitAnimColumn	9		TANYA_STATUS6	C	animation.md s3 columns requested
+enum:UnitAnimColumn	1		IDLE_FIDGET	C	animation.md s3 same mesh as column 2

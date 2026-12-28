@@ -1,0 +1,8 @@
+# data of the iOS layer
+_g_InMoreGames 0x10183c
+_g_MtxBanner 0x104a24
+_g_MtxTickers 0x104a4c
+_g_WaitAlert 0x4e184c
+_g_MtxBannerView 0x104a48
+_g_MtxTickerShown 0x104779
+__Z9Stub_242cv 0x242c

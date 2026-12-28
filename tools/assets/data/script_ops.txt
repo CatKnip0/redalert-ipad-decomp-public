@@ -1,0 +1,104 @@
+# Mission script opcodes: code, tag ("-" = no name known), S = name used by EA's own sources / D = our name, operands.
+# Operand = name[:kind][=default]; kind u unit, b building, s unit or building, a allegiance, c class, m compare mode,
+# v variable, w memory slot, x unit action, z super weapon, r register. A statement is 1 + operands words long.
+0x0a Nop0A D entityId v
+0x0c SetPosition D entityId x y
+0x0d CreateEntity D id class v3
+0x0e RemoveEntity D entityId
+0x0f CameraFollow D entityId w2 w3 w4
+0x13 SetFlags S entityId flags
+0x14 ClearFlags D entityId flags
+0x1f TestVariable S entityId id:v value mode:m
+0x20 SetVariable S entityId id:v value
+0x21 TestRegister S id:r value mode:m=0
+0x22 SetRegister S id:r value
+0x23 TestState S entityId value
+0x24 SetState D entityId value
+0x25 AddRegister S id:r value
+0x26 GetVariable D entityId id:v registerId:r
+0x28 WaitFrames D n
+0x29 StartScript S id p0=0 p1=0 p2=0 p3=0
+0x2d TestMemory S id:w value
+0x2e SetMemory S id:w value
+0x2f SaveMemory S id:w registerId:r
+0x30 KillScripts S id
+0x34 break S
+0x64 SpawnUnit S id subtype:u posx posy ly orientation allegiance:a group
+0x65 SelectUnits D subtype:u allegiance:a on
+0x66 GroupUnits S subtype:u left top right bottom allegiance:a group nr
+0x67 TestNrUnits S subtype:u allegiance:a value mode:m
+0x68 TestNrBuildings S subtype:b allegiance:a value mode:m
+0x69 TrainUnit S subtype:u buildingId=0
+0x6a StartAttack S group path destX destY layer=0 unitAction=-1
+0x6b Nop6B D v
+0x6c TestRandom S lowValue highValue value mode:m
+0x6d CameraMove D x y instant
+0x6e MoveUnit D unit x y layer
+0x6f Message D text title portrait side w5 w6 w7 style kind
+0x70 - D a1 a2
+0x71 - D a1 a2 a3 a4
+0x72 - D a1 a2 a3 a4
+0x73 - D a1 a2 a3 a4
+0x74 - D a1 a2 a3
+0x75 - D a1 a2 a3 a4 a5
+0x76 - D a1 a2 a3
+0x78 TestTrue D v
+0x7a SetHudState D state
+0x7b TestSabotaged D subtype:s allegiance:a
+0x7c - D a1 a2 a3 a4
+0x7d RevealArea D x y radius mode
+0x7e TestAreaState D area state
+0x7f SetAiDefence D on
+0x80 SetAiScript D on
+0x81 FireSuperWeapon S subtype:z x y w4=0 allegiance:a=1
+0x83 UnitOrder D unit order target x y extra
+0x84 Nop84 D unit v
+0x87 SetNoFlinch D unit v
+0x88 AiSuperWeapon D subtype:z x y param
+0x8b BuildStructure S subtype:b x y id=0
+0x8d SetCameraMode D mode
+0x8e SetAreaState D area state
+0x8f SetGroupAction S group allegiance:a subtype:u action:x targetId x y extra=0
+0x90 TestAreaUnits S subtype:u allegiance:a left top right bottom value mode:m
+0x91 TestAreaBuildings S subtype:b allegiance:a left top right bottom value mode:m
+0x93 - D
+0x94 - D
+0x95 SetCameraSpeed D v
+0x96 AddObjective D id w2 text w4 state
+0x97 AddObjectiveAt D id w2 text x y state marker
+0x98 SetObjectiveState D id state
+0x99 - D a1 a2 a3
+0x9a - D a1 a2 a3 a4 a5 a6 a7
+0x9b WaitSeconds D n
+0x9c HudMenuPage D on
+0x9d HudHintReset D v
+0x9e HudHint D a b c d
+0x9f ResetGroup D group
+0xa0 SetPrimary S id value
+0xa1 HudShow D on
+0xa2 SetBuildingHold D building v
+0xa3 CameraFollowKeep D entityId w2 w3 w4
+0xa4 CameraZoom D a b
+0xa5 SelectSquad D v
+0xa6 Letterbox D speed mode
+0xa7 TestNrGroupUnits S subtype:u allegiance:a group value mode:m
+0xa8 GetPosXPosY S type:c subtype:s allegiance:a x:r y:r result:r
+0xa9 SaveRegisters D
+0xaa LoadRegisters D
+0xab HudFlag D v
+0xac HudHandAt D x y
+0xad HudPointAt D x y world
+0xae HudTabs D a b
+0xaf LoadLevelStore D
+0xb0 SetRetreatPoint D x y
+0xb1 SetSpeed D unit v
+0xb2 SetCountdown D s
+0xb3 SetDamage D entityId v
+0xb4 SetSuperWeaponRestriction D mask
+0xb5 SetSuperWeaponTime D row ms
+0xb6 SetObjectiveParam D id v
+0xb7 SetLevelStoreFlag D v
+0xb8 HudFingers D i x y a b
+0xb9 HudHintOff D
+0xba HudFingersMove3 D w1 w2 w3 w4 w5 w6 w7 w8 w9 frames
+0xbb HudFingersMove D w1 w2 w3 w4 w5 frames
